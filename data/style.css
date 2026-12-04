@@ -1,0 +1,338 @@
+/* Layout chrome — colors overridden by theme provider at USER priority */
+
+window.ncs-window {
+  font-family: "Source Sans 3", "Noto Sans", "DejaVu Sans", sans-serif;
+  font-size: 15pt;
+}
+
+/* Avoid GtkGizmo slider min-size -2 warnings from undersized paned/scrollbar troughs. */
+paned > separator {
+  min-width: 8px;
+  min-height: 8px;
+}
+
+paned.horizontal > separator {
+  min-width: 8px;
+}
+
+paned.vertical > separator {
+  min-height: 8px;
+}
+
+scrollbar,
+scrollbar contents,
+scrollbar trough {
+  min-width: 8px;
+  min-height: 8px;
+}
+
+scrollbar slider {
+  min-width: 8px;
+  min-height: 8px;
+}
+
+.ncs-sidebar {
+  padding: 0 0 16px 0;
+}
+
+.ncs-sidebar.ncs-sidebar-compact {
+  min-width: 56px;
+}
+
+.ncs-sidebar.ncs-sidebar-expanded {
+  /* No large min-width — sash must be able to shrink into compact mode. */
+  min-width: 56px;
+}
+
+.ncs-brand {
+  font-size: 15pt;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.ncs-nav-section {
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 16px 8px 6px 8px;
+}
+
+button.ncs-nav-item {
+  min-height: 40px;
+  border-radius: 12px;
+  padding: 6px 10px;
+  margin: 2px 0;
+  font-weight: 600;
+}
+
+button.ncs-nav-indent {
+  margin-left: 10px;
+  font-weight: 500;
+}
+
+.ncs-sidebar-compact button.ncs-nav-item {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  margin: 4px 4px;
+}
+
+.ncs-sidebar-compact button.ncs-nav-indent {
+  margin-left: 4px;
+}
+
+.ncs-sidebar-compact .ncs-nav-section {
+  font-size: 0;
+  padding: 8px 4px 2px 4px;
+  opacity: 0;
+  min-height: 8px;
+}
+
+.ncs-header {
+  padding: 0;
+  min-height: 0;
+  background: transparent;
+  border: none;
+}
+
+.ncs-nav button,
+button.ncs-view-btn {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 6px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+button.ncs-footer-btn {
+  min-height: 40px;
+  min-width: 40px;
+  padding: 6px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.ncs-sidebar-compact button.ncs-footer-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+}
+
+.ncs-sidebar-footer {
+  padding: 0;
+}
+
+button.ncs-toolbar-btn {
+  min-height: 40px;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.ncs-icon-row {
+  padding: 0;
+  background: transparent;
+}
+
+flowbox.ncs-desktop {
+  background: transparent;
+}
+
+flowboxchild {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.ncs-desktop-icon {
+  border-radius: 8px;
+  padding: 6px 4px 4px 4px;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.ncs-desktop-icon.ncs-desktop-hover {
+  outline: none;
+  background: transparent;
+  border: none;
+}
+
+.ncs-desktop-label {
+  font-size: 11pt;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.ncs-desktop-icon.ncs-desktop-selected .ncs-desktop-label {
+  font-weight: 700;
+}
+
+.ncs-auto-badge {
+  margin: 0;
+  padding: 0;
+  opacity: 0.9;
+}
+
+.ncs-sort-header {
+  padding: 8px 12px;
+  margin: 2px 4px 8px 4px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid alpha(currentColor, 0.15);
+}
+
+.ncs-sort-label {
+  font-weight: 600;
+  font-size: 11pt;
+  padding: 0;
+  border-radius: 0;
+  opacity: 0.75;
+}
+
+.ncs-sort-label.ncs-sort-active {
+  opacity: 1;
+  font-weight: 700;
+}
+
+.ncs-sort-label:hover {
+  opacity: 1;
+  background: alpha(currentColor, 0.08);
+}
+
+.ncs-list-row {
+  min-height: 48px;
+  padding: 8px 12px;
+  margin: 2px 4px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+}
+
+.ncs-badge {
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 11pt;
+  font-weight: 600;
+}
+
+.ncs-panel {
+  border-radius: 16px;
+  margin: 8px;
+  padding: 16px;
+}
+
+.ncs-panel-title {
+  font-weight: 700;
+  font-size: 14pt;
+  padding: 4px 4px 10px 4px;
+}
+
+.ncs-theme-group {
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  padding: 2px 4px;
+}
+
+button.ncs-theme-row {
+  min-height: 36px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.ncs-theme-swatch {
+  border-radius: 4px;
+  min-width: 28px;
+  min-height: 18px;
+}
+
+.ncs-chip-bar {
+  padding: 12px 8px;
+  border-radius: 14px;
+}
+
+.ncs-status-bar {
+  min-height: 28px;
+  padding: 4px 0;
+}
+
+.ncs-status {
+  font-size: 11pt;
+  padding: 2px 0;
+}
+
+.ncs-status-work {
+  min-width: 18px;
+  min-height: 18px;
+}
+
+.ncs-right-pane {
+  min-width: 200px;
+}
+
+.ncs-pane-caption {
+  padding: 8px 12px;
+  min-height: 28px;
+}
+
+.ncs-pane-caption-label {
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.ncs-props-panel,
+.ncs-log-panel {
+  min-height: 80px;
+}
+
+.ncs-log-view {
+  font-family: "Source Code Pro", "Noto Sans Mono", monospace;
+  font-size: 10pt;
+  padding: 8px 10px;
+}
+
+.ncs-shortcut-row {
+  min-height: 28px;
+}
+
+.ncs-qr-image {
+  margin: 8px 0;
+}
+
+.ncs-desktop-icon.ncs-state-unavailable,
+.ncs-list-row.ncs-state-unavailable {
+  opacity: 0.55;
+}
+
+.ncs-muted {
+  font-size: 10pt;
+}
+
+.ncs-about-logo {
+  min-width: 72px;
+  min-height: 72px;
+}
+
+.ncs-about-version {
+  font-size: 12pt;
+  font-weight: 600;
+}

@@ -1,0 +1,128 @@
+/*
+ * Copyright (C) 2026 Lenik <nm-connection-screen@bodz.net>
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+#ifndef APP_H
+#define APP_H
+
+#include "groups.h"
+#include "history.h"
+#include "icons_meta.h"
+#include "nm_backend.h"
+#include "prefs.h"
+#include "theme.h"
+
+#include <gtk/gtk.h>
+
+typedef enum {
+    NCS_VIEW_ICONS = 0,
+    NCS_VIEW_LIST = 1,
+} NcsViewMode;
+
+typedef enum {
+    NCS_SORT_RECENT = 0,
+    NCS_SORT_NAME,
+    NCS_SORT_TYPE,
+    NCS_SORT_STATE,
+    NCS_SORT_USES,
+} NcsSortColumn;
+
+typedef struct AppState AppState;
+
+struct AppState {
+    GtkApplication *gtk_app;
+    GtkWindow *window;
+    GtkStack *stack;
+    GtkWidget *refresh_btn;
+    GtkWidget *right_pane_btn;
+    GtkWidget *view_icons_btn;
+    GtkWidget *view_list_btn;
+    GtkWidget *menu_btn;
+    GtkWidget *status_bar;
+    GtkWidget *status_label;   /* left: selection / verbose messages */
+    GtkWidget *status_work;    /* right: busy spinner / work icon */
+    GtkWidget *paned;          /* left sidebar | content */
+    GtkWidget *content_paned;  /* main | right inspector */
+    GtkWidget *right_pane;
+    GtkWidget *right_props_box;
+    GtkWidget *right_log_view;
+    GtkWidget *sidebar;
+    GtkWidget *sidebar_box;
+    GtkWidget *sidebar_brand_label;
+    GtkWidget *sidebar_footer;
+    GtkWidget *footer_style_btn;
+    GtkWidget *footer_keys_btn;
+    gboolean sidebar_compact;
+    GtkCssProvider *base_css;
+    GtkCssProvider *theme_css;
+
+    NcsNmBackend *nm;
+    NcsGroups groups;
+    NcsHistory history;
+    NcsIcons icons;
+    NcsPrefs prefs;
+
+    gboolean fullscreen;
+    char *cli_group;         /* from -g/--group, normalized */
+    char *selected_group_id; /* all|wireless|wired|vpn|bluetooth|other|frequent|ungrouped|uuid */
+    char *selected_uuid;     /* currently selected connection (mouse click) */
+    char *selected_bssid;
+    NcsViewMode view_mode;
+    NcsSortColumn sort_column;
+    gboolean sort_asc;
+
+    GtkWidget *connections_page;
+    GtkWidget *scanner_page;
+
+    guint sample_timer;
+    GHashTable *signal_series; /* bssid -> GArray of gint8 */
+};
+
+typedef struct {
+    gboolean fullscreen;
+    char *group; /* owned by caller until app_run copies */
+} AppRunOpts;
+
+int app_run(int argc, char **argv, const AppRunOpts *opts);
+
+void app_persist_all(AppState *app);
+void app_show_status(AppState *app, const char *msg);
+void app_set_busy(AppState *app, gboolean busy);
+void app_log_line(AppState *app, const char *msg);
+void app_set_right_pane_visible(AppState *app, gboolean visible);
+void ui_inspector_update(AppState *app, const NcsConnInfo *info);
+GtkWidget *ui_inspector_build(AppState *app);
+void app_refresh_connections(AppState *app);
+void app_refresh_scanner(AppState *app);
+void app_load_css(AppState *app);
+void app_apply_theme(AppState *app, const char *theme_id);
+void app_show_page(AppState *app, const char *page);
+void app_set_view_mode(AppState *app, NcsViewMode mode);
+void app_quit(AppState *app);
+void ui_style_settings_open(AppState *app);
+void ui_shortcuts_open(AppState *app);
+void ui_settings_open(AppState *app);
+void ui_about_open(AppState *app);
+void app_sidebar_apply_mode(AppState *app);
+void app_toggle_menu_labels(AppState *app);
+
+/* Normalize CLI/UI group tokens: wireless, wifi, wired, ethernet, vpn, … */
+char *ncs_normalize_group_token(const char *token);
+gboolean ncs_conn_type_matches_group(const char *conn_type, const char *group_id);
+gboolean ncs_conn_type_is_other_system(const char *conn_type);
+const char *ncs_state_label(NcsConnState state);
+
+GtkWidget *ui_connections_build(AppState *app);
+void ui_connections_reload(AppState *app);
+void ui_sidebar_reload(AppState *app);
+
+GtkWidget *ui_scanner_build(AppState *app);
+void ui_scanner_reload(AppState *app);
+void ui_scanner_sample(AppState *app);
+
+void ui_connection_detail_open(AppState *app, const NcsConnInfo *info);
+void ui_groups_manage_open(AppState *app);
+
+#endif /* APP_H */

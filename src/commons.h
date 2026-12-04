@@ -1,9 +1,18 @@
+/*
+ * Copyright (C) 2026 Lenik <nm-connection-screen@bodz.net>
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 #ifndef COMMONS_H
 #define COMMONS_H
 
-#include <stdio.h>
+#include <glib.h>
 
-int copy_stream(FILE *in, FILE *out);
-int copy_file(const char *prog, const char *path);
+char *ncs_config_dir(void);
+char *ncs_config_path(const char *filename);
+gboolean ncs_ensure_dir(const char *path, GError **error);
+char *ncs_strdup0(const char *s);
+guint64 ncs_now_unix(void);
 
 #endif /* COMMONS_H */

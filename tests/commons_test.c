@@ -4,8 +4,6 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-#define _POSIX_C_SOURCE 200809L
-
 #include "commons.h"
 
 #include <stdio.h>
@@ -13,41 +11,27 @@
 
 static int failures;
 
-static void expect_eq_int(const char *name, int got, int want) {
-    if (got != want) {
-        fprintf(stderr, "FAIL %s: got %d want %d\n", name, got, want);
-        failures++;
-    }
-}
-
-static void expect_eq_str(const char *name, const char *got, const char *want) {
-    if (strcmp(got, want) != 0) {
-        fprintf(stderr, "FAIL %s: got %s want %s\n", name, got, want);
+static void expect_true(const char *name, int cond) {
+    if (!cond) {
+        fprintf(stderr, "FAIL %s\n", name);
         failures++;
     }
 }
 
 int main(void) {
-    FILE *in = tmpfile();
-    FILE *out = tmpfile();
-    char buf[64] = {0};
-    const char *text = "alpha\nbeta\n";
+    char *dir = ncs_config_dir();
+    expect_true("config dir", dir && strstr(dir, "nm-connection-screen") != NULL);
+    g_free(dir);
 
-    if (!in || !out) {
-        fputs("FAIL tmpfile\n", stderr);
-        return 1;
-    }
+    char *path = ncs_config_path("prefs.json");
+    expect_true("config path", path && g_str_has_suffix(path, "prefs.json"));
+    g_free(path);
 
-    fwrite(text, 1, strlen(text), in);
-    rewind(in);
-    expect_eq_int("copy_stream", copy_stream(in, out), 0);
-    rewind(out);
-    size_t n = fread(buf, 1, sizeof(buf) - 1, out);
-    buf[n] = '\0';
-    expect_eq_str("copy_stream data", buf, text);
-    expect_eq_int("copy_file missing", copy_file("test", "/definitely/not/found"), -1);
+    expect_true("strdup0 null", ncs_strdup0(NULL) == NULL);
+    char *s = ncs_strdup0("hi");
+    expect_true("strdup0", s && strcmp(s, "hi") == 0);
+    g_free(s);
 
-    fclose(in);
-    fclose(out);
+    expect_true("now", ncs_now_unix() > 0);
     return failures == 0 ? 0 : 1;
 }

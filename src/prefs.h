@@ -1,0 +1,29 @@
+/*
+ * Copyright (C) 2026 Lenik <nm-connection-screen@bodz.net>
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+#ifndef PREFS_H
+#define PREFS_H
+
+#include <glib.h>
+
+typedef struct {
+    guint frequent_days;
+    guint frequent_min_count;
+    gboolean auto_rescan;
+    char *default_page; /* "connections" or "scanner" */
+    char *view_mode;    /* "icons" or "list" */
+    char *theme;        /* observer-compatible theme id */
+    gint sidebar_width; /* paned position; <96 ⇒ icon-only */
+    gboolean right_pane_visible;
+    gint right_pane_width;
+} NcsPrefs;
+
+void ncs_prefs_init(NcsPrefs *p);
+void ncs_prefs_clear(NcsPrefs *p);
+gboolean ncs_prefs_load(NcsPrefs *p, GError **error);
+gboolean ncs_prefs_save(const NcsPrefs *p, GError **error);
+
+#endif /* PREFS_H */

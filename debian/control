@@ -1,8 +1,9 @@
 Source: nm-connection-screen
-Section: utils
+Section: net
 Priority: optional
 Maintainer: Lenik <nm-connection-screen@bodz.net>
-Build-Depends: debhelper-compat (= 13), meson, ninja-build, pkgconf, libbas-c-dev, asciidoctor
+Build-Depends: debhelper-compat (= 13), meson, ninja-build, pkgconf, libbas-c-dev, asciidoctor,
+ libgtk-4-dev, libnm-dev, libjson-glib-dev, libqrencode-dev, libcups2-dev
 Standards-Version: 4.6.0
 Homepage: https://github.com/lenik/nm-connection-screen
 Rules-Requires-Root: no
@@ -11,8 +12,10 @@ Package: nm-connection-screen
 Architecture: any
 Depends:
     ${shlibs:Depends},
-    ${misc:Depends}
-Description: Simple C CLI project template with example app
- nm-connection-screen is a Meson-based template for small C command-line utilities
- (no shared/static library packaging). It ships the nm-connection-screen example
- application, AsciiDoc man pages, bash completion, and Debian packaging.
+    ${misc:Depends},
+    cups-client
+Description: Touchscreen NetworkManager connection manager
+ nm-connection-screen is a GTK4 front-end for NetworkManager aimed at
+ touchscreens. It groups connections, tracks usage history and frequent
+ links, supports custom icons, and offers a NetStumbler-style Wi-Fi scan
+ view with signal timelines and channel occupancy maps.

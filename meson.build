@@ -20,7 +20,7 @@ project(
     ).stdout().strip(),
     license: 'AGPL-3.0-or-later',
     default_options: [
-        'c_std=c99',
+        'c_std=gnu11',
         'warning_level=2',
     ],
 )
@@ -38,6 +38,8 @@ datadir = prefix / get_option('datadir')
 mandir = prefix / get_option('mandir')
 localedir = prefix / get_option('localedir')
 pkgdocdir = datadir / 'doc' / meson.project_name()
+pkgdatadir = datadir / meson.project_name()
+applicationsdir = datadir / 'applications'
 
 config_h = configuration_data()
 config_h.set_quoted('PROJECT_VERSION', meson.project_version())
@@ -45,6 +47,7 @@ config_h.set_quoted('PROJECT_AUTHOR', project_author)
 config_h.set_quoted('PROJECT_EMAIL', project_email)
 config_h.set('PROJECT_YEAR', project_year)
 config_h.set_quoted('LOCALEDIR', localedir)
+config_h.set_quoted('PKGDATADIR', pkgdatadir)
 
 configure_file(
     output: 'config.h',
@@ -52,30 +55,63 @@ configure_file(
 )
 
 bas_c_dep = dependency('bas-c', required: true)
-bas_args = ['-DLOGGER_NAME=' + meson.project_name(), '-DTEXT_DOMAIN=' + meson.project_name()]
+gtk_dep = dependency('gtk4', required: true)
+nm_dep = dependency('libnm', required: true)
+json_dep = dependency('json-glib-1.0', required: true)
+qrencode_dep = dependency('libqrencode', required: true)
+cups_dep = dependency('cups', required: true)
+cc = meson.get_compiler('c')
+m_dep = cc.find_library('m', required: false)
+
+# LOGGER_NAME must be a C identifier (no hyphens).
+bas_args = [
+    '-DLOGGER_NAME=nm_connection_screen',
+    '-DTEXT_DOMAIN=' + meson.project_name(),
+    '-Wno-typedef-redefinition',
+]
 
 inc = include_directories('src', '.')
 
-app_sources = [
-    'src/nm-connection-screen.c',
-]
-
-common_sources = [
+lib_sources = [
     'src/commons.c',
+    'src/prefs.c',
+    'src/groups.c',
+    'src/history.c',
+    'src/icons_meta.c',
+    'src/conn_util.c',
+    'src/theme.c',
+    'src/qr_util.c',
+    'src/label_print.c',
+    'src/nm_backend.c',
+    'src/app.c',
+    'src/ui_connections.c',
+    'src/ui_scanner.c',
 ]
 
-foreach source : app_sources
-    name = fs.stem(source.split('/')[-1])
-    executable(
-        name,
-        [source] + common_sources,
-        include_directories: inc,
-        dependencies: [bas_c_dep],
-        c_args: bas_args,
-        install: true,
-        install_dir: bindir,
-    )
-endforeach
+executable(
+    'nm-connection-screen',
+    ['src/nm-connection-screen.c'] + lib_sources,
+    include_directories: inc,
+    dependencies: [bas_c_dep, gtk_dep, nm_dep, json_dep, qrencode_dep, cups_dep, m_dep],
+    c_args: bas_args,
+    install: true,
+    install_dir: bindir,
+)
+
+install_data(
+    'data/style.css',
+    install_dir: pkgdatadir,
+)
+
+install_data(
+    'data/nm-connection-screen.desktop',
+    install_dir: applicationsdir,
+)
+
+install_data(
+    'data/udev/99-aclas-label-printer.rules',
+    install_dir: prefix / 'lib' / 'udev' / 'rules.d',
+)
 
 bash_files = [
     'nm-connection-screen.bash',
@@ -120,6 +156,8 @@ custom_target(
 
 subdir('tests')
 
+subdir('po')
+
 run_target(
     'look',
     command: [
@@ -140,12 +178,15 @@ run_target(
             bindir="@1@"
             datadir="@2@"
             mandir="@3@"
-            mkdir -p "$bindir" "$datadir/bash-completion/completions" "$mandir/man1"
+            pkgdatadir="@4@"
+            mkdir -p "$bindir" "$datadir/bash-completion/completions" "$mandir/man1" "$pkgdatadir" "$datadir/applications"
             sudo ln -sfn "@BUILD_ROOT@/nm-connection-screen" "$bindir/nm-connection-screen"
             sudo ln -sfn "@BUILD_ROOT@/nm-connection-screen.1" "$mandir/man1/nm-connection-screen.1"
             sudo ln -sfn "@SOURCE_ROOT@/nm-connection-screen.bash" "$datadir/bash-completion/completions/nm-connection-screen"
+            sudo ln -sfn "@SOURCE_ROOT@/data/style.css" "$pkgdatadir/style.css"
+            sudo ln -sfn "@SOURCE_ROOT@/data/nm-connection-screen.desktop" "$datadir/applications/nm-connection-screen.desktop"
             printf "Symlinks installed under %s\n" "$prefix"
-        '''.format(get_option('prefix'), bindir, datadir, mandir),
+        '''.format(get_option('prefix'), bindir, datadir, mandir, pkgdatadir),
     ],
 )
 
@@ -157,7 +198,9 @@ run_target(
             for p in \
                 "@1@/nm-connection-screen" \
                 "@3@/man1/nm-connection-screen.1" \
-                "@2@/bash-completion/completions/nm-connection-screen"
+                "@2@/bash-completion/completions/nm-connection-screen" \
+                "@4@/style.css" \
+                "@2@/applications/nm-connection-screen.desktop"
             do
                 if [ -L "$p" ]; then
                     sudo rm -f "$p"
@@ -166,6 +209,6 @@ run_target(
                     printf "Skipped (not a symlink): %s\n" "$p"
                 fi
             done
-        '''.format(get_option('prefix'), bindir, datadir, mandir),
+        '''.format(get_option('prefix'), bindir, datadir, mandir, pkgdatadir),
     ],
 )

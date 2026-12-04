@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=NM Connection Screen
+GenericName=Network connection manager
+Comment=Touchscreen-friendly NetworkManager connection manager
+Exec=nm-connection-screen
+Icon=network-workgroup
+Terminal=false
+Categories=Network;Settings;
+Keywords=NetworkManager;WiFi;VPN;touch;
+StartupNotify=true

@@ -8,38 +8,35 @@
 
 #include "commons.h"
 
-#include <stdio.h>
+#include <errno.h>
+#include <sys/stat.h>
+#include <time.h>
 
-int copy_stream(FILE *in, FILE *out) {
-    char buf[8192];
-    size_t n;
-
-    while ((n = fread(buf, 1, sizeof buf, in)) > 0) {
-        if (fwrite(buf, 1, n, out) != n) {
-            return -1;
-        }
-    }
-    if (ferror(in)) {
-        return -1;
-    }
-    return 0;
+char *ncs_config_dir(void) {
+    const char *xdg = g_get_user_config_dir();
+    return g_build_filename(xdg, "nm-connection-screen", NULL);
 }
 
-int copy_file(const char *prog, const char *path) {
-    FILE *f = fopen(path, "rb");
-    if (!f) {
-        fprintf(stderr, "%s: ", prog);
-        perror(path);
-        return -1;
-    }
+char *ncs_config_path(const char *filename) {
+    char *dir = ncs_config_dir();
+    char *path = g_build_filename(dir, filename, NULL);
+    g_free(dir);
+    return path;
+}
 
-    int r = copy_stream(f, stdout);
-    if (fclose(f) != 0) {
-        r = -1;
+gboolean ncs_ensure_dir(const char *path, GError **error) {
+    if (g_mkdir_with_parents(path, 0700) != 0 && errno != EEXIST) {
+        g_set_error(error, G_FILE_ERROR, g_file_error_from_errno(errno),
+                    "cannot create directory %s: %s", path, g_strerror(errno));
+        return FALSE;
     }
-    if (r != 0) {
-        fprintf(stderr, "%s: write error\n", prog);
-        return -1;
-    }
-    return 0;
+    return TRUE;
+}
+
+char *ncs_strdup0(const char *s) {
+    return s ? g_strdup(s) : NULL;
+}
+
+guint64 ncs_now_unix(void) {
+    return (guint64)time(NULL);
 }
