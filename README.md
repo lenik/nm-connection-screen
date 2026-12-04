@@ -1,40 +1,59 @@
-THIS FILE IS GENERATED FROM A TEMPLATE.
-Except for the project and program names, all content is placeholder text.
-Please rewrite this file to reflect the specific details of the current project.
-
 # nm-connection-screen
 
-`nm-connection-screen` is a simple Meson-based **C CLI** template (no shared/static library packaging).
-`nm-connection-screen` is one **example app**; more apps can be added via `app_sources` in `meson.build`.
+Touchscreen-friendly **NetworkManager** connection manager (GTK4).
 
-## Repository layout
+Manage every connection type NM exposes (Wi-Fi, ethernet, VPN, Bluetooth, …),
+organize them into groups, track how often you use them, assign custom icons,
+and inspect the air with a NetStumbler-style scanner.
 
-- `src/` - application sources (`nm-connection-screen.c`) and small helpers (`commons.c`)
-- `tests/` - minimal unit tests (no Check dependency)
-- `debian/` - Debian packaging metadata
-- `man/` - AsciiDoc man page sources (`man/*.adoc`)
-- `meson.build` - top-level build definition
+## Features
 
-## Example app: `nm-connection-screen`
+- **Groups** — type filters, *Frequent*, *History* (out-of-range Wi-Fi), custom groups
+- **Recency** — sorted by last use; activations feed frequent / history stats
+- **Custom icons** — per-connection image file or theme icon
+- **Appearance** — Style dialog with observer-aligned color themes
+- **Wi-Fi scanner** — refresh button, AP list, signal-over-time chart, and
+  channel occupancy map (2.4 / 5 / 6 GHz)
+
+Local metadata lives under `~/.config/nm-connection-screen/` and never rewrites
+NetworkManager connection profiles.
+
+## Usage
 
 ```bash
-nm-connection-screen [OPTION]... [FILE]...
+nm-connection-screen [OPTION]...
 ```
 
-Cat-like: concatenates files to stdout. Supports `-v`/`--verbose`, `-q`/`--quiet`, `-h`/`--help`, `--version`.
+Options:
+
+- `-f`, `--fullscreen` — start fullscreen (kiosk / panel PCs)
+- `-g`, `--group=GROUP` — open showing only that filter
+  (`wireless`/`wifi`, `wired`/`ethernet`, `vpn`, `bluetooth`, `other`,
+  `frequent`, `ungrouped`, `all`)
+- `-v`, `--verbose` / `-q`, `--quiet`
+- `-h`, `--help` / `--version`
+
+The left sidebar holds type filters, smart filters, and custom groups.
+The main pane toggles **Icons** (default, desktop-style hover) and **List**
+(sortable columns). **Style** opens observer-aligned color themes. **Keys** /
+`F1` lists shortcuts (`Ctrl+Q` quits). Wi-Fi Scan switches between fullscreen
+signal and channel charts (no AP table).
 
 ## Build
 
 ```bash
-sudo apt install meson ninja-build gcc pkg-config asciidoctor
+sudo apt install meson ninja-build gcc pkg-config asciidoctor \
+  libbas-c-dev libgtk-4-dev libnm-dev libjson-glib-dev
 meson setup /build
 ninja -C /build
 meson test -C /build
 ```
 
+Runtime needs NetworkManager and a working D-Bus session/system bus.
+
 ## License
 
 Copyright (C) 2026 Lenik <nm-connection-screen@bodz.net>
 
-Licensed under **AGPL-3.0-or-later**.  
+Licensed under **AGPL-3.0-or-later**.
 See `LICENSE` for the full text and supplemental project terms.

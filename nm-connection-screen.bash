@@ -6,11 +6,15 @@ _nm-connection-screen()
 	_init_completion || return
 
 	if [[ $cur == -* ]]; then
-		COMPREPLY=($(compgen -W '--verbose --quiet --help --version' -- "$cur"))
+		COMPREPLY=($(compgen -W '--fullscreen --group --verbose --quiet --help --version -f -g -v -q -h' -- "$cur"))
 		return
 	fi
-
-	_filedir
+	case $prev in
+	-g|--group)
+		COMPREPLY=($(compgen -W 'all wireless wifi wired ethernet vpn bluetooth other frequent history ungrouped' -- "$cur"))
+		return
+		;;
+	esac
 }
 
 complete -F _nm-connection-screen nm-connection-screen

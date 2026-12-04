@@ -1,36 +1,50 @@
-本文件由模板生成。
-除项目名称和程序名称外，其余内容均为占位符。
-请根据当前项目的具体情况重写此文档。
-
 # nm-connection-screen
 
-`nm-connection-screen` 是一个简单的基于 Meson 的 **C 命令行** 模板（不含共享/静态库打包）。  
-`nm-connection-screen` 是示例应用；可在 `meson.build` 的 `app_sources` 中继续添加应用。
+面向触摸屏的 **NetworkManager** 连接管理器（GTK4）。
 
-## 仓库结构
+覆盖 NM 提供的各类连接（Wi-Fi、有线、VPN、蓝牙等），支持分组、使用频率统计、
+自定义图标，以及类似 NetStumbler 的 Wi-Fi 扫描视图。
 
-- `src/` - 应用源码（`nm-connection-screen.c`）与小型辅助模块（`commons.c`）
-- `tests/` - 最小化单元测试（不依赖 Check）
-- `debian/` - Debian 打包元数据
-- `docs/` - AsciiDoc man 页源文件
-- `meson.build` - 顶层构建定义
+## 功能
 
-## 示例应用：`nm-connection-screen`
+- **分组** — 类型筛选、「常用 / 历史（附近无信号）/ 未分组」、自定义分组
+- **最近使用** — 默认按最近连接时间排序；久未出现的 Wi-Fi 归入历史
+- **自定义图标** — 按连接指定图片文件或主题图标
+- **外观** — Style 对话框可选配色（对齐 observer 主题）
+- **Wi-Fi 扫描** — 刷新按钮、AP 列表、信号随时间折线、信道占用图（2.4 / 5 / 6 GHz）
+
+本地元数据保存在 `~/.config/nm-connection-screen/`，不会改写 NetworkManager
+连接配置文件。
+
+## 用法
 
 ```bash
-nm-connection-screen [OPTION]... [FILE]...
+nm-connection-screen [OPTION]...
 ```
 
-类似 `cat`：将文件拼接输出到 stdout。支持 `-v`/`--verbose`、`-q`/`--quiet`、`-h`/`--help`、`--version`。
+选项：
+
+- `-f`, `--fullscreen` — 全屏启动（广告机 / 工控屏）
+- `-g`, `--group=GROUP` — 启动时只显示该筛选
+  （`wireless`/`wifi`、`wired`/`ethernet`、`vpn`、`bluetooth`、`other`、
+  `frequent`、`ungrouped`、`all`）
+- `-v`, `--verbose` / `-q`, `--quiet`
+- `-h`, `--help` / `--version`
+
+左侧为分级菜单（类型 / 智能筛选 / 自定义分组）。右侧可在 **图标**（默认，
+桌面式悬停高亮）与 **列表**（Name / Type / State / Uses 可排序）间切换。
 
 ## 构建
 
 ```bash
-sudo apt install meson ninja-build gcc pkg-config asciidoctor
+sudo apt install meson ninja-build gcc pkg-config asciidoctor \
+  libbas-c-dev libgtk-4-dev libnm-dev libjson-glib-dev
 meson setup /build
 ninja -C /build
 meson test -C /build
 ```
+
+运行时需要 NetworkManager 与可用的 D-Bus。
 
 ## 许可证
 
