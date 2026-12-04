@@ -1,3 +1,58 @@
+nm-connection-screen (0.1.0) UNRELEASED; urgency=medium
+
+  * Touchscreen NetworkManager connection manager (GTK4).
+  * Connection groups, usage history, and frequent auto-group.
+  * Custom connection icons and NetStumbler-style WiFi scanner.
+  * Left hierarchical nav; icon/list views with sortable columns.
+  * CLI --group filters wireless/wired (and related) at startup.
+  * Sort by recent use; out-of-range Wi-Fi moved to History.
+  * Appearance themes (observer palettes) and roomier layout margins.
+  * Shortcuts window, Ctrl+Q quit, icon-heavy chrome and margins.
+  * Scanner: drop AP table; switchable expandable signal/channel charts.
+  * Fix theme switching with USER-priority CSS (observer palettes).
+  * Mouse click selects; touch/double-click connects; context menu for groups.
+  * Tighten icon hit boxes so blank gaps are not clickable.
+  * Show bridges/container/system links under Other system; list WG
+    devices in VPN.
+  * Left-align wrapping icon board instead of spreading across the
+    window.
+  * Context menu uses icons, Groups submenu, and Add to new group
+    dialog.
+  * Desktop-style icons: no tile borders; green connected / gray idle;
+    autoconnect badge.
+  * Fixed-column icon grid; list sort headers as labels; view switchers
+    icon-only on the right.
+  * Resizable sidebar sash with compact icon-only mode on narrow
+    windows.
+  * App menu with Settings and About; English UI strings via gettext
+    tier-1 locales.
+  * Scrollbar flush to edge; icon grid; Settings/About in sidebar; sash-
+    only compact mode.
+  * Flat style list (worldman Minor/Vibe/Country); sidebar style/shortcuts
+    icons; connect progress; list column alignment; left-wrapping icons.
+  * Context menu Connect/icons fix; set-icon; wrapping icon rows; sash can
+    shrink to compact; larger compact/footer icons.
+  * Style as popover menu with group submenus; FlowBox icon wrap; connect
+    progress/state tracking; sash max ~12em; UTF-8-safe status text.
+  * Status bar (message left, busy spinner right); nested cascading menus;
+    theme menu split Minor/Vibe/Country light+dark.
+  * Touch tap-vs-scroll for connect; right inspector pane (properties + log)
+    with toolbar toggle.
+  * Fix connecting status encoding; About in sidebar; quiet GtkGizmo slider
+    warnings.
+  * F1 toggles menu labels, F2 toggles right pane (default hidden); themed
+    Properties/Log headers; two-column shortcuts dialog with icons.
+  * Connection context menu: Show QR code dialog for phone Wi-Fi join.
+  * Fix theme menu action (defer popover teardown); parse nested NM secrets
+    for Wi-Fi QR; keep right pane default hidden.
+  * Print Wi-Fi QR stickers on ACLAS ESC/POS label printer (feed before cut).
+  * Fix Wi-Fi QR dialog (sync NM secrets, defer menu); avoid status queries
+    that stall the label printer.
+  * Fix context-menu actions cleared on close; show recently used Wi-Fi even
+    without signal, with Connect anyway.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Fri, 04 Dec 2026 19:44:11 +0800
+
 nm-connection-screen (0.0.1) unstable; urgency=medium
 
   * Initial release

@@ -3,12 +3,12 @@
 pkgname=nm-connection-screen
 pkgver=0.0.0
 pkgrel=1
-pkgdesc="Meson-based CLI template"
-arch=('any')
+pkgdesc="Touchscreen NetworkManager connection manager"
+arch=('x86_64' 'aarch64')
 url="https://github.com/lenik/nm-connection-screen"
 license=('AGPL-3.0-or-later')
-depends=('bash')
-makedepends=('meson' 'ninja' 'asciidoctor')
+depends=('gtk4' 'libnm' 'json-glib' 'networkmanager')
+makedepends=('meson' 'ninja' 'asciidoctor' 'bas-c' 'pkgconf')
 source=()
 sha256sums=()
 

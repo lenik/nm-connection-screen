@@ -7,7 +7,7 @@
 Name:           nm-connection-screen
 Version:        %{version}
 Release:        1%{?dist}
-Summary:        Simple C CLI project template with example app
+Summary:        Touchscreen NetworkManager connection manager
 
 License:        AGPL-3.0-or-later
 URL:            https://github.com/lenik/nm-connection-screen
@@ -18,11 +18,18 @@ BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  pkgconf
 BuildRequires:  asciidoctor
+BuildRequires:  pkgconfig(bas-c)
+BuildRequires:  pkgconfig(gtk4)
+BuildRequires:  pkgconfig(libnm)
+BuildRequires:  pkgconfig(json-glib-1.0)
+
+Requires:       NetworkManager
 
 %description
-nm-connection-screen is a Meson-based template for small C command-line utilities
-(no shared/static library packaging). It ships the nm-connection-screen example
-application, AsciiDoc man pages, bash completion, and Debian packaging.
+nm-connection-screen is a GTK4 front-end for NetworkManager aimed at
+touchscreens. It groups connections, tracks usage history and frequent
+links, supports custom icons, and offers a NetStumbler-style Wi-Fi scan
+view with signal timelines and channel occupancy maps.
 
 %prep
 %setup -q -n %{name}-%{srcversion}
@@ -44,10 +51,11 @@ meson install -C build --destdir=%{buildroot}
 %files
 %{_bindir}/nm-connection-screen
 %{_datadir}/bash-completion/completions/nm-connection-screen
+%{_datadir}/applications/nm-connection-screen.desktop
+%{_datadir}/nm-connection-screen/
 %{_mandir}/man1/nm-connection-screen.1*
 %{_datadir}/doc/%{name}/
 
 %changelog
-* Thu Aug 20 2026 Lenik <nm-connection-screen@bodz.net>
-- Align spec with debian/control (Meson, AGPL-3.0-or-later).
-- Version comes from `zfr version`, the same method meson.build uses.
+* Fri Dec 04 2026 Lenik <nm-connection-screen@bodz.net>
+- GTK4 NetworkManager touchscreen UI with groups, history, icons, and Wi-Fi scanner.
