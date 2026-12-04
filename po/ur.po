@@ -1,0 +1,453 @@
+# Urdu translations for nm-connection-screen package.
+# Copyright (C) 2026 THE nm-connection-screen'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the nm-connection-screen package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nm-connection-screen 0.1.0\n"
+"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
+"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"PO-Revision-Date: 2026-12-04 20:40+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ur\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/nm-connection-screen.c:27
+msgid ""
+"Usage: nm-connection-screen [OPTION]...\n"
+"Touchscreen-friendly NetworkManager connection manager.\n"
+msgstr ""
+"استعمال: nm-connection-screen [اختیار]...\n"
+"ٹچ اسکرین کے لیے موزوں NetworkManager کنکشن مینیجر۔\n"
+
+#: src/nm-connection-screen.c:32
+msgid "start in fullscreen mode\n"
+msgstr "فل اسکرین موڈ میں شروع کریں\n"
+
+#: src/nm-connection-screen.c:34
+msgid "show only GROUP at startup\n"
+msgstr "آغاز پر صرف GROUP گروپ دکھائیں\n"
+
+#: src/nm-connection-screen.c:36
+msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
+msgstr "GROUP کی قدریں: all، wireless|wifi، wired|ethernet،\n"
+
+#: src/nm-connection-screen.c:38
+msgid "vpn, bluetooth, other, frequent, ungrouped\n"
+msgstr "vpn، bluetooth، other، frequent یا ungrouped\n"
+
+#: src/nm-connection-screen.c:40
+msgid "repeat for more verbose loggings\n"
+msgstr "مزید تفصیلی لاگ کے لیے دہرائیں\n"
+
+#: src/nm-connection-screen.c:42
+msgid "show less logging messages\n"
+msgstr "کم لاگ پیغامات دکھائیں\n"
+
+#: src/nm-connection-screen.c:44
+msgid "display this help and exit\n"
+msgstr "یہ مدد دکھائیں اور باہر نکلیں\n"
+
+#: src/nm-connection-screen.c:46
+msgid "output version information and exit\n"
+msgstr "ورژن کی معلومات دکھائیں اور باہر نکلیں\n"
+
+#: src/nm-connection-screen.c:48
+#, c-format
+msgid "Report bugs to: <%s>\n"
+msgstr "خرابیوں کی اطلاع یہاں دیں: <%s>\n"
+
+#: src/nm-connection-screen.c:99
+#, c-format
+msgid "Copyright (C) %d %s\n"
+msgstr "جملہ حقوق © %d %s\n"
+
+#: src/nm-connection-screen.c:100
+msgid ""
+"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr ""
+"لائسنس AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/nm-connection-screen.c:102
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr ""
+"یہ آزاد سافٹ ویئر ہے: آپ اسے تبدیل کرنے اور دوبارہ تقسیم کرنے کے لیے آزاد "
+"ہیں۔\n"
+
+#: src/nm-connection-screen.c:104
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr "یہ منصوبہ AI کے ذریعے استحصال اور AI کی بالادستی کی مخالفت کرتا ہے۔\n"
+
+#: src/nm-connection-screen.c:105
+msgid ""
+"This project rejects mindless MIT-style licensing and politically naive BSD-"
+"style licensing.\n"
+msgstr ""
+"یہ منصوبہ بے سوچے سمجھے MIT طرز کے لائسنس اور سیاسی طور پر سادہ لوح BSD طرز "
+"کے لائسنس کو مسترد کرتا ہے۔\n"
+
+#: src/nm-connection-screen.c:108
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "قانون کی اجازت کی حد تک، کوئی ضمانت نہیں ہے۔\n"
+
+#: src/app.c:199 src/conn_util.c:109
+msgid "Connected"
+msgstr "منسلک"
+
+#: src/app.c:223
+msgid "Scanning Wi-Fi…"
+msgstr "Wi-Fi اسکین ہو رہا ہے…"
+
+#: src/app.c:228
+msgid "Connections refreshed"
+msgstr "کنکشن تازہ کر دیے گئے"
+
+#: src/app.c:378 src/ui_connections.c:1690
+msgid "NM Connection Screen"
+msgstr "NM کنکشن اسکرین"
+
+#: src/app.c:396
+msgid "NM Connection"
+msgstr "NM کنکشن"
+
+#: src/app.c:429 src/ui_connections.c:1495
+msgid "Refresh"
+msgstr "تازہ کریں"
+
+#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
+msgid "Settings"
+msgstr "ترتیبات"
+
+#: src/app.c:436 src/ui_connections.c:1675
+msgid "About"
+msgstr "تعارف"
+
+#: src/app.c:446
+msgid "Menu"
+msgstr "مینو"
+
+#: src/app.c:453
+msgid "Icons"
+msgstr "آئیکن"
+
+#: src/app.c:454
+msgid "List"
+msgstr "فہرست"
+
+#: src/app.c:481
+msgid ""
+"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
+"Ctrl+S Scan · F5 Refresh"
+msgstr ""
+"Ctrl+Q باہر نکلیں · F1 شارٹ کٹس · Ctrl+, ترتیبات · Ctrl+1 آئیکن · Ctrl+2 "
+"فہرست · Ctrl+S اسکین · F5 تازہ کریں"
+
+#: src/conn_util.c:111
+msgid "Connecting"
+msgstr "منسلک ہو رہا ہے"
+
+#: src/conn_util.c:113
+msgid "Disconnecting"
+msgstr "منقطع ہو رہا ہے"
+
+#: src/conn_util.c:115
+msgid "Disconnected"
+msgstr "منقطع"
+
+#: src/conn_util.c:117
+msgid "Unknown"
+msgstr "نامعلوم"
+
+#: src/ui_connections.c:113
+msgid "Disconnecting…"
+msgstr "منقطع ہو رہا ہے…"
+
+#: src/ui_connections.c:116
+msgid "Connecting…"
+msgstr "منسلک ہو رہا ہے…"
+
+#: src/ui_connections.c:214
+msgid "never"
+msgstr ""
+
+#: src/ui_connections.c:217 src/ui_connections.c:221
+msgid "just now"
+msgstr ""
+
+#: src/ui_connections.c:224
+#, c-format
+msgid "%llum ago"
+msgstr ""
+
+#: src/ui_connections.c:227
+#, c-format
+msgid "%lluh ago"
+msgstr ""
+
+#: src/ui_connections.c:229
+#, c-format
+msgid "%llud ago"
+msgstr ""
+
+#: src/ui_connections.c:289
+msgid "Removed from group"
+msgstr "گروپ سے ہٹا دیا گیا"
+
+#: src/ui_connections.c:292
+msgid "Added to group"
+msgstr "گروپ میں شامل کر دیا گیا"
+
+#: src/ui_connections.c:327
+msgid "Group created"
+msgstr "گروپ بنا دیا گیا"
+
+#: src/ui_connections.c:334
+msgid "New group"
+msgstr "نیا گروپ"
+
+#: src/ui_connections.c:344
+msgid "Group name"
+msgstr "گروپ کا نام"
+
+#: src/ui_connections.c:348
+msgid "Cancel"
+msgstr "منسوخ کریں"
+
+#: src/ui_connections.c:349
+msgid "Create & add"
+msgstr "بنائیں اور شامل کریں"
+
+#: src/ui_connections.c:411
+msgid "Disconnect"
+msgstr "منقطع کریں"
+
+#: src/ui_connections.c:411
+msgid "Connect"
+msgstr "منسلک کریں"
+
+#: src/ui_connections.c:413
+msgid "Details…"
+msgstr "تفصیلات…"
+
+#: src/ui_connections.c:420
+msgid "No groups yet"
+msgstr "ابھی کوئی گروپ نہیں"
+
+#: src/ui_connections.c:435 src/ui_connections.c:1272
+msgid "Groups"
+msgstr "گروپس"
+
+#: src/ui_connections.c:447
+msgid "Add to new group…"
+msgstr "نئے گروپ میں شامل کریں…"
+
+#: src/ui_connections.c:512 src/ui_connections.c:738
+msgid "Autoconnect"
+msgstr "خودکار کنکشن"
+
+#: src/ui_connections.c:977
+msgid "CONNECTIONS"
+msgstr "کنکشنز"
+
+#: src/ui_connections.c:979
+msgid "All"
+msgstr "سب"
+
+#: src/ui_connections.c:982
+msgid "Wireless"
+msgstr "وائرلیس"
+
+#: src/ui_connections.c:985
+msgid "Wired"
+msgstr "تار والے"
+
+#: src/ui_connections.c:988
+msgid "VPN"
+msgstr "وی پی این"
+
+#: src/ui_connections.c:991
+msgid "Bluetooth"
+msgstr "بلوٹوتھ"
+
+#: src/ui_connections.c:994
+msgid "Other system"
+msgstr "دیگر"
+
+#: src/ui_connections.c:997
+msgid "SMART"
+msgstr "اسمارٹ"
+
+#: src/ui_connections.c:999 src/ui_connections.c:1493
+msgid "Frequent"
+msgstr "اکثر استعمال شدہ"
+
+#: src/ui_connections.c:1002 src/ui_connections.c:1494
+msgid "History"
+msgstr "تاریخچہ"
+
+#: src/ui_connections.c:1005
+msgid "Ungrouped"
+msgstr "بغیر گروپ"
+
+#: src/ui_connections.c:1008
+msgid "GROUPS"
+msgstr "گروپس"
+
+#: src/ui_connections.c:1019 src/ui_connections.c:1024
+msgid "Manage groups…"
+msgstr "گروپس کا انتظام…"
+
+#: src/ui_connections.c:1032 src/ui_scanner.c:310
+msgid "Wi-Fi Scan"
+msgstr "Wi-Fi اسکین"
+
+#: src/ui_connections.c:1076
+#, c-format
+msgid "%u connections"
+msgstr "%u کنکشن"
+
+#: src/ui_connections.c:1120
+msgid "Name"
+msgstr "نام"
+
+#: src/ui_connections.c:1121
+msgid "Type"
+msgstr "قسم"
+
+#: src/ui_connections.c:1122
+msgid "State"
+msgstr "حالت"
+
+#: src/ui_connections.c:1123
+msgid "Recent"
+msgstr "حالیہ"
+
+#: src/ui_connections.c:1124
+msgid "Uses"
+msgstr "استعمال"
+
+#: src/ui_connections.c:1189
+msgid "Icon updated"
+msgstr "آئیکن اپ ڈیٹ ہو گیا"
+
+#: src/ui_connections.c:1207
+msgid "Icon reset"
+msgstr "آئیکن ری سیٹ ہو گیا"
+
+#: src/ui_connections.c:1264
+msgid "Custom icon…"
+msgstr "حسب منشا آئیکن…"
+
+#: src/ui_connections.c:1265
+msgid "Reset icon"
+msgstr "آئیکن ری سیٹ کریں"
+
+#: src/ui_connections.c:1287
+msgid "No groups yet — use Manage groups."
+msgstr "ابھی کوئی گروپ نہیں — «گروپس کا انتظام» استعمال کریں۔"
+
+#: src/ui_connections.c:1291 src/ui_connections.c:1457
+#: src/ui_connections.c:1512 src/ui_connections.c:1556
+#: src/ui_connections.c:1618 src/ui_connections.c:1730
+msgid "Close"
+msgstr "بند کریں"
+
+#: src/ui_connections.c:1363
+msgid "Theme updated"
+msgstr "تھیم اپ ڈیٹ ہو گیا"
+
+#: src/ui_connections.c:1373 src/ui_connections.c:1603
+msgid "Appearance / Style"
+msgstr "ظاہری شکل / انداز"
+
+#: src/ui_connections.c:1384
+msgid "Choose a color style"
+msgstr "رنگوں کا انداز منتخب کریں"
+
+#: src/ui_connections.c:1391
+msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
+msgstr ""
+"تھیمز observer کے مطابق ہیں: light، dark، innocent، maiden، girl، morandi…"
+
+#: src/ui_connections.c:1469 src/ui_connections.c:1612
+msgid "Keyboard shortcuts"
+msgstr "کی بورڈ شارٹ کٹس"
+
+#: src/ui_connections.c:1480
+msgid "Shortcuts"
+msgstr "شارٹ کٹس"
+
+#: src/ui_connections.c:1486
+msgid "Quit"
+msgstr "باہر نکلیں"
+
+#: src/ui_connections.c:1487
+msgid "This shortcuts window"
+msgstr "یہ شارٹ کٹس ونڈو"
+
+#: src/ui_connections.c:1488
+msgid "Style / appearance"
+msgstr "انداز / ظاہری شکل"
+
+#: src/ui_connections.c:1489
+msgid "Icons view"
+msgstr "آئیکن منظر"
+
+#: src/ui_connections.c:1490
+msgid "List view"
+msgstr "فہرست منظر"
+
+#: src/ui_connections.c:1491
+msgid "Wi-Fi scanner"
+msgstr "Wi-Fi اسکینر"
+
+#: src/ui_connections.c:1492
+msgid "Wireless filter"
+msgstr "وائرلیس فلٹر"
+
+#: src/ui_connections.c:1527
+msgid "Manage groups"
+msgstr "گروپس کا انتظام"
+
+#: src/ui_connections.c:1545
+msgid "New group name"
+msgstr "نئے گروپ کا نام"
+
+#: src/ui_connections.c:1547
+msgid "Add"
+msgstr "شامل کریں"
+
+#: src/ui_connections.c:1548
+msgid "Delete last"
+msgstr "آخری حذف کریں"
+
+#: src/ui_connections.c:1695
+#, c-format
+msgid "Version %s"
+msgstr "ورژن %s"
+
+#: src/ui_connections.c:1702
+#, c-format
+msgid "Author: %s <%s>"
+msgstr "مصنف: %s <%s>"
+
+#: src/ui_connections.c:1708
+msgid "License: AGPL-3.0-or-later"
+msgstr "لائسنس: AGPL-3.0-or-later"
+
+#: src/ui_connections.c:1713
+msgid "Version history"
+msgstr "ورژن کی تاریخ"
+
+#: src/ui_scanner.c:324
+msgid "Signal"
+msgstr "سگنل"
+
+#: src/ui_scanner.c:331
+msgid "Channel"
+msgstr "چینل"

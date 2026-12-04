@@ -1,0 +1,450 @@
+# Thai translations for nm-connection-screen package.
+# Copyright (C) 2026 THE nm-connection-screen'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the nm-connection-screen package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nm-connection-screen 0.1.0\n"
+"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
+"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"PO-Revision-Date: 2026-12-04 20:40+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/nm-connection-screen.c:27
+msgid ""
+"Usage: nm-connection-screen [OPTION]...\n"
+"Touchscreen-friendly NetworkManager connection manager.\n"
+msgstr ""
+"วิธีใช้: nm-connection-screen [ตัวเลือก]...\n"
+"ตัวจัดการการเชื่อมต่อ NetworkManager ที่ใช้งานบนหน้าจอสัมผัสได้สะดวก\n"
+
+#: src/nm-connection-screen.c:32
+msgid "start in fullscreen mode\n"
+msgstr "เริ่มในโหมดเต็มหน้าจอ\n"
+
+#: src/nm-connection-screen.c:34
+msgid "show only GROUP at startup\n"
+msgstr "แสดงเฉพาะกลุ่ม GROUP เมื่อเริ่มโปรแกรม\n"
+
+#: src/nm-connection-screen.c:36
+msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
+msgstr "ค่าของ GROUP: all, wireless|wifi, wired|ethernet,\n"
+
+#: src/nm-connection-screen.c:38
+msgid "vpn, bluetooth, other, frequent, ungrouped\n"
+msgstr "vpn, bluetooth, other, frequent หรือ ungrouped\n"
+
+#: src/nm-connection-screen.c:40
+msgid "repeat for more verbose loggings\n"
+msgstr "ระบุซ้ำเพื่อบันทึกล็อกอย่างละเอียดยิ่งขึ้น\n"
+
+#: src/nm-connection-screen.c:42
+msgid "show less logging messages\n"
+msgstr "แสดงข้อความล็อกน้อยลง\n"
+
+#: src/nm-connection-screen.c:44
+msgid "display this help and exit\n"
+msgstr "แสดงวิธีใช้นี้แล้วออก\n"
+
+#: src/nm-connection-screen.c:46
+msgid "output version information and exit\n"
+msgstr "แสดงข้อมูลรุ่นแล้วออก\n"
+
+#: src/nm-connection-screen.c:48
+#, c-format
+msgid "Report bugs to: <%s>\n"
+msgstr "รายงานข้อผิดพลาดไปที่: <%s>\n"
+
+#: src/nm-connection-screen.c:99
+#, c-format
+msgid "Copyright (C) %d %s\n"
+msgstr "ลิขสิทธิ์ © %d %s\n"
+
+#: src/nm-connection-screen.c:100
+msgid ""
+"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr ""
+"สัญญาอนุญาต AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/nm-connection-screen.c:102
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "นี่คือซอฟต์แวร์เสรี: คุณมีอิสระที่จะแก้ไขและแจกจ่ายต่อ\n"
+
+#: src/nm-connection-screen.c:104
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr "โครงการนี้ต่อต้านการแสวงประโยชน์ด้วย AI และการครองอำนาจของ AI\n"
+
+#: src/nm-connection-screen.c:105
+msgid ""
+"This project rejects mindless MIT-style licensing and politically naive BSD-"
+"style licensing.\n"
+msgstr ""
+"โครงการนี้ปฏิเสธการอนุญาตแบบ MIT ที่ไร้การไตร่ตรอง และการอนุญาตแบบ BSD "
+"ที่ไร้เดียงสาทางการเมือง\n"
+
+#: src/nm-connection-screen.c:108
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "ไม่มีการรับประกันใด ๆ ทั้งสิ้น เท่าที่กฎหมายอนุญาต\n"
+
+#: src/app.c:199 src/conn_util.c:109
+msgid "Connected"
+msgstr "เชื่อมต่อแล้ว"
+
+#: src/app.c:223
+msgid "Scanning Wi-Fi…"
+msgstr "กำลังสแกน Wi-Fi…"
+
+#: src/app.c:228
+msgid "Connections refreshed"
+msgstr "รีเฟรชการเชื่อมต่อแล้ว"
+
+#: src/app.c:378 src/ui_connections.c:1690
+msgid "NM Connection Screen"
+msgstr "หน้าจอการเชื่อมต่อ NM"
+
+#: src/app.c:396
+msgid "NM Connection"
+msgstr "การเชื่อมต่อ NM"
+
+#: src/app.c:429 src/ui_connections.c:1495
+msgid "Refresh"
+msgstr "รีเฟรช"
+
+#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+#: src/app.c:436 src/ui_connections.c:1675
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+#: src/app.c:446
+msgid "Menu"
+msgstr "เมนู"
+
+#: src/app.c:453
+msgid "Icons"
+msgstr "ไอคอน"
+
+#: src/app.c:454
+msgid "List"
+msgstr "รายการ"
+
+#: src/app.c:481
+msgid ""
+"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
+"Ctrl+S Scan · F5 Refresh"
+msgstr ""
+"Ctrl+Q ออก · F1 ปุ่มลัด · Ctrl+, การตั้งค่า · Ctrl+1 ไอคอน · Ctrl+2 รายการ · "
+"Ctrl+S สแกน · F5 รีเฟรช"
+
+#: src/conn_util.c:111
+msgid "Connecting"
+msgstr "กำลังเชื่อมต่อ"
+
+#: src/conn_util.c:113
+msgid "Disconnecting"
+msgstr "กำลังตัดการเชื่อมต่อ"
+
+#: src/conn_util.c:115
+msgid "Disconnected"
+msgstr "ตัดการเชื่อมต่อแล้ว"
+
+#: src/conn_util.c:117
+msgid "Unknown"
+msgstr "ไม่ทราบ"
+
+#: src/ui_connections.c:113
+msgid "Disconnecting…"
+msgstr "กำลังตัดการเชื่อมต่อ…"
+
+#: src/ui_connections.c:116
+msgid "Connecting…"
+msgstr "กำลังเชื่อมต่อ…"
+
+#: src/ui_connections.c:214
+msgid "never"
+msgstr ""
+
+#: src/ui_connections.c:217 src/ui_connections.c:221
+msgid "just now"
+msgstr ""
+
+#: src/ui_connections.c:224
+#, c-format
+msgid "%llum ago"
+msgstr ""
+
+#: src/ui_connections.c:227
+#, c-format
+msgid "%lluh ago"
+msgstr ""
+
+#: src/ui_connections.c:229
+#, c-format
+msgid "%llud ago"
+msgstr ""
+
+#: src/ui_connections.c:289
+msgid "Removed from group"
+msgstr "นำออกจากกลุ่มแล้ว"
+
+#: src/ui_connections.c:292
+msgid "Added to group"
+msgstr "เพิ่มเข้ากลุ่มแล้ว"
+
+#: src/ui_connections.c:327
+msgid "Group created"
+msgstr "สร้างกลุ่มแล้ว"
+
+#: src/ui_connections.c:334
+msgid "New group"
+msgstr "กลุ่มใหม่"
+
+#: src/ui_connections.c:344
+msgid "Group name"
+msgstr "ชื่อกลุ่ม"
+
+#: src/ui_connections.c:348
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+#: src/ui_connections.c:349
+msgid "Create & add"
+msgstr "สร้างและเพิ่ม"
+
+#: src/ui_connections.c:411
+msgid "Disconnect"
+msgstr "ตัดการเชื่อมต่อ"
+
+#: src/ui_connections.c:411
+msgid "Connect"
+msgstr "เชื่อมต่อ"
+
+#: src/ui_connections.c:413
+msgid "Details…"
+msgstr "รายละเอียด…"
+
+#: src/ui_connections.c:420
+msgid "No groups yet"
+msgstr "ยังไม่มีกลุ่ม"
+
+#: src/ui_connections.c:435 src/ui_connections.c:1272
+msgid "Groups"
+msgstr "กลุ่ม"
+
+#: src/ui_connections.c:447
+msgid "Add to new group…"
+msgstr "เพิ่มเข้ากลุ่มใหม่…"
+
+#: src/ui_connections.c:512 src/ui_connections.c:738
+msgid "Autoconnect"
+msgstr "เชื่อมต่ออัตโนมัติ"
+
+#: src/ui_connections.c:977
+msgid "CONNECTIONS"
+msgstr "การเชื่อมต่อ"
+
+#: src/ui_connections.c:979
+msgid "All"
+msgstr "ทั้งหมด"
+
+#: src/ui_connections.c:982
+msgid "Wireless"
+msgstr "ไร้สาย"
+
+#: src/ui_connections.c:985
+msgid "Wired"
+msgstr "ใช้สาย"
+
+#: src/ui_connections.c:988
+msgid "VPN"
+msgstr "วีพีเอ็น"
+
+#: src/ui_connections.c:991
+msgid "Bluetooth"
+msgstr "บลูทูธ"
+
+#: src/ui_connections.c:994
+msgid "Other system"
+msgstr "อื่น ๆ"
+
+#: src/ui_connections.c:997
+msgid "SMART"
+msgstr "อัจฉริยะ"
+
+#: src/ui_connections.c:999 src/ui_connections.c:1493
+msgid "Frequent"
+msgstr "ใช้บ่อย"
+
+#: src/ui_connections.c:1002 src/ui_connections.c:1494
+msgid "History"
+msgstr "ประวัติ"
+
+#: src/ui_connections.c:1005
+msgid "Ungrouped"
+msgstr "ไม่มีกลุ่ม"
+
+#: src/ui_connections.c:1008
+msgid "GROUPS"
+msgstr "กลุ่ม"
+
+#: src/ui_connections.c:1019 src/ui_connections.c:1024
+msgid "Manage groups…"
+msgstr "จัดการกลุ่ม…"
+
+#: src/ui_connections.c:1032 src/ui_scanner.c:310
+msgid "Wi-Fi Scan"
+msgstr "สแกน Wi-Fi"
+
+#: src/ui_connections.c:1076
+#, c-format
+msgid "%u connections"
+msgstr "%u การเชื่อมต่อ"
+
+#: src/ui_connections.c:1120
+msgid "Name"
+msgstr "ชื่อ"
+
+#: src/ui_connections.c:1121
+msgid "Type"
+msgstr "ชนิด"
+
+#: src/ui_connections.c:1122
+msgid "State"
+msgstr "สถานะ"
+
+#: src/ui_connections.c:1123
+msgid "Recent"
+msgstr "ล่าสุด"
+
+#: src/ui_connections.c:1124
+msgid "Uses"
+msgstr "จำนวนครั้งที่ใช้"
+
+#: src/ui_connections.c:1189
+msgid "Icon updated"
+msgstr "ปรับปรุงไอคอนแล้ว"
+
+#: src/ui_connections.c:1207
+msgid "Icon reset"
+msgstr "รีเซ็ตไอคอนแล้ว"
+
+#: src/ui_connections.c:1264
+msgid "Custom icon…"
+msgstr "ไอคอนกำหนดเอง…"
+
+#: src/ui_connections.c:1265
+msgid "Reset icon"
+msgstr "รีเซ็ตไอคอน"
+
+#: src/ui_connections.c:1287
+msgid "No groups yet — use Manage groups."
+msgstr "ยังไม่มีกลุ่ม — ใช้ “จัดการกลุ่ม”"
+
+#: src/ui_connections.c:1291 src/ui_connections.c:1457
+#: src/ui_connections.c:1512 src/ui_connections.c:1556
+#: src/ui_connections.c:1618 src/ui_connections.c:1730
+msgid "Close"
+msgstr "ปิด"
+
+#: src/ui_connections.c:1363
+msgid "Theme updated"
+msgstr "ปรับปรุงธีมแล้ว"
+
+#: src/ui_connections.c:1373 src/ui_connections.c:1603
+msgid "Appearance / Style"
+msgstr "รูปลักษณ์ / สไตล์"
+
+#: src/ui_connections.c:1384
+msgid "Choose a color style"
+msgstr "เลือกสไตล์สี"
+
+#: src/ui_connections.c:1391
+msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
+msgstr "ธีมตรงกับ observer: light, dark, innocent, maiden, girl, morandi…"
+
+#: src/ui_connections.c:1469 src/ui_connections.c:1612
+msgid "Keyboard shortcuts"
+msgstr "ปุ่มลัดแป้นพิมพ์"
+
+#: src/ui_connections.c:1480
+msgid "Shortcuts"
+msgstr "ปุ่มลัด"
+
+#: src/ui_connections.c:1486
+msgid "Quit"
+msgstr "ออก"
+
+#: src/ui_connections.c:1487
+msgid "This shortcuts window"
+msgstr "หน้าต่างปุ่มลัดนี้"
+
+#: src/ui_connections.c:1488
+msgid "Style / appearance"
+msgstr "สไตล์ / รูปลักษณ์"
+
+#: src/ui_connections.c:1489
+msgid "Icons view"
+msgstr "มุมมองไอคอน"
+
+#: src/ui_connections.c:1490
+msgid "List view"
+msgstr "มุมมองรายการ"
+
+#: src/ui_connections.c:1491
+msgid "Wi-Fi scanner"
+msgstr "ตัวสแกน Wi-Fi"
+
+#: src/ui_connections.c:1492
+msgid "Wireless filter"
+msgstr "ตัวกรองไร้สาย"
+
+#: src/ui_connections.c:1527
+msgid "Manage groups"
+msgstr "จัดการกลุ่ม"
+
+#: src/ui_connections.c:1545
+msgid "New group name"
+msgstr "ชื่อกลุ่มใหม่"
+
+#: src/ui_connections.c:1547
+msgid "Add"
+msgstr "เพิ่ม"
+
+#: src/ui_connections.c:1548
+msgid "Delete last"
+msgstr "ลบกลุ่มสุดท้าย"
+
+#: src/ui_connections.c:1695
+#, c-format
+msgid "Version %s"
+msgstr "รุ่น %s"
+
+#: src/ui_connections.c:1702
+#, c-format
+msgid "Author: %s <%s>"
+msgstr "ผู้เขียน: %s <%s>"
+
+#: src/ui_connections.c:1708
+msgid "License: AGPL-3.0-or-later"
+msgstr "สัญญาอนุญาต: AGPL-3.0-or-later"
+
+#: src/ui_connections.c:1713
+msgid "Version history"
+msgstr "ประวัติรุ่น"
+
+#: src/ui_scanner.c:324
+msgid "Signal"
+msgstr "สัญญาณ"
+
+#: src/ui_scanner.c:331
+msgid "Channel"
+msgstr "ช่องสัญญาณ"

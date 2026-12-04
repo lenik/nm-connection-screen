@@ -1,0 +1,452 @@
+# German translations for nm-connection-screen package.
+# Copyright (C) 2026 THE nm-connection-screen'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the nm-connection-screen package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nm-connection-screen 0.1.0\n"
+"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
+"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"PO-Revision-Date: 2026-12-04 20:40+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/nm-connection-screen.c:27
+msgid ""
+"Usage: nm-connection-screen [OPTION]...\n"
+"Touchscreen-friendly NetworkManager connection manager.\n"
+msgstr ""
+"Aufruf: nm-connection-screen [OPTION]...\n"
+"Touchscreen-freundliche Verbindungsverwaltung für NetworkManager.\n"
+
+#: src/nm-connection-screen.c:32
+msgid "start in fullscreen mode\n"
+msgstr "im Vollbildmodus starten\n"
+
+#: src/nm-connection-screen.c:34
+msgid "show only GROUP at startup\n"
+msgstr "beim Start nur GROUP anzeigen\n"
+
+#: src/nm-connection-screen.c:36
+msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
+msgstr "GROUP ist eines von: all, wireless|wifi, wired|ethernet,\n"
+
+#: src/nm-connection-screen.c:38
+msgid "vpn, bluetooth, other, frequent, ungrouped\n"
+msgstr "vpn, bluetooth, other, frequent oder ungrouped\n"
+
+#: src/nm-connection-screen.c:40
+msgid "repeat for more verbose loggings\n"
+msgstr "mehrfach angeben für ausführlichere Protokollierung\n"
+
+#: src/nm-connection-screen.c:42
+msgid "show less logging messages\n"
+msgstr "weniger Protokollmeldungen anzeigen\n"
+
+#: src/nm-connection-screen.c:44
+msgid "display this help and exit\n"
+msgstr "diese Hilfe anzeigen und beenden\n"
+
+#: src/nm-connection-screen.c:46
+msgid "output version information and exit\n"
+msgstr "Versionsinformationen ausgeben und beenden\n"
+
+#: src/nm-connection-screen.c:48
+#, c-format
+msgid "Report bugs to: <%s>\n"
+msgstr "Fehler melden an: <%s>\n"
+
+#: src/nm-connection-screen.c:99
+#, c-format
+msgid "Copyright (C) %d %s\n"
+msgstr "Copyright © %d %s\n"
+
+#: src/nm-connection-screen.c:100
+msgid ""
+"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr ""
+"Lizenz AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/nm-connection-screen.c:102
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "Dies ist freie Software: Sie dürfen sie verändern und weitergeben.\n"
+
+#: src/nm-connection-screen.c:104
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr "Dieses Projekt wendet sich gegen KI-Ausbeutung und KI-Hegemonie.\n"
+
+#: src/nm-connection-screen.c:105
+msgid ""
+"This project rejects mindless MIT-style licensing and politically naive BSD-"
+"style licensing.\n"
+msgstr ""
+"Dieses Projekt lehnt gedankenlose Lizenzen nach MIT-Art und politisch naive "
+"Lizenzen nach BSD-Art ab.\n"
+
+#: src/nm-connection-screen.c:108
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "Es gibt KEINE GARANTIE, soweit gesetzlich zulässig.\n"
+
+#: src/app.c:199 src/conn_util.c:109
+msgid "Connected"
+msgstr "Verbunden"
+
+#: src/app.c:223
+msgid "Scanning Wi-Fi…"
+msgstr "WLAN wird durchsucht…"
+
+#: src/app.c:228
+msgid "Connections refreshed"
+msgstr "Verbindungen aktualisiert"
+
+#: src/app.c:378 src/ui_connections.c:1690
+msgid "NM Connection Screen"
+msgstr "NM-Verbindungsbildschirm"
+
+#: src/app.c:396
+msgid "NM Connection"
+msgstr "NM-Verbindung"
+
+#: src/app.c:429 src/ui_connections.c:1495
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: src/app.c:436 src/ui_connections.c:1675
+msgid "About"
+msgstr "Über"
+
+#: src/app.c:446
+msgid "Menu"
+msgstr "Menü"
+
+#: src/app.c:453
+msgid "Icons"
+msgstr "Symbole"
+
+#: src/app.c:454
+msgid "List"
+msgstr "Liste"
+
+#: src/app.c:481
+msgid ""
+"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
+"Ctrl+S Scan · F5 Refresh"
+msgstr ""
+"Strg+Q Beenden · F1 Tastenkürzel · Strg+, Einstellungen · Strg+1 Symbole · "
+"Strg+2 Liste · Strg+S Suchen · F5 Aktualisieren"
+
+#: src/conn_util.c:111
+msgid "Connecting"
+msgstr "Verbindung wird hergestellt"
+
+#: src/conn_util.c:113
+msgid "Disconnecting"
+msgstr "Verbindung wird getrennt"
+
+#: src/conn_util.c:115
+msgid "Disconnected"
+msgstr "Getrennt"
+
+#: src/conn_util.c:117
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: src/ui_connections.c:113
+msgid "Disconnecting…"
+msgstr "Wird getrennt…"
+
+#: src/ui_connections.c:116
+msgid "Connecting…"
+msgstr "Wird verbunden…"
+
+#: src/ui_connections.c:214
+msgid "never"
+msgstr "nie"
+
+#: src/ui_connections.c:217 src/ui_connections.c:221
+msgid "just now"
+msgstr "gerade eben"
+
+#: src/ui_connections.c:224
+#, c-format
+msgid "%llum ago"
+msgstr "vor %llu Min."
+
+#: src/ui_connections.c:227
+#, c-format
+msgid "%lluh ago"
+msgstr "vor %llu Std."
+
+#: src/ui_connections.c:229
+#, c-format
+msgid "%llud ago"
+msgstr "vor %llu T."
+
+#: src/ui_connections.c:289
+msgid "Removed from group"
+msgstr "Aus der Gruppe entfernt"
+
+#: src/ui_connections.c:292
+msgid "Added to group"
+msgstr "Zur Gruppe hinzugefügt"
+
+#: src/ui_connections.c:327
+msgid "Group created"
+msgstr "Gruppe erstellt"
+
+#: src/ui_connections.c:334
+msgid "New group"
+msgstr "Neue Gruppe"
+
+#: src/ui_connections.c:344
+msgid "Group name"
+msgstr "Gruppenname"
+
+#: src/ui_connections.c:348
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: src/ui_connections.c:349
+msgid "Create & add"
+msgstr "Erstellen und hinzufügen"
+
+#: src/ui_connections.c:411
+msgid "Disconnect"
+msgstr "Trennen"
+
+#: src/ui_connections.c:411
+msgid "Connect"
+msgstr "Verbinden"
+
+#: src/ui_connections.c:413
+msgid "Details…"
+msgstr "Einzelheiten…"
+
+#: src/ui_connections.c:420
+msgid "No groups yet"
+msgstr "Noch keine Gruppen"
+
+#: src/ui_connections.c:435 src/ui_connections.c:1272
+msgid "Groups"
+msgstr "Gruppen"
+
+#: src/ui_connections.c:447
+msgid "Add to new group…"
+msgstr "Zu neuer Gruppe hinzufügen…"
+
+#: src/ui_connections.c:512 src/ui_connections.c:738
+msgid "Autoconnect"
+msgstr "Automatisch verbinden"
+
+#: src/ui_connections.c:977
+msgid "CONNECTIONS"
+msgstr "VERBINDUNGEN"
+
+#: src/ui_connections.c:979
+msgid "All"
+msgstr "Alle"
+
+#: src/ui_connections.c:982
+msgid "Wireless"
+msgstr "WLAN"
+
+#: src/ui_connections.c:985
+msgid "Wired"
+msgstr "Kabelgebunden"
+
+#: src/ui_connections.c:988
+msgid "VPN"
+msgstr "VPN-Verbindungen"
+
+#: src/ui_connections.c:991
+msgid "Bluetooth"
+msgstr "Bluetooth-Verbindungen"
+
+#: src/ui_connections.c:994
+msgid "Other system"
+msgstr "Sonstige"
+
+#: src/ui_connections.c:997
+msgid "SMART"
+msgstr "INTELLIGENT"
+
+#: src/ui_connections.c:999 src/ui_connections.c:1493
+msgid "Frequent"
+msgstr "Häufig genutzt"
+
+#: src/ui_connections.c:1002 src/ui_connections.c:1494
+msgid "History"
+msgstr "Verlauf"
+
+#: src/ui_connections.c:1005
+msgid "Ungrouped"
+msgstr "Ohne Gruppe"
+
+#: src/ui_connections.c:1008
+msgid "GROUPS"
+msgstr "GRUPPEN"
+
+#: src/ui_connections.c:1019 src/ui_connections.c:1024
+msgid "Manage groups…"
+msgstr "Gruppen verwalten…"
+
+#: src/ui_connections.c:1032 src/ui_scanner.c:310
+msgid "Wi-Fi Scan"
+msgstr "WLAN-Suche"
+
+#: src/ui_connections.c:1076
+#, c-format
+msgid "%u connections"
+msgstr "%u Verbindungen"
+
+#: src/ui_connections.c:1120
+msgid "Name"
+msgstr "Bezeichnung"
+
+#: src/ui_connections.c:1121
+msgid "Type"
+msgstr "Typ"
+
+#: src/ui_connections.c:1122
+msgid "State"
+msgstr "Status"
+
+#: src/ui_connections.c:1123
+msgid "Recent"
+msgstr "Zuletzt"
+
+#: src/ui_connections.c:1124
+msgid "Uses"
+msgstr "Nutzungen"
+
+#: src/ui_connections.c:1189
+msgid "Icon updated"
+msgstr "Symbol aktualisiert"
+
+#: src/ui_connections.c:1207
+msgid "Icon reset"
+msgstr "Symbol zurückgesetzt"
+
+#: src/ui_connections.c:1264
+msgid "Custom icon…"
+msgstr "Eigenes Symbol…"
+
+#: src/ui_connections.c:1265
+msgid "Reset icon"
+msgstr "Symbol zurücksetzen"
+
+#: src/ui_connections.c:1287
+msgid "No groups yet — use Manage groups."
+msgstr "Noch keine Gruppen — verwenden Sie „Gruppen verwalten“."
+
+#: src/ui_connections.c:1291 src/ui_connections.c:1457
+#: src/ui_connections.c:1512 src/ui_connections.c:1556
+#: src/ui_connections.c:1618 src/ui_connections.c:1730
+msgid "Close"
+msgstr "Schließen"
+
+#: src/ui_connections.c:1363
+msgid "Theme updated"
+msgstr "Design aktualisiert"
+
+#: src/ui_connections.c:1373 src/ui_connections.c:1603
+msgid "Appearance / Style"
+msgstr "Darstellung / Stil"
+
+#: src/ui_connections.c:1384
+msgid "Choose a color style"
+msgstr "Farbstil auswählen"
+
+#: src/ui_connections.c:1391
+msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
+msgstr ""
+"Die Designs entsprechen denen von observer: light, dark, innocent, maiden, "
+"girl, morandi…"
+
+#: src/ui_connections.c:1469 src/ui_connections.c:1612
+msgid "Keyboard shortcuts"
+msgstr "Tastenkürzel"
+
+#: src/ui_connections.c:1480
+msgid "Shortcuts"
+msgstr "Kürzel"
+
+#: src/ui_connections.c:1486
+msgid "Quit"
+msgstr "Beenden"
+
+#: src/ui_connections.c:1487
+msgid "This shortcuts window"
+msgstr "Dieses Fenster mit Tastenkürzeln"
+
+#: src/ui_connections.c:1488
+msgid "Style / appearance"
+msgstr "Stil / Darstellung"
+
+#: src/ui_connections.c:1489
+msgid "Icons view"
+msgstr "Symbolansicht"
+
+#: src/ui_connections.c:1490
+msgid "List view"
+msgstr "Listenansicht"
+
+#: src/ui_connections.c:1491
+msgid "Wi-Fi scanner"
+msgstr "WLAN-Scanner"
+
+#: src/ui_connections.c:1492
+msgid "Wireless filter"
+msgstr "WLAN-Filter"
+
+#: src/ui_connections.c:1527
+msgid "Manage groups"
+msgstr "Gruppen verwalten"
+
+#: src/ui_connections.c:1545
+msgid "New group name"
+msgstr "Name der neuen Gruppe"
+
+#: src/ui_connections.c:1547
+msgid "Add"
+msgstr "Hinzufügen"
+
+#: src/ui_connections.c:1548
+msgid "Delete last"
+msgstr "Letzte löschen"
+
+#: src/ui_connections.c:1695
+#, c-format
+msgid "Version %s"
+msgstr "Programmversion %s"
+
+#: src/ui_connections.c:1702
+#, c-format
+msgid "Author: %s <%s>"
+msgstr "Autor: %s <%s>"
+
+#: src/ui_connections.c:1708
+msgid "License: AGPL-3.0-or-later"
+msgstr "Lizenz: AGPL-3.0-or-later"
+
+#: src/ui_connections.c:1713
+msgid "Version history"
+msgstr "Versionsverlauf"
+
+#: src/ui_scanner.c:324
+msgid "Signal"
+msgstr "Signalstärke"
+
+#: src/ui_scanner.c:331
+msgid "Channel"
+msgstr "Kanal"

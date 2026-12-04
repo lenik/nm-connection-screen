@@ -1,0 +1,453 @@
+# Esperanto translations for nm-connection-screen package.
+# Copyright (C) 2026 THE nm-connection-screen'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the nm-connection-screen package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nm-connection-screen 0.1.0\n"
+"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
+"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"PO-Revision-Date: 2026-12-04 20:40+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: eo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/nm-connection-screen.c:27
+msgid ""
+"Usage: nm-connection-screen [OPTION]...\n"
+"Touchscreen-friendly NetworkManager connection manager.\n"
+msgstr ""
+"Uzado: nm-connection-screen [OPCIO]...\n"
+"Konektmastrumilo por NetworkManager, oportuna por tuŝekranoj.\n"
+
+#: src/nm-connection-screen.c:32
+msgid "start in fullscreen mode\n"
+msgstr "lanĉi en tutekrana reĝimo\n"
+
+#: src/nm-connection-screen.c:34
+msgid "show only GROUP at startup\n"
+msgstr "montri nur la grupon GROUP je lanĉo\n"
+
+#: src/nm-connection-screen.c:36
+msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
+msgstr "GROUP povas esti: all, wireless|wifi, wired|ethernet,\n"
+
+#: src/nm-connection-screen.c:38
+msgid "vpn, bluetooth, other, frequent, ungrouped\n"
+msgstr "vpn, bluetooth, other, frequent aŭ ungrouped\n"
+
+#: src/nm-connection-screen.c:40
+msgid "repeat for more verbose loggings\n"
+msgstr "ripetu por pli detala protokolado\n"
+
+#: src/nm-connection-screen.c:42
+msgid "show less logging messages\n"
+msgstr "montri malpli da protokolaj mesaĝoj\n"
+
+#: src/nm-connection-screen.c:44
+msgid "display this help and exit\n"
+msgstr "montri ĉi tiun helpon kaj eliri\n"
+
+#: src/nm-connection-screen.c:46
+msgid "output version information and exit\n"
+msgstr "montri informon pri versio kaj eliri\n"
+
+#: src/nm-connection-screen.c:48
+#, c-format
+msgid "Report bugs to: <%s>\n"
+msgstr "Raportu cimojn al: <%s>\n"
+
+#: src/nm-connection-screen.c:99
+#, c-format
+msgid "Copyright (C) %d %s\n"
+msgstr "Kopirajto © %d %s\n"
+
+#: src/nm-connection-screen.c:100
+msgid ""
+"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr ""
+"Permesilo AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/nm-connection-screen.c:102
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "Ĉi tio estas libera programaro: vi rajtas ŝanĝi kaj redistribui ĝin.\n"
+
+#: src/nm-connection-screen.c:104
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr ""
+"Ĉi tiu projekto kontraŭas ekspluatadon per AI kaj la hegemonion de AI.\n"
+
+#: src/nm-connection-screen.c:105
+msgid ""
+"This project rejects mindless MIT-style licensing and politically naive BSD-"
+"style licensing.\n"
+msgstr ""
+"Ĉi tiu projekto rifuzas senpripensajn permesilojn laŭ MIT-stilo kaj politike "
+"naivajn permesilojn laŭ BSD-stilo.\n"
+
+#: src/nm-connection-screen.c:108
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "Estas NENIA GARANTIO, laŭ la mezuro permesata de la leĝo.\n"
+
+#: src/app.c:199 src/conn_util.c:109
+msgid "Connected"
+msgstr "Konektita"
+
+#: src/app.c:223
+msgid "Scanning Wi-Fi…"
+msgstr "Serĉante Wi-Fi-retojn…"
+
+#: src/app.c:228
+msgid "Connections refreshed"
+msgstr "Konektoj aktualigitaj"
+
+#: src/app.c:378 src/ui_connections.c:1690
+msgid "NM Connection Screen"
+msgstr "NM-Konekta Ekrano"
+
+#: src/app.c:396
+msgid "NM Connection"
+msgstr "NM-Konektoj"
+
+#: src/app.c:429 src/ui_connections.c:1495
+msgid "Refresh"
+msgstr "Aktualigi"
+
+#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
+msgid "Settings"
+msgstr "Agordoj"
+
+#: src/app.c:436 src/ui_connections.c:1675
+msgid "About"
+msgstr "Pri"
+
+#: src/app.c:446
+msgid "Menu"
+msgstr "Menuo"
+
+#: src/app.c:453
+msgid "Icons"
+msgstr "Piktogramoj"
+
+#: src/app.c:454
+msgid "List"
+msgstr "Listo"
+
+#: src/app.c:481
+msgid ""
+"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
+"Ctrl+S Scan · F5 Refresh"
+msgstr ""
+"Ctrl+Q Eliri · F1 Fulmoklavoj · Ctrl+, Agordoj · Ctrl+1 Piktogramoj · Ctrl+2 "
+"Listo · Ctrl+S Serĉi · F5 Aktualigi"
+
+#: src/conn_util.c:111
+msgid "Connecting"
+msgstr "Konektante"
+
+#: src/conn_util.c:113
+msgid "Disconnecting"
+msgstr "Malkonektante"
+
+#: src/conn_util.c:115
+msgid "Disconnected"
+msgstr "Malkonektita"
+
+#: src/conn_util.c:117
+msgid "Unknown"
+msgstr "Nekonata"
+
+#: src/ui_connections.c:113
+msgid "Disconnecting…"
+msgstr "Malkonektante…"
+
+#: src/ui_connections.c:116
+msgid "Connecting…"
+msgstr "Konektante…"
+
+#: src/ui_connections.c:214
+msgid "never"
+msgstr ""
+
+#: src/ui_connections.c:217 src/ui_connections.c:221
+msgid "just now"
+msgstr ""
+
+#: src/ui_connections.c:224
+#, c-format
+msgid "%llum ago"
+msgstr ""
+
+#: src/ui_connections.c:227
+#, c-format
+msgid "%lluh ago"
+msgstr ""
+
+#: src/ui_connections.c:229
+#, c-format
+msgid "%llud ago"
+msgstr ""
+
+#: src/ui_connections.c:289
+msgid "Removed from group"
+msgstr "Forigita el la grupo"
+
+#: src/ui_connections.c:292
+msgid "Added to group"
+msgstr "Aldonita al la grupo"
+
+#: src/ui_connections.c:327
+msgid "Group created"
+msgstr "Grupo kreita"
+
+#: src/ui_connections.c:334
+msgid "New group"
+msgstr "Nova grupo"
+
+#: src/ui_connections.c:344
+msgid "Group name"
+msgstr "Nomo de grupo"
+
+#: src/ui_connections.c:348
+msgid "Cancel"
+msgstr "Nuligi"
+
+#: src/ui_connections.c:349
+msgid "Create & add"
+msgstr "Krei kaj aldoni"
+
+#: src/ui_connections.c:411
+msgid "Disconnect"
+msgstr "Malkonekti"
+
+#: src/ui_connections.c:411
+msgid "Connect"
+msgstr "Konekti"
+
+#: src/ui_connections.c:413
+msgid "Details…"
+msgstr "Detaloj…"
+
+#: src/ui_connections.c:420
+msgid "No groups yet"
+msgstr "Ankoraŭ neniu grupo"
+
+#: src/ui_connections.c:435 src/ui_connections.c:1272
+msgid "Groups"
+msgstr "Grupoj"
+
+#: src/ui_connections.c:447
+msgid "Add to new group…"
+msgstr "Aldoni al nova grupo…"
+
+#: src/ui_connections.c:512 src/ui_connections.c:738
+msgid "Autoconnect"
+msgstr "Aŭtomata konekto"
+
+#: src/ui_connections.c:977
+msgid "CONNECTIONS"
+msgstr "KONEKTOJ"
+
+#: src/ui_connections.c:979
+msgid "All"
+msgstr "Ĉiuj"
+
+#: src/ui_connections.c:982
+msgid "Wireless"
+msgstr "Sendrataj"
+
+#: src/ui_connections.c:985
+msgid "Wired"
+msgstr "Drataj"
+
+#: src/ui_connections.c:988
+msgid "VPN"
+msgstr "VPN-konektoj"
+
+#: src/ui_connections.c:991
+msgid "Bluetooth"
+msgstr "Bludento"
+
+#: src/ui_connections.c:994
+msgid "Other system"
+msgstr "Aliaj"
+
+#: src/ui_connections.c:997
+msgid "SMART"
+msgstr "INTELIGENTAJ"
+
+#: src/ui_connections.c:999 src/ui_connections.c:1493
+msgid "Frequent"
+msgstr "Oftaj"
+
+#: src/ui_connections.c:1002 src/ui_connections.c:1494
+msgid "History"
+msgstr "Historio"
+
+#: src/ui_connections.c:1005
+msgid "Ungrouped"
+msgstr "Sengrupaj"
+
+#: src/ui_connections.c:1008
+msgid "GROUPS"
+msgstr "GRUPOJ"
+
+#: src/ui_connections.c:1019 src/ui_connections.c:1024
+msgid "Manage groups…"
+msgstr "Administri grupojn…"
+
+#: src/ui_connections.c:1032 src/ui_scanner.c:310
+msgid "Wi-Fi Scan"
+msgstr "Wi-Fi-serĉo"
+
+#: src/ui_connections.c:1076
+#, c-format
+msgid "%u connections"
+msgstr "%u konektoj"
+
+#: src/ui_connections.c:1120
+msgid "Name"
+msgstr "Nomo"
+
+#: src/ui_connections.c:1121
+msgid "Type"
+msgstr "Tipo"
+
+#: src/ui_connections.c:1122
+msgid "State"
+msgstr "Stato"
+
+#: src/ui_connections.c:1123
+msgid "Recent"
+msgstr "Lastatempe"
+
+#: src/ui_connections.c:1124
+msgid "Uses"
+msgstr "Uzoj"
+
+#: src/ui_connections.c:1189
+msgid "Icon updated"
+msgstr "Piktogramo ĝisdatigita"
+
+#: src/ui_connections.c:1207
+msgid "Icon reset"
+msgstr "Piktogramo restarigita"
+
+#: src/ui_connections.c:1264
+msgid "Custom icon…"
+msgstr "Propra piktogramo…"
+
+#: src/ui_connections.c:1265
+msgid "Reset icon"
+msgstr "Restarigi piktogramon"
+
+#: src/ui_connections.c:1287
+msgid "No groups yet — use Manage groups."
+msgstr "Ankoraŭ neniu grupo — uzu “Administri grupojn”."
+
+#: src/ui_connections.c:1291 src/ui_connections.c:1457
+#: src/ui_connections.c:1512 src/ui_connections.c:1556
+#: src/ui_connections.c:1618 src/ui_connections.c:1730
+msgid "Close"
+msgstr "Fermi"
+
+#: src/ui_connections.c:1363
+msgid "Theme updated"
+msgstr "Etoso ĝisdatigita"
+
+#: src/ui_connections.c:1373 src/ui_connections.c:1603
+msgid "Appearance / Style"
+msgstr "Aspekto / Stilo"
+
+#: src/ui_connections.c:1384
+msgid "Choose a color style"
+msgstr "Elektu kolorstilon"
+
+#: src/ui_connections.c:1391
+msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
+msgstr ""
+"La etosoj kongruas kun tiuj de observer: light, dark, innocent, maiden, "
+"girl, morandi…"
+
+#: src/ui_connections.c:1469 src/ui_connections.c:1612
+msgid "Keyboard shortcuts"
+msgstr "Klavkombinoj"
+
+#: src/ui_connections.c:1480
+msgid "Shortcuts"
+msgstr "Fulmoklavoj"
+
+#: src/ui_connections.c:1486
+msgid "Quit"
+msgstr "Eliri"
+
+#: src/ui_connections.c:1487
+msgid "This shortcuts window"
+msgstr "Ĉi tiu fenestro de fulmoklavoj"
+
+#: src/ui_connections.c:1488
+msgid "Style / appearance"
+msgstr "Stilo / aspekto"
+
+#: src/ui_connections.c:1489
+msgid "Icons view"
+msgstr "Piktograma vido"
+
+#: src/ui_connections.c:1490
+msgid "List view"
+msgstr "Lista vido"
+
+#: src/ui_connections.c:1491
+msgid "Wi-Fi scanner"
+msgstr "Wi-Fi-skanilo"
+
+#: src/ui_connections.c:1492
+msgid "Wireless filter"
+msgstr "Sendrata filtrilo"
+
+#: src/ui_connections.c:1527
+msgid "Manage groups"
+msgstr "Administri grupojn"
+
+#: src/ui_connections.c:1545
+msgid "New group name"
+msgstr "Nomo de nova grupo"
+
+#: src/ui_connections.c:1547
+msgid "Add"
+msgstr "Aldoni"
+
+#: src/ui_connections.c:1548
+msgid "Delete last"
+msgstr "Forigi la lastan"
+
+#: src/ui_connections.c:1695
+#, c-format
+msgid "Version %s"
+msgstr "Versio %s"
+
+#: src/ui_connections.c:1702
+#, c-format
+msgid "Author: %s <%s>"
+msgstr "Aŭtoro: %s <%s>"
+
+#: src/ui_connections.c:1708
+msgid "License: AGPL-3.0-or-later"
+msgstr "Permesilo: AGPL-3.0-or-later"
+
+#: src/ui_connections.c:1713
+msgid "Version history"
+msgstr "Historio de versioj"
+
+#: src/ui_scanner.c:324
+msgid "Signal"
+msgstr "Signalo"
+
+#: src/ui_scanner.c:331
+msgid "Channel"
+msgstr "Kanalo"

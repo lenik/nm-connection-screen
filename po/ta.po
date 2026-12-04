@@ -1,0 +1,454 @@
+# Tamil translations for nm-connection-screen package.
+# Copyright (C) 2026 THE nm-connection-screen'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the nm-connection-screen package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nm-connection-screen 0.1.0\n"
+"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
+"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"PO-Revision-Date: 2026-12-04 20:40+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/nm-connection-screen.c:27
+msgid ""
+"Usage: nm-connection-screen [OPTION]...\n"
+"Touchscreen-friendly NetworkManager connection manager.\n"
+msgstr ""
+"பயன்பாடு: nm-connection-screen [விருப்பம்]...\n"
+"தொடுதிரைக்கு ஏற்ற NetworkManager இணைப்பு மேலாளர்.\n"
+
+#: src/nm-connection-screen.c:32
+msgid "start in fullscreen mode\n"
+msgstr "முழுத்திரை பயன்முறையில் தொடங்கு\n"
+
+#: src/nm-connection-screen.c:34
+msgid "show only GROUP at startup\n"
+msgstr "தொடக்கத்தில் GROUP குழுவை மட்டும் காட்டு\n"
+
+#: src/nm-connection-screen.c:36
+msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
+msgstr "GROUP மதிப்புகள்: all, wireless|wifi, wired|ethernet,\n"
+
+#: src/nm-connection-screen.c:38
+msgid "vpn, bluetooth, other, frequent, ungrouped\n"
+msgstr "vpn, bluetooth, other, frequent அல்லது ungrouped\n"
+
+#: src/nm-connection-screen.c:40
+msgid "repeat for more verbose loggings\n"
+msgstr "மேலும் விரிவான பதிவுகளுக்கு மீண்டும் குறிப்பிடவும்\n"
+
+#: src/nm-connection-screen.c:42
+msgid "show less logging messages\n"
+msgstr "குறைவான பதிவுச் செய்திகளைக் காட்டு\n"
+
+#: src/nm-connection-screen.c:44
+msgid "display this help and exit\n"
+msgstr "இந்த உதவியைக் காட்டி வெளியேறு\n"
+
+#: src/nm-connection-screen.c:46
+msgid "output version information and exit\n"
+msgstr "பதிப்புத் தகவலைக் காட்டி வெளியேறு\n"
+
+#: src/nm-connection-screen.c:48
+#, c-format
+msgid "Report bugs to: <%s>\n"
+msgstr "வழுக்களைப் புகாரளிக்க: <%s>\n"
+
+#: src/nm-connection-screen.c:99
+#, c-format
+msgid "Copyright (C) %d %s\n"
+msgstr "பதிப்புரிமை © %d %s\n"
+
+#: src/nm-connection-screen.c:100
+msgid ""
+"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr ""
+"உரிமம் AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/nm-connection-screen.c:102
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr ""
+"இது கட்டற்ற மென்பொருள்: இதை மாற்றவும் மறுவிநியோகம் செய்யவும் உங்களுக்குச் சுதந்திரம் "
+"உண்டு.\n"
+
+#: src/nm-connection-screen.c:104
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr "இந்தத் திட்டம் AI மூலமான சுரண்டலையும் AI மேலாதிக்கத்தையும் எதிர்க்கிறது.\n"
+
+#: src/nm-connection-screen.c:105
+msgid ""
+"This project rejects mindless MIT-style licensing and politically naive BSD-"
+"style licensing.\n"
+msgstr ""
+"இந்தத் திட்டம் சிந்தனையற்ற MIT-பாணி உரிமங்களையும் அரசியல் ரீதியாக அப்பாவித்தனமான BSD-"
+"பாணி உரிமங்களையும் நிராகரிக்கிறது.\n"
+
+#: src/nm-connection-screen.c:108
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "சட்டம் அனுமதிக்கும் அளவுக்கு, எந்த உத்தரவாதமும் இல்லை.\n"
+
+#: src/app.c:199 src/conn_util.c:109
+msgid "Connected"
+msgstr "இணைக்கப்பட்டது"
+
+#: src/app.c:223
+msgid "Scanning Wi-Fi…"
+msgstr "Wi-Fi வருடப்படுகிறது…"
+
+#: src/app.c:228
+msgid "Connections refreshed"
+msgstr "இணைப்புகள் புதுப்பிக்கப்பட்டன"
+
+#: src/app.c:378 src/ui_connections.c:1690
+msgid "NM Connection Screen"
+msgstr "NM இணைப்புத் திரை"
+
+#: src/app.c:396
+msgid "NM Connection"
+msgstr "NM இணைப்பு"
+
+#: src/app.c:429 src/ui_connections.c:1495
+msgid "Refresh"
+msgstr "புதுப்பி"
+
+#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
+msgid "Settings"
+msgstr "அமைப்புகள்"
+
+#: src/app.c:436 src/ui_connections.c:1675
+msgid "About"
+msgstr "பற்றி"
+
+#: src/app.c:446
+msgid "Menu"
+msgstr "பட்டி"
+
+#: src/app.c:453
+msgid "Icons"
+msgstr "சின்னங்கள்"
+
+#: src/app.c:454
+msgid "List"
+msgstr "பட்டியல்"
+
+#: src/app.c:481
+msgid ""
+"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
+"Ctrl+S Scan · F5 Refresh"
+msgstr ""
+"Ctrl+Q வெளியேறு · F1 குறுக்குவழிகள் · Ctrl+, அமைப்புகள் · Ctrl+1 சின்னங்கள் · "
+"Ctrl+2 பட்டியல் · Ctrl+S வருடு · F5 புதுப்பி"
+
+#: src/conn_util.c:111
+msgid "Connecting"
+msgstr "இணைக்கப்படுகிறது"
+
+#: src/conn_util.c:113
+msgid "Disconnecting"
+msgstr "துண்டிக்கப்படுகிறது"
+
+#: src/conn_util.c:115
+msgid "Disconnected"
+msgstr "துண்டிக்கப்பட்டது"
+
+#: src/conn_util.c:117
+msgid "Unknown"
+msgstr "தெரியவில்லை"
+
+#: src/ui_connections.c:113
+msgid "Disconnecting…"
+msgstr "துண்டிக்கப்படுகிறது…"
+
+#: src/ui_connections.c:116
+msgid "Connecting…"
+msgstr "இணைக்கப்படுகிறது…"
+
+#: src/ui_connections.c:214
+msgid "never"
+msgstr ""
+
+#: src/ui_connections.c:217 src/ui_connections.c:221
+msgid "just now"
+msgstr ""
+
+#: src/ui_connections.c:224
+#, c-format
+msgid "%llum ago"
+msgstr ""
+
+#: src/ui_connections.c:227
+#, c-format
+msgid "%lluh ago"
+msgstr ""
+
+#: src/ui_connections.c:229
+#, c-format
+msgid "%llud ago"
+msgstr ""
+
+#: src/ui_connections.c:289
+msgid "Removed from group"
+msgstr "குழுவிலிருந்து நீக்கப்பட்டது"
+
+#: src/ui_connections.c:292
+msgid "Added to group"
+msgstr "குழுவில் சேர்க்கப்பட்டது"
+
+#: src/ui_connections.c:327
+msgid "Group created"
+msgstr "குழு உருவாக்கப்பட்டது"
+
+#: src/ui_connections.c:334
+msgid "New group"
+msgstr "புதிய குழு"
+
+#: src/ui_connections.c:344
+msgid "Group name"
+msgstr "குழுவின் பெயர்"
+
+#: src/ui_connections.c:348
+msgid "Cancel"
+msgstr "ரத்துசெய்"
+
+#: src/ui_connections.c:349
+msgid "Create & add"
+msgstr "உருவாக்கிச் சேர்"
+
+#: src/ui_connections.c:411
+msgid "Disconnect"
+msgstr "துண்டி"
+
+#: src/ui_connections.c:411
+msgid "Connect"
+msgstr "இணை"
+
+#: src/ui_connections.c:413
+msgid "Details…"
+msgstr "விவரங்கள்…"
+
+#: src/ui_connections.c:420
+msgid "No groups yet"
+msgstr "இன்னும் குழுக்கள் இல்லை"
+
+#: src/ui_connections.c:435 src/ui_connections.c:1272
+msgid "Groups"
+msgstr "குழுக்கள்"
+
+#: src/ui_connections.c:447
+msgid "Add to new group…"
+msgstr "புதிய குழுவில் சேர்…"
+
+#: src/ui_connections.c:512 src/ui_connections.c:738
+msgid "Autoconnect"
+msgstr "தானியங்கு இணைப்பு"
+
+#: src/ui_connections.c:977
+msgid "CONNECTIONS"
+msgstr "இணைப்புகள்"
+
+#: src/ui_connections.c:979
+msgid "All"
+msgstr "அனைத்தும்"
+
+#: src/ui_connections.c:982
+msgid "Wireless"
+msgstr "கம்பியற்றவை"
+
+#: src/ui_connections.c:985
+msgid "Wired"
+msgstr "கம்பி வழி"
+
+#: src/ui_connections.c:988
+msgid "VPN"
+msgstr "வி.பி.என்"
+
+#: src/ui_connections.c:991
+msgid "Bluetooth"
+msgstr "புளூடூத்"
+
+#: src/ui_connections.c:994
+msgid "Other system"
+msgstr "மற்றவை"
+
+#: src/ui_connections.c:997
+msgid "SMART"
+msgstr "ஸ்மார்ட்"
+
+#: src/ui_connections.c:999 src/ui_connections.c:1493
+msgid "Frequent"
+msgstr "அடிக்கடி பயன்படுத்தியவை"
+
+#: src/ui_connections.c:1002 src/ui_connections.c:1494
+msgid "History"
+msgstr "வரலாறு"
+
+#: src/ui_connections.c:1005
+msgid "Ungrouped"
+msgstr "குழுவற்றவை"
+
+#: src/ui_connections.c:1008
+msgid "GROUPS"
+msgstr "குழுக்கள்"
+
+#: src/ui_connections.c:1019 src/ui_connections.c:1024
+msgid "Manage groups…"
+msgstr "குழுக்களை நிர்வகி…"
+
+#: src/ui_connections.c:1032 src/ui_scanner.c:310
+msgid "Wi-Fi Scan"
+msgstr "Wi-Fi வருடல்"
+
+#: src/ui_connections.c:1076
+#, c-format
+msgid "%u connections"
+msgstr "%u இணைப்புகள்"
+
+#: src/ui_connections.c:1120
+msgid "Name"
+msgstr "பெயர்"
+
+#: src/ui_connections.c:1121
+msgid "Type"
+msgstr "வகை"
+
+#: src/ui_connections.c:1122
+msgid "State"
+msgstr "நிலை"
+
+#: src/ui_connections.c:1123
+msgid "Recent"
+msgstr "சமீபத்தியது"
+
+#: src/ui_connections.c:1124
+msgid "Uses"
+msgstr "பயன்பாடுகள்"
+
+#: src/ui_connections.c:1189
+msgid "Icon updated"
+msgstr "சின்னம் புதுப்பிக்கப்பட்டது"
+
+#: src/ui_connections.c:1207
+msgid "Icon reset"
+msgstr "சின்னம் மீட்டமைக்கப்பட்டது"
+
+#: src/ui_connections.c:1264
+msgid "Custom icon…"
+msgstr "தனிப்பயன் சின்னம்…"
+
+#: src/ui_connections.c:1265
+msgid "Reset icon"
+msgstr "சின்னத்தை மீட்டமை"
+
+#: src/ui_connections.c:1287
+msgid "No groups yet — use Manage groups."
+msgstr "இன்னும் குழுக்கள் இல்லை — “குழுக்களை நிர்வகி” என்பதைப் பயன்படுத்தவும்."
+
+#: src/ui_connections.c:1291 src/ui_connections.c:1457
+#: src/ui_connections.c:1512 src/ui_connections.c:1556
+#: src/ui_connections.c:1618 src/ui_connections.c:1730
+msgid "Close"
+msgstr "மூடு"
+
+#: src/ui_connections.c:1363
+msgid "Theme updated"
+msgstr "கருப்பொருள் புதுப்பிக்கப்பட்டது"
+
+#: src/ui_connections.c:1373 src/ui_connections.c:1603
+msgid "Appearance / Style"
+msgstr "தோற்றம் / பாணி"
+
+#: src/ui_connections.c:1384
+msgid "Choose a color style"
+msgstr "வண்ணப் பாணியைத் தேர்ந்தெடுக்கவும்"
+
+#: src/ui_connections.c:1391
+msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
+msgstr ""
+"கருப்பொருள்கள் observer உடன் ஒத்துள்ளன: light, dark, innocent, maiden, girl, "
+"morandi…"
+
+#: src/ui_connections.c:1469 src/ui_connections.c:1612
+msgid "Keyboard shortcuts"
+msgstr "விசைப்பலகை குறுக்குவழிகள்"
+
+#: src/ui_connections.c:1480
+msgid "Shortcuts"
+msgstr "குறுக்குவழிகள்"
+
+#: src/ui_connections.c:1486
+msgid "Quit"
+msgstr "வெளியேறு"
+
+#: src/ui_connections.c:1487
+msgid "This shortcuts window"
+msgstr "இந்தக் குறுக்குவழிகள் சாளரம்"
+
+#: src/ui_connections.c:1488
+msgid "Style / appearance"
+msgstr "பாணி / தோற்றம்"
+
+#: src/ui_connections.c:1489
+msgid "Icons view"
+msgstr "சின்னக் காட்சி"
+
+#: src/ui_connections.c:1490
+msgid "List view"
+msgstr "பட்டியல் காட்சி"
+
+#: src/ui_connections.c:1491
+msgid "Wi-Fi scanner"
+msgstr "Wi-Fi வருடி"
+
+#: src/ui_connections.c:1492
+msgid "Wireless filter"
+msgstr "கம்பியற்ற வடிகட்டி"
+
+#: src/ui_connections.c:1527
+msgid "Manage groups"
+msgstr "குழுக்களை நிர்வகி"
+
+#: src/ui_connections.c:1545
+msgid "New group name"
+msgstr "புதிய குழுவின் பெயர்"
+
+#: src/ui_connections.c:1547
+msgid "Add"
+msgstr "சேர்"
+
+#: src/ui_connections.c:1548
+msgid "Delete last"
+msgstr "கடைசியை நீக்கு"
+
+#: src/ui_connections.c:1695
+#, c-format
+msgid "Version %s"
+msgstr "பதிப்பு %s"
+
+#: src/ui_connections.c:1702
+#, c-format
+msgid "Author: %s <%s>"
+msgstr "ஆசிரியர்: %s <%s>"
+
+#: src/ui_connections.c:1708
+msgid "License: AGPL-3.0-or-later"
+msgstr "உரிமம்: AGPL-3.0-or-later"
+
+#: src/ui_connections.c:1713
+msgid "Version history"
+msgstr "பதிப்பு வரலாறு"
+
+#: src/ui_scanner.c:324
+msgid "Signal"
+msgstr "சமிக்ஞை"
+
+#: src/ui_scanner.c:331
+msgid "Channel"
+msgstr "அலைவரிசை"

@@ -1,0 +1,452 @@
+# Korean translations for nm-connection-screen package.
+# Copyright (C) 2026 THE nm-connection-screen'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the nm-connection-screen package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nm-connection-screen 0.1.0\n"
+"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
+"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"PO-Revision-Date: 2026-12-04 20:40+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/nm-connection-screen.c:27
+msgid ""
+"Usage: nm-connection-screen [OPTION]...\n"
+"Touchscreen-friendly NetworkManager connection manager.\n"
+msgstr ""
+"사용법: nm-connection-screen [옵션]...\n"
+"터치스크린에 적합한 NetworkManager 연결 관리자입니다.\n"
+
+#: src/nm-connection-screen.c:32
+msgid "start in fullscreen mode\n"
+msgstr "전체 화면 모드로 시작\n"
+
+#: src/nm-connection-screen.c:34
+msgid "show only GROUP at startup\n"
+msgstr "시작할 때 GROUP 그룹만 표시\n"
+
+#: src/nm-connection-screen.c:36
+msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
+msgstr "GROUP 값: all, wireless|wifi, wired|ethernet,\n"
+
+#: src/nm-connection-screen.c:38
+msgid "vpn, bluetooth, other, frequent, ungrouped\n"
+msgstr "vpn, bluetooth, other, frequent, ungrouped 중 하나\n"
+
+#: src/nm-connection-screen.c:40
+msgid "repeat for more verbose loggings\n"
+msgstr "반복 지정하면 더 자세한 로그 출력\n"
+
+#: src/nm-connection-screen.c:42
+msgid "show less logging messages\n"
+msgstr "로그 메시지를 줄여서 표시\n"
+
+#: src/nm-connection-screen.c:44
+msgid "display this help and exit\n"
+msgstr "이 도움말을 표시하고 종료\n"
+
+#: src/nm-connection-screen.c:46
+msgid "output version information and exit\n"
+msgstr "버전 정보를 출력하고 종료\n"
+
+#: src/nm-connection-screen.c:48
+#, c-format
+msgid "Report bugs to: <%s>\n"
+msgstr "버그 신고: <%s>\n"
+
+#: src/nm-connection-screen.c:99
+#, c-format
+msgid "Copyright (C) %d %s\n"
+msgstr "저작권 © %d %s\n"
+
+#: src/nm-connection-screen.c:100
+msgid ""
+"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "라이선스 AGPL-3.0 이상: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/nm-connection-screen.c:102
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr ""
+"이 프로그램은 자유 소프트웨어입니다: 자유롭게 수정하고 재배포할 수 있습니"
+"다.\n"
+
+#: src/nm-connection-screen.c:104
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr "이 프로젝트는 AI 착취와 AI 패권에 반대합니다.\n"
+
+#: src/nm-connection-screen.c:105
+msgid ""
+"This project rejects mindless MIT-style licensing and politically naive BSD-"
+"style licensing.\n"
+msgstr ""
+"이 프로젝트는 무분별한 MIT 방식의 라이선스와 정치적으로 순진한 BSD 방식의 라"
+"이선스를 거부합니다.\n"
+
+#: src/nm-connection-screen.c:108
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "법이 허용하는 범위 내에서 어떠한 보증도 하지 않습니다.\n"
+
+#: src/app.c:199 src/conn_util.c:109
+msgid "Connected"
+msgstr "연결됨"
+
+#: src/app.c:223
+msgid "Scanning Wi-Fi…"
+msgstr "Wi-Fi 검색 중…"
+
+#: src/app.c:228
+msgid "Connections refreshed"
+msgstr "연결 목록을 새로 고쳤습니다"
+
+#: src/app.c:378 src/ui_connections.c:1690
+msgid "NM Connection Screen"
+msgstr "NM 연결 화면"
+
+#: src/app.c:396
+msgid "NM Connection"
+msgstr "NM 연결"
+
+#: src/app.c:429 src/ui_connections.c:1495
+msgid "Refresh"
+msgstr "새로 고침"
+
+#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
+msgid "Settings"
+msgstr "설정"
+
+#: src/app.c:436 src/ui_connections.c:1675
+msgid "About"
+msgstr "정보"
+
+#: src/app.c:446
+msgid "Menu"
+msgstr "메뉴"
+
+#: src/app.c:453
+msgid "Icons"
+msgstr "아이콘"
+
+#: src/app.c:454
+msgid "List"
+msgstr "목록"
+
+#: src/app.c:481
+msgid ""
+"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
+"Ctrl+S Scan · F5 Refresh"
+msgstr ""
+"Ctrl+Q 종료 · F1 단축키 · Ctrl+, 설정 · Ctrl+1 아이콘 · Ctrl+2 목록 · Ctrl+S "
+"검색 · F5 새로 고침"
+
+#: src/conn_util.c:111
+msgid "Connecting"
+msgstr "연결 중"
+
+#: src/conn_util.c:113
+msgid "Disconnecting"
+msgstr "연결 해제 중"
+
+#: src/conn_util.c:115
+msgid "Disconnected"
+msgstr "연결 해제됨"
+
+#: src/conn_util.c:117
+msgid "Unknown"
+msgstr "알 수 없음"
+
+#: src/ui_connections.c:113
+msgid "Disconnecting…"
+msgstr "연결을 해제하는 중…"
+
+#: src/ui_connections.c:116
+msgid "Connecting…"
+msgstr "연결하는 중…"
+
+#: src/ui_connections.c:214
+msgid "never"
+msgstr ""
+
+#: src/ui_connections.c:217 src/ui_connections.c:221
+msgid "just now"
+msgstr ""
+
+#: src/ui_connections.c:224
+#, c-format
+msgid "%llum ago"
+msgstr ""
+
+#: src/ui_connections.c:227
+#, c-format
+msgid "%lluh ago"
+msgstr ""
+
+#: src/ui_connections.c:229
+#, c-format
+msgid "%llud ago"
+msgstr ""
+
+#: src/ui_connections.c:289
+msgid "Removed from group"
+msgstr "그룹에서 제거했습니다"
+
+#: src/ui_connections.c:292
+msgid "Added to group"
+msgstr "그룹에 추가했습니다"
+
+#: src/ui_connections.c:327
+msgid "Group created"
+msgstr "그룹을 만들었습니다"
+
+#: src/ui_connections.c:334
+msgid "New group"
+msgstr "새 그룹"
+
+#: src/ui_connections.c:344
+msgid "Group name"
+msgstr "그룹 이름"
+
+#: src/ui_connections.c:348
+msgid "Cancel"
+msgstr "취소"
+
+#: src/ui_connections.c:349
+msgid "Create & add"
+msgstr "만들고 추가"
+
+#: src/ui_connections.c:411
+msgid "Disconnect"
+msgstr "연결 해제"
+
+#: src/ui_connections.c:411
+msgid "Connect"
+msgstr "연결"
+
+#: src/ui_connections.c:413
+msgid "Details…"
+msgstr "자세히…"
+
+#: src/ui_connections.c:420
+msgid "No groups yet"
+msgstr "아직 그룹이 없습니다"
+
+#: src/ui_connections.c:435 src/ui_connections.c:1272
+msgid "Groups"
+msgstr "그룹"
+
+#: src/ui_connections.c:447
+msgid "Add to new group…"
+msgstr "새 그룹에 추가…"
+
+#: src/ui_connections.c:512 src/ui_connections.c:738
+msgid "Autoconnect"
+msgstr "자동 연결"
+
+#: src/ui_connections.c:977
+msgid "CONNECTIONS"
+msgstr "연결"
+
+#: src/ui_connections.c:979
+msgid "All"
+msgstr "전체"
+
+#: src/ui_connections.c:982
+msgid "Wireless"
+msgstr "무선"
+
+#: src/ui_connections.c:985
+msgid "Wired"
+msgstr "유선"
+
+#: src/ui_connections.c:988
+msgid "VPN"
+msgstr "VPN 연결"
+
+#: src/ui_connections.c:991
+msgid "Bluetooth"
+msgstr "블루투스"
+
+#: src/ui_connections.c:994
+msgid "Other system"
+msgstr "기타"
+
+#: src/ui_connections.c:997
+msgid "SMART"
+msgstr "스마트"
+
+#: src/ui_connections.c:999 src/ui_connections.c:1493
+msgid "Frequent"
+msgstr "자주 사용"
+
+#: src/ui_connections.c:1002 src/ui_connections.c:1494
+msgid "History"
+msgstr "기록"
+
+#: src/ui_connections.c:1005
+msgid "Ungrouped"
+msgstr "그룹 없음"
+
+#: src/ui_connections.c:1008
+msgid "GROUPS"
+msgstr "그룹"
+
+#: src/ui_connections.c:1019 src/ui_connections.c:1024
+msgid "Manage groups…"
+msgstr "그룹 관리…"
+
+#: src/ui_connections.c:1032 src/ui_scanner.c:310
+msgid "Wi-Fi Scan"
+msgstr "Wi-Fi 검색"
+
+#: src/ui_connections.c:1076
+#, c-format
+msgid "%u connections"
+msgstr "연결 %u개"
+
+#: src/ui_connections.c:1120
+msgid "Name"
+msgstr "이름"
+
+#: src/ui_connections.c:1121
+msgid "Type"
+msgstr "종류"
+
+#: src/ui_connections.c:1122
+msgid "State"
+msgstr "상태"
+
+#: src/ui_connections.c:1123
+msgid "Recent"
+msgstr "최근 사용"
+
+#: src/ui_connections.c:1124
+msgid "Uses"
+msgstr "사용 횟수"
+
+#: src/ui_connections.c:1189
+msgid "Icon updated"
+msgstr "아이콘을 변경했습니다"
+
+#: src/ui_connections.c:1207
+msgid "Icon reset"
+msgstr "아이콘을 초기화했습니다"
+
+#: src/ui_connections.c:1264
+msgid "Custom icon…"
+msgstr "사용자 지정 아이콘…"
+
+#: src/ui_connections.c:1265
+msgid "Reset icon"
+msgstr "아이콘 초기화"
+
+#: src/ui_connections.c:1287
+msgid "No groups yet — use Manage groups."
+msgstr "아직 그룹이 없습니다 — ‘그룹 관리’를 사용하세요."
+
+#: src/ui_connections.c:1291 src/ui_connections.c:1457
+#: src/ui_connections.c:1512 src/ui_connections.c:1556
+#: src/ui_connections.c:1618 src/ui_connections.c:1730
+msgid "Close"
+msgstr "닫기"
+
+#: src/ui_connections.c:1363
+msgid "Theme updated"
+msgstr "테마를 변경했습니다"
+
+#: src/ui_connections.c:1373 src/ui_connections.c:1603
+msgid "Appearance / Style"
+msgstr "모양 / 스타일"
+
+#: src/ui_connections.c:1384
+msgid "Choose a color style"
+msgstr "색상 스타일 선택"
+
+#: src/ui_connections.c:1391
+msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
+msgstr ""
+"테마는 observer와 같습니다: light, dark, innocent, maiden, girl, morandi…"
+
+#: src/ui_connections.c:1469 src/ui_connections.c:1612
+msgid "Keyboard shortcuts"
+msgstr "키보드 단축키"
+
+#: src/ui_connections.c:1480
+msgid "Shortcuts"
+msgstr "단축키"
+
+#: src/ui_connections.c:1486
+msgid "Quit"
+msgstr "종료"
+
+#: src/ui_connections.c:1487
+msgid "This shortcuts window"
+msgstr "이 단축키 창"
+
+#: src/ui_connections.c:1488
+msgid "Style / appearance"
+msgstr "스타일 / 모양"
+
+#: src/ui_connections.c:1489
+msgid "Icons view"
+msgstr "아이콘 보기"
+
+#: src/ui_connections.c:1490
+msgid "List view"
+msgstr "목록 보기"
+
+#: src/ui_connections.c:1491
+msgid "Wi-Fi scanner"
+msgstr "Wi-Fi 스캐너"
+
+#: src/ui_connections.c:1492
+msgid "Wireless filter"
+msgstr "무선 필터"
+
+#: src/ui_connections.c:1527
+msgid "Manage groups"
+msgstr "그룹 관리"
+
+#: src/ui_connections.c:1545
+msgid "New group name"
+msgstr "새 그룹 이름"
+
+#: src/ui_connections.c:1547
+msgid "Add"
+msgstr "추가"
+
+#: src/ui_connections.c:1548
+msgid "Delete last"
+msgstr "마지막 그룹 삭제"
+
+#: src/ui_connections.c:1695
+#, c-format
+msgid "Version %s"
+msgstr "버전 %s"
+
+#: src/ui_connections.c:1702
+#, c-format
+msgid "Author: %s <%s>"
+msgstr "저자: %s <%s>"
+
+#: src/ui_connections.c:1708
+msgid "License: AGPL-3.0-or-later"
+msgstr "라이선스: AGPL-3.0 이상"
+
+#: src/ui_connections.c:1713
+msgid "Version history"
+msgstr "버전 기록"
+
+#: src/ui_scanner.c:324
+msgid "Signal"
+msgstr "신호"
+
+#: src/ui_scanner.c:331
+msgid "Channel"
+msgstr "채널"

@@ -1,0 +1,453 @@
+# Arabic translations for nm-connection-screen package.
+# Copyright (C) 2026 THE nm-connection-screen'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the nm-connection-screen package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nm-connection-screen 0.1.0\n"
+"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
+"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"PO-Revision-Date: 2026-12-04 20:40+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#: src/nm-connection-screen.c:27
+msgid ""
+"Usage: nm-connection-screen [OPTION]...\n"
+"Touchscreen-friendly NetworkManager connection manager.\n"
+msgstr ""
+"الاستخدام: nm-connection-screen [خيار]...\n"
+"مدير اتصالات NetworkManager ملائم لشاشات اللمس.\n"
+
+#: src/nm-connection-screen.c:32
+msgid "start in fullscreen mode\n"
+msgstr "البدء في وضع ملء الشاشة\n"
+
+#: src/nm-connection-screen.c:34
+msgid "show only GROUP at startup\n"
+msgstr "عرض المجموعة GROUP فقط عند البدء\n"
+
+#: src/nm-connection-screen.c:36
+msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
+msgstr "قيم GROUP: all، wireless|wifi، wired|ethernet،\n"
+
+#: src/nm-connection-screen.c:38
+msgid "vpn, bluetooth, other, frequent, ungrouped\n"
+msgstr "vpn، bluetooth، other، frequent أو ungrouped\n"
+
+#: src/nm-connection-screen.c:40
+msgid "repeat for more verbose loggings\n"
+msgstr "كرّر الخيار للحصول على سجلات أكثر تفصيلًا\n"
+
+#: src/nm-connection-screen.c:42
+msgid "show less logging messages\n"
+msgstr "عرض رسائل سجل أقل\n"
+
+#: src/nm-connection-screen.c:44
+msgid "display this help and exit\n"
+msgstr "عرض هذه المساعدة ثم الخروج\n"
+
+#: src/nm-connection-screen.c:46
+msgid "output version information and exit\n"
+msgstr "عرض معلومات الإصدار ثم الخروج\n"
+
+#: src/nm-connection-screen.c:48
+#, c-format
+msgid "Report bugs to: <%s>\n"
+msgstr "أبلغ عن العلل إلى: <%s>\n"
+
+#: src/nm-connection-screen.c:99
+#, c-format
+msgid "Copyright (C) %d %s\n"
+msgstr "حقوق النشر © %d %s\n"
+
+#: src/nm-connection-screen.c:100
+msgid ""
+"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr ""
+"الرخصة AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/nm-connection-screen.c:102
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "هذا برنامج حر: لك حرية تعديله وإعادة توزيعه.\n"
+
+#: src/nm-connection-screen.c:104
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr ""
+"يعارض هذا المشروع الاستغلال عبر الذكاء الاصطناعي وهيمنة الذكاء الاصطناعي.\n"
+
+#: src/nm-connection-screen.c:105
+msgid ""
+"This project rejects mindless MIT-style licensing and politically naive BSD-"
+"style licensing.\n"
+msgstr ""
+"يرفض هذا المشروع الترخيص الطائش على نمط MIT والترخيص الساذج سياسيًا على نمط "
+"BSD.\n"
+
+#: src/nm-connection-screen.c:108
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "لا يوجد أي ضمان، في الحدود التي يسمح بها القانون.\n"
+
+#: src/app.c:199 src/conn_util.c:109
+msgid "Connected"
+msgstr "متصل"
+
+#: src/app.c:223
+msgid "Scanning Wi-Fi…"
+msgstr "جارٍ البحث عن شبكات Wi-Fi…"
+
+#: src/app.c:228
+msgid "Connections refreshed"
+msgstr "تم تحديث الاتصالات"
+
+#: src/app.c:378 src/ui_connections.c:1690
+msgid "NM Connection Screen"
+msgstr "شاشة اتصالات NM"
+
+#: src/app.c:396
+msgid "NM Connection"
+msgstr "اتصالات NM"
+
+#: src/app.c:429 src/ui_connections.c:1495
+msgid "Refresh"
+msgstr "تحديث"
+
+#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: src/app.c:436 src/ui_connections.c:1675
+msgid "About"
+msgstr "حول"
+
+#: src/app.c:446
+msgid "Menu"
+msgstr "القائمة الرئيسية"
+
+#: src/app.c:453
+msgid "Icons"
+msgstr "أيقونات"
+
+#: src/app.c:454
+msgid "List"
+msgstr "قائمة"
+
+#: src/app.c:481
+msgid ""
+"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
+"Ctrl+S Scan · F5 Refresh"
+msgstr ""
+"Ctrl+Q خروج · F1 الاختصارات · Ctrl+, الإعدادات · Ctrl+1 أيقونات · Ctrl+2 "
+"قائمة · Ctrl+S بحث · F5 تحديث"
+
+#: src/conn_util.c:111
+msgid "Connecting"
+msgstr "جارٍ الاتصال"
+
+#: src/conn_util.c:113
+msgid "Disconnecting"
+msgstr "جارٍ قطع الاتصال"
+
+#: src/conn_util.c:115
+msgid "Disconnected"
+msgstr "غير متصل"
+
+#: src/conn_util.c:117
+msgid "Unknown"
+msgstr "غير معروف"
+
+#: src/ui_connections.c:113
+msgid "Disconnecting…"
+msgstr "جارٍ قطع الاتصال…"
+
+#: src/ui_connections.c:116
+msgid "Connecting…"
+msgstr "جارٍ الاتصال…"
+
+#: src/ui_connections.c:214
+msgid "never"
+msgstr ""
+
+#: src/ui_connections.c:217 src/ui_connections.c:221
+msgid "just now"
+msgstr ""
+
+#: src/ui_connections.c:224
+#, c-format
+msgid "%llum ago"
+msgstr ""
+
+#: src/ui_connections.c:227
+#, c-format
+msgid "%lluh ago"
+msgstr ""
+
+#: src/ui_connections.c:229
+#, c-format
+msgid "%llud ago"
+msgstr ""
+
+#: src/ui_connections.c:289
+msgid "Removed from group"
+msgstr "أُزيل من المجموعة"
+
+#: src/ui_connections.c:292
+msgid "Added to group"
+msgstr "أُضيف إلى المجموعة"
+
+#: src/ui_connections.c:327
+msgid "Group created"
+msgstr "أُنشئت المجموعة"
+
+#: src/ui_connections.c:334
+msgid "New group"
+msgstr "مجموعة جديدة"
+
+#: src/ui_connections.c:344
+msgid "Group name"
+msgstr "اسم المجموعة"
+
+#: src/ui_connections.c:348
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: src/ui_connections.c:349
+msgid "Create & add"
+msgstr "إنشاء وإضافة"
+
+#: src/ui_connections.c:411
+msgid "Disconnect"
+msgstr "قطع الاتصال"
+
+#: src/ui_connections.c:411
+msgid "Connect"
+msgstr "اتصل"
+
+#: src/ui_connections.c:413
+msgid "Details…"
+msgstr "التفاصيل…"
+
+#: src/ui_connections.c:420
+msgid "No groups yet"
+msgstr "لا توجد مجموعات بعد"
+
+#: src/ui_connections.c:435 src/ui_connections.c:1272
+msgid "Groups"
+msgstr "المجموعات"
+
+#: src/ui_connections.c:447
+msgid "Add to new group…"
+msgstr "إضافة إلى مجموعة جديدة…"
+
+#: src/ui_connections.c:512 src/ui_connections.c:738
+msgid "Autoconnect"
+msgstr "الاتصال التلقائي"
+
+#: src/ui_connections.c:977
+msgid "CONNECTIONS"
+msgstr "الاتصالات"
+
+#: src/ui_connections.c:979
+msgid "All"
+msgstr "الكل"
+
+#: src/ui_connections.c:982
+msgid "Wireless"
+msgstr "لاسلكي"
+
+#: src/ui_connections.c:985
+msgid "Wired"
+msgstr "سلكي"
+
+#: src/ui_connections.c:988
+msgid "VPN"
+msgstr "شبكات VPN"
+
+#: src/ui_connections.c:991
+msgid "Bluetooth"
+msgstr "بلوتوث"
+
+#: src/ui_connections.c:994
+msgid "Other system"
+msgstr "أخرى"
+
+#: src/ui_connections.c:997
+msgid "SMART"
+msgstr "ذكية"
+
+#: src/ui_connections.c:999 src/ui_connections.c:1493
+msgid "Frequent"
+msgstr "الأكثر استخدامًا"
+
+#: src/ui_connections.c:1002 src/ui_connections.c:1494
+msgid "History"
+msgstr "السجل"
+
+#: src/ui_connections.c:1005
+msgid "Ungrouped"
+msgstr "بلا مجموعة"
+
+#: src/ui_connections.c:1008
+msgid "GROUPS"
+msgstr "المجموعات"
+
+#: src/ui_connections.c:1019 src/ui_connections.c:1024
+msgid "Manage groups…"
+msgstr "إدارة المجموعات…"
+
+#: src/ui_connections.c:1032 src/ui_scanner.c:310
+msgid "Wi-Fi Scan"
+msgstr "فحص Wi-Fi"
+
+#: src/ui_connections.c:1076
+#, c-format
+msgid "%u connections"
+msgstr "عدد الاتصالات: %u"
+
+#: src/ui_connections.c:1120
+msgid "Name"
+msgstr "الاسم"
+
+#: src/ui_connections.c:1121
+msgid "Type"
+msgstr "النوع"
+
+#: src/ui_connections.c:1122
+msgid "State"
+msgstr "الحالة"
+
+#: src/ui_connections.c:1123
+msgid "Recent"
+msgstr "آخر استخدام"
+
+#: src/ui_connections.c:1124
+msgid "Uses"
+msgstr "مرات الاستخدام"
+
+#: src/ui_connections.c:1189
+msgid "Icon updated"
+msgstr "حُدّثت الأيقونة"
+
+#: src/ui_connections.c:1207
+msgid "Icon reset"
+msgstr "أُعيد تعيين الأيقونة"
+
+#: src/ui_connections.c:1264
+msgid "Custom icon…"
+msgstr "أيقونة مخصصة…"
+
+#: src/ui_connections.c:1265
+msgid "Reset icon"
+msgstr "إعادة تعيين الأيقونة"
+
+#: src/ui_connections.c:1287
+msgid "No groups yet — use Manage groups."
+msgstr "لا توجد مجموعات بعد — استخدم «إدارة المجموعات»."
+
+#: src/ui_connections.c:1291 src/ui_connections.c:1457
+#: src/ui_connections.c:1512 src/ui_connections.c:1556
+#: src/ui_connections.c:1618 src/ui_connections.c:1730
+msgid "Close"
+msgstr "إغلاق"
+
+#: src/ui_connections.c:1363
+msgid "Theme updated"
+msgstr "حُدّثت السمة"
+
+#: src/ui_connections.c:1373 src/ui_connections.c:1603
+msgid "Appearance / Style"
+msgstr "المظهر / النمط"
+
+#: src/ui_connections.c:1384
+msgid "Choose a color style"
+msgstr "اختر نمط الألوان"
+
+#: src/ui_connections.c:1391
+msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
+msgstr ""
+"السمات مطابقة لسمات observer: light، dark، innocent، maiden، girl، morandi…"
+
+#: src/ui_connections.c:1469 src/ui_connections.c:1612
+msgid "Keyboard shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+#: src/ui_connections.c:1480
+msgid "Shortcuts"
+msgstr "الاختصارات"
+
+#: src/ui_connections.c:1486
+msgid "Quit"
+msgstr "خروج"
+
+#: src/ui_connections.c:1487
+msgid "This shortcuts window"
+msgstr "نافذة الاختصارات هذه"
+
+#: src/ui_connections.c:1488
+msgid "Style / appearance"
+msgstr "النمط / المظهر"
+
+#: src/ui_connections.c:1489
+msgid "Icons view"
+msgstr "عرض الأيقونات"
+
+#: src/ui_connections.c:1490
+msgid "List view"
+msgstr "عرض القائمة"
+
+#: src/ui_connections.c:1491
+msgid "Wi-Fi scanner"
+msgstr "ماسح Wi-Fi"
+
+#: src/ui_connections.c:1492
+msgid "Wireless filter"
+msgstr "تصفية اللاسلكي"
+
+#: src/ui_connections.c:1527
+msgid "Manage groups"
+msgstr "إدارة المجموعات"
+
+#: src/ui_connections.c:1545
+msgid "New group name"
+msgstr "اسم المجموعة الجديدة"
+
+#: src/ui_connections.c:1547
+msgid "Add"
+msgstr "إضافة"
+
+#: src/ui_connections.c:1548
+msgid "Delete last"
+msgstr "حذف الأخيرة"
+
+#: src/ui_connections.c:1695
+#, c-format
+msgid "Version %s"
+msgstr "الإصدار %s"
+
+#: src/ui_connections.c:1702
+#, c-format
+msgid "Author: %s <%s>"
+msgstr "المؤلف: %s <%s>"
+
+#: src/ui_connections.c:1708
+msgid "License: AGPL-3.0-or-later"
+msgstr "الرخصة: AGPL-3.0-or-later"
+
+#: src/ui_connections.c:1713
+msgid "Version history"
+msgstr "سجل الإصدارات"
+
+#: src/ui_scanner.c:324
+msgid "Signal"
+msgstr "قوة الإشارة"
+
+#: src/ui_scanner.c:331
+msgid "Channel"
+msgstr "القناة"

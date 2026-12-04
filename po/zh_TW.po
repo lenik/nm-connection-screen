@@ -1,0 +1,449 @@
+# Chinese (Traditional) translations for nm-connection-screen package.
+# nm-connection-screen 套件的正體中文翻譯。
+# Copyright (C) 2026 THE nm-connection-screen'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the nm-connection-screen package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nm-connection-screen 0.1.0\n"
+"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
+"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"PO-Revision-Date: 2026-12-04 20:40+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/nm-connection-screen.c:27
+msgid ""
+"Usage: nm-connection-screen [OPTION]...\n"
+"Touchscreen-friendly NetworkManager connection manager.\n"
+msgstr ""
+"用法：nm-connection-screen [選項]...\n"
+"適合觸控螢幕操作的 NetworkManager 連線管理工具。\n"
+
+#: src/nm-connection-screen.c:32
+msgid "start in fullscreen mode\n"
+msgstr "以全螢幕模式啟動\n"
+
+#: src/nm-connection-screen.c:34
+msgid "show only GROUP at startup\n"
+msgstr "啟動時只顯示群組 GROUP\n"
+
+#: src/nm-connection-screen.c:36
+msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
+msgstr "GROUP 可用值：all、wireless|wifi、wired|ethernet、\n"
+
+#: src/nm-connection-screen.c:38
+msgid "vpn, bluetooth, other, frequent, ungrouped\n"
+msgstr "vpn、bluetooth、other、frequent 或 ungrouped\n"
+
+#: src/nm-connection-screen.c:40
+msgid "repeat for more verbose loggings\n"
+msgstr "重複指定可輸出更詳細的紀錄\n"
+
+#: src/nm-connection-screen.c:42
+msgid "show less logging messages\n"
+msgstr "減少紀錄訊息\n"
+
+#: src/nm-connection-screen.c:44
+msgid "display this help and exit\n"
+msgstr "顯示此說明並離開\n"
+
+#: src/nm-connection-screen.c:46
+msgid "output version information and exit\n"
+msgstr "顯示版本資訊並離開\n"
+
+#: src/nm-connection-screen.c:48
+#, c-format
+msgid "Report bugs to: <%s>\n"
+msgstr "請將錯誤回報至：<%s>\n"
+
+#: src/nm-connection-screen.c:99
+#, c-format
+msgid "Copyright (C) %d %s\n"
+msgstr "著作權所有 © %d %s\n"
+
+#: src/nm-connection-screen.c:100
+msgid ""
+"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr ""
+"授權條款 AGPL-3.0 或更新版本：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/nm-connection-screen.c:102
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "這是自由軟體：您可以自由修改並重新散布它。\n"
+
+#: src/nm-connection-screen.c:104
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr "本專案反對 AI 剝削與 AI 霸權。\n"
+
+#: src/nm-connection-screen.c:105
+msgid ""
+"This project rejects mindless MIT-style licensing and politically naive BSD-"
+"style licensing.\n"
+msgstr "本專案拒絕不經思考的 MIT 式授權，也拒絕政治上天真的 BSD 式授權。\n"
+
+#: src/nm-connection-screen.c:108
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "在法律允許的範圍內，不提供任何擔保。\n"
+
+#: src/app.c:199 src/conn_util.c:109
+msgid "Connected"
+msgstr "已連線"
+
+#: src/app.c:223
+msgid "Scanning Wi-Fi…"
+msgstr "正在掃描 Wi-Fi…"
+
+#: src/app.c:228
+msgid "Connections refreshed"
+msgstr "連線清單已重新整理"
+
+#: src/app.c:378 src/ui_connections.c:1690
+msgid "NM Connection Screen"
+msgstr "NM 網路連線螢幕"
+
+#: src/app.c:396
+msgid "NM Connection"
+msgstr "NM 網路連線"
+
+#: src/app.c:429 src/ui_connections.c:1495
+msgid "Refresh"
+msgstr "重新整理"
+
+#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
+msgid "Settings"
+msgstr "設定"
+
+#: src/app.c:436 src/ui_connections.c:1675
+msgid "About"
+msgstr "關於"
+
+#: src/app.c:446
+msgid "Menu"
+msgstr "選單"
+
+#: src/app.c:453
+msgid "Icons"
+msgstr "圖示"
+
+#: src/app.c:454
+msgid "List"
+msgstr "清單"
+
+#: src/app.c:481
+msgid ""
+"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
+"Ctrl+S Scan · F5 Refresh"
+msgstr ""
+"Ctrl+Q 離開 · F1 快捷鍵 · Ctrl+, 設定 · Ctrl+1 圖示 · Ctrl+2 清單 · Ctrl+S 掃"
+"描 · F5 重新整理"
+
+#: src/conn_util.c:111
+msgid "Connecting"
+msgstr "正在連線"
+
+#: src/conn_util.c:113
+msgid "Disconnecting"
+msgstr "正在中斷連線"
+
+#: src/conn_util.c:115
+msgid "Disconnected"
+msgstr "已中斷連線"
+
+#: src/conn_util.c:117
+msgid "Unknown"
+msgstr "未知"
+
+#: src/ui_connections.c:113
+msgid "Disconnecting…"
+msgstr "正在中斷連線…"
+
+#: src/ui_connections.c:116
+msgid "Connecting…"
+msgstr "正在連線…"
+
+#: src/ui_connections.c:214
+msgid "never"
+msgstr "從未"
+
+#: src/ui_connections.c:217 src/ui_connections.c:221
+msgid "just now"
+msgstr "剛剛"
+
+#: src/ui_connections.c:224
+#, c-format
+msgid "%llum ago"
+msgstr "%llu 分鐘前"
+
+#: src/ui_connections.c:227
+#, c-format
+msgid "%lluh ago"
+msgstr "%llu 小時前"
+
+#: src/ui_connections.c:229
+#, c-format
+msgid "%llud ago"
+msgstr "%llu 天前"
+
+#: src/ui_connections.c:289
+msgid "Removed from group"
+msgstr "已從群組移除"
+
+#: src/ui_connections.c:292
+msgid "Added to group"
+msgstr "已加入群組"
+
+#: src/ui_connections.c:327
+msgid "Group created"
+msgstr "群組已建立"
+
+#: src/ui_connections.c:334
+msgid "New group"
+msgstr "新增群組"
+
+#: src/ui_connections.c:344
+msgid "Group name"
+msgstr "群組名稱"
+
+#: src/ui_connections.c:348
+msgid "Cancel"
+msgstr "取消"
+
+#: src/ui_connections.c:349
+msgid "Create & add"
+msgstr "建立並加入"
+
+#: src/ui_connections.c:411
+msgid "Disconnect"
+msgstr "中斷連線"
+
+#: src/ui_connections.c:411
+msgid "Connect"
+msgstr "連線"
+
+#: src/ui_connections.c:413
+msgid "Details…"
+msgstr "詳細資訊…"
+
+#: src/ui_connections.c:420
+msgid "No groups yet"
+msgstr "尚無群組"
+
+#: src/ui_connections.c:435 src/ui_connections.c:1272
+msgid "Groups"
+msgstr "群組"
+
+#: src/ui_connections.c:447
+msgid "Add to new group…"
+msgstr "加入新群組…"
+
+#: src/ui_connections.c:512 src/ui_connections.c:738
+msgid "Autoconnect"
+msgstr "自動連線"
+
+#: src/ui_connections.c:977
+msgid "CONNECTIONS"
+msgstr "連線"
+
+#: src/ui_connections.c:979
+msgid "All"
+msgstr "全部"
+
+#: src/ui_connections.c:982
+msgid "Wireless"
+msgstr "無線"
+
+#: src/ui_connections.c:985
+msgid "Wired"
+msgstr "有線"
+
+#: src/ui_connections.c:988
+msgid "VPN"
+msgstr "VPN 連線"
+
+#: src/ui_connections.c:991
+msgid "Bluetooth"
+msgstr "藍牙"
+
+#: src/ui_connections.c:994
+msgid "Other system"
+msgstr "其他系統"
+
+#: src/ui_connections.c:997
+msgid "SMART"
+msgstr "智慧"
+
+#: src/ui_connections.c:999 src/ui_connections.c:1493
+msgid "Frequent"
+msgstr "常用"
+
+#: src/ui_connections.c:1002 src/ui_connections.c:1494
+msgid "History"
+msgstr "歷史紀錄"
+
+#: src/ui_connections.c:1005
+msgid "Ungrouped"
+msgstr "未分組"
+
+#: src/ui_connections.c:1008
+msgid "GROUPS"
+msgstr "群組"
+
+#: src/ui_connections.c:1019 src/ui_connections.c:1024
+msgid "Manage groups…"
+msgstr "管理群組…"
+
+#: src/ui_connections.c:1032 src/ui_scanner.c:310
+msgid "Wi-Fi Scan"
+msgstr "Wi-Fi 掃描"
+
+#: src/ui_connections.c:1076
+#, c-format
+msgid "%u connections"
+msgstr "%u 個連線"
+
+#: src/ui_connections.c:1120
+msgid "Name"
+msgstr "名稱"
+
+#: src/ui_connections.c:1121
+msgid "Type"
+msgstr "類型"
+
+#: src/ui_connections.c:1122
+msgid "State"
+msgstr "狀態"
+
+#: src/ui_connections.c:1123
+msgid "Recent"
+msgstr "最近使用"
+
+#: src/ui_connections.c:1124
+msgid "Uses"
+msgstr "使用次數"
+
+#: src/ui_connections.c:1189
+msgid "Icon updated"
+msgstr "圖示已更新"
+
+#: src/ui_connections.c:1207
+msgid "Icon reset"
+msgstr "圖示已重設"
+
+#: src/ui_connections.c:1264
+msgid "Custom icon…"
+msgstr "自訂圖示…"
+
+#: src/ui_connections.c:1265
+msgid "Reset icon"
+msgstr "重設圖示"
+
+#: src/ui_connections.c:1287
+msgid "No groups yet — use Manage groups."
+msgstr "尚無群組——請使用「管理群組」。"
+
+#: src/ui_connections.c:1291 src/ui_connections.c:1457
+#: src/ui_connections.c:1512 src/ui_connections.c:1556
+#: src/ui_connections.c:1618 src/ui_connections.c:1730
+msgid "Close"
+msgstr "關閉"
+
+#: src/ui_connections.c:1363
+msgid "Theme updated"
+msgstr "主題已更新"
+
+#: src/ui_connections.c:1373 src/ui_connections.c:1603
+msgid "Appearance / Style"
+msgstr "外觀 / 風格"
+
+#: src/ui_connections.c:1384
+msgid "Choose a color style"
+msgstr "選擇配色風格"
+
+#: src/ui_connections.c:1391
+msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
+msgstr "主題與 observer 一致：light、dark、innocent、maiden、girl、morandi…"
+
+#: src/ui_connections.c:1469 src/ui_connections.c:1612
+msgid "Keyboard shortcuts"
+msgstr "鍵盤快捷鍵"
+
+#: src/ui_connections.c:1480
+msgid "Shortcuts"
+msgstr "快捷鍵"
+
+#: src/ui_connections.c:1486
+msgid "Quit"
+msgstr "離開"
+
+#: src/ui_connections.c:1487
+msgid "This shortcuts window"
+msgstr "本快捷鍵視窗"
+
+#: src/ui_connections.c:1488
+msgid "Style / appearance"
+msgstr "風格 / 外觀"
+
+#: src/ui_connections.c:1489
+msgid "Icons view"
+msgstr "圖示檢視"
+
+#: src/ui_connections.c:1490
+msgid "List view"
+msgstr "清單檢視"
+
+#: src/ui_connections.c:1491
+msgid "Wi-Fi scanner"
+msgstr "Wi-Fi 掃描器"
+
+#: src/ui_connections.c:1492
+msgid "Wireless filter"
+msgstr "無線篩選"
+
+#: src/ui_connections.c:1527
+msgid "Manage groups"
+msgstr "管理群組"
+
+#: src/ui_connections.c:1545
+msgid "New group name"
+msgstr "新群組名稱"
+
+#: src/ui_connections.c:1547
+msgid "Add"
+msgstr "新增"
+
+#: src/ui_connections.c:1548
+msgid "Delete last"
+msgstr "刪除最後一個"
+
+#: src/ui_connections.c:1695
+#, c-format
+msgid "Version %s"
+msgstr "版本 %s"
+
+#: src/ui_connections.c:1702
+#, c-format
+msgid "Author: %s <%s>"
+msgstr "作者：%s <%s>"
+
+#: src/ui_connections.c:1708
+msgid "License: AGPL-3.0-or-later"
+msgstr "授權條款：AGPL-3.0 或更新版本"
+
+#: src/ui_connections.c:1713
+msgid "Version history"
+msgstr "版本歷史"
+
+#: src/ui_scanner.c:324
+msgid "Signal"
+msgstr "訊號"
+
+#: src/ui_scanner.c:331
+msgid "Channel"
+msgstr "頻道"

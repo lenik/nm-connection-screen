@@ -1,0 +1,578 @@
+# Chinese (Simplified) translations for nm-connection-screen package.
+# nm-connection-screen 软件包的简体中文翻译。
+# Copyright (C) 2026 THE nm-connection-screen'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the nm-connection-screen package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nm-connection-screen 0.1.0\n"
+"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
+"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"PO-Revision-Date: 2026-12-04 20:40+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/nm-connection-screen.c:27
+msgid ""
+"Usage: nm-connection-screen [OPTION]...\n"
+"Touchscreen-friendly NetworkManager connection manager.\n"
+msgstr ""
+"用法：nm-connection-screen [选项]...\n"
+"适合触摸屏操作的 NetworkManager 连接管理器。\n"
+
+#: src/nm-connection-screen.c:32
+msgid "start in fullscreen mode\n"
+msgstr "以全屏模式启动\n"
+
+#: src/nm-connection-screen.c:34
+msgid "show only GROUP at startup\n"
+msgstr "启动时仅显示分组 GROUP\n"
+
+#: src/nm-connection-screen.c:36
+msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
+msgstr "GROUP 可选值：all、wireless|wifi、wired|ethernet、\n"
+
+#: src/nm-connection-screen.c:38
+msgid "vpn, bluetooth, other, frequent, ungrouped\n"
+msgstr "vpn、bluetooth、other、frequent 或 ungrouped\n"
+
+#: src/nm-connection-screen.c:40
+msgid "repeat for more verbose loggings\n"
+msgstr "重复使用可输出更详细的日志\n"
+
+#: src/nm-connection-screen.c:42
+msgid "show less logging messages\n"
+msgstr "减少日志消息输出\n"
+
+#: src/nm-connection-screen.c:44
+msgid "display this help and exit\n"
+msgstr "显示此帮助信息并退出\n"
+
+#: src/nm-connection-screen.c:46
+msgid "output version information and exit\n"
+msgstr "显示版本信息并退出\n"
+
+#: src/nm-connection-screen.c:48
+#, c-format
+msgid "Report bugs to: <%s>\n"
+msgstr "请将错误报告发送至：<%s>\n"
+
+#: src/nm-connection-screen.c:99
+#, c-format
+msgid "Copyright (C) %d %s\n"
+msgstr "版权所有 © %d %s\n"
+
+#: src/nm-connection-screen.c:100
+msgid ""
+"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr ""
+"许可证 AGPL-3.0 或更高版本：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/nm-connection-screen.c:102
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "本软件是自由软件：您可以自由修改和重新发布它。\n"
+
+#: src/nm-connection-screen.c:104
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr "本项目反对 AI 剥削与 AI 霸权。\n"
+
+#: src/nm-connection-screen.c:105
+msgid ""
+"This project rejects mindless MIT-style licensing and politically naive BSD-"
+"style licensing.\n"
+msgstr "本项目拒绝无脑的 MIT 式许可，也拒绝政治上幼稚的 BSD 式许可。\n"
+
+#: src/nm-connection-screen.c:108
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "在法律允许的范围内，不提供任何担保。\n"
+
+#: src/app.c:199 src/conn_util.c:109
+msgid "Connected"
+msgstr "已连接"
+
+#: src/app.c:362
+msgid "Scanning Wi-Fi..."
+msgstr "正在扫描 Wi-Fi..."
+
+#: src/app.c:228
+msgid "Connections refreshed"
+msgstr "连接列表已刷新"
+
+#: src/app.c:378 src/ui_connections.c:1690
+msgid "NM Connection Screen"
+msgstr "NM 网络连接屏"
+
+#: src/app.c:396
+msgid "NM Connection"
+msgstr "NM 网络连接"
+
+#: src/app.c:429 src/ui_connections.c:1495
+msgid "Refresh"
+msgstr "刷新"
+
+#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
+msgid "Settings"
+msgstr "设置"
+
+#: src/app.c:436 src/ui_connections.c:1675
+msgid "About"
+msgstr "关于"
+
+#: src/app.c:446
+msgid "Menu"
+msgstr "菜单"
+
+#: src/app.c:453
+msgid "Icons"
+msgstr "图标"
+
+#: src/app.c:454
+msgid "List"
+msgstr "列表"
+
+#: src/app.c:481
+msgid ""
+"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
+"Ctrl+S Scan · F5 Refresh"
+msgstr ""
+"Ctrl+Q 退出 · F1 快捷键 · Ctrl+, 设置 · Ctrl+1 图标 · Ctrl+2 列表 · Ctrl+S 扫"
+"描 · F5 刷新"
+
+#: src/conn_util.c:111
+msgid "Connecting"
+msgstr "正在连接"
+
+#: src/conn_util.c:113
+msgid "Disconnecting"
+msgstr "正在断开"
+
+#: src/conn_util.c:115
+msgid "Disconnected"
+msgstr "已断开"
+
+#: src/conn_util.c:117
+msgid "Unknown"
+msgstr "未知"
+
+#: src/ui_connections.c
+#, c-format
+msgid "Disconnecting %s..."
+msgstr "正在断开 %s..."
+
+#: src/ui_connections.c
+#, c-format
+msgid "Connecting to %s..."
+msgstr "正在连接到 %s..."
+
+msgid "Disconnecting…"
+msgstr "正在断开..."
+
+msgid "Connecting…"
+msgstr "正在连接..."
+
+msgid "Working..."
+msgstr "处理中..."
+
+#: src/ui_connections.c:214
+msgid "never"
+msgstr "从未"
+
+#: src/ui_connections.c:217 src/ui_connections.c:221
+msgid "just now"
+msgstr "刚刚"
+
+#: src/ui_connections.c:224
+#, c-format
+msgid "%llum ago"
+msgstr "%llu 分钟前"
+
+#: src/ui_connections.c:227
+#, c-format
+msgid "%lluh ago"
+msgstr "%llu 小时前"
+
+#: src/ui_connections.c:229
+#, c-format
+msgid "%llud ago"
+msgstr "%llu 天前"
+
+#: src/ui_connections.c:289
+msgid "Removed from group"
+msgstr "已从分组中移除"
+
+#: src/ui_connections.c:292
+msgid "Added to group"
+msgstr "已加入分组"
+
+#: src/ui_connections.c:327
+msgid "Group created"
+msgstr "分组已创建"
+
+#: src/ui_connections.c:334
+msgid "New group"
+msgstr "新建分组"
+
+#: src/ui_connections.c:344
+msgid "Group name"
+msgstr "分组名称"
+
+#: src/ui_connections.c:348
+msgid "Cancel"
+msgstr "取消"
+
+#: src/ui_connections.c:349
+msgid "Create & add"
+msgstr "创建并加入"
+
+#: src/ui_connections.c:411
+msgid "Disconnect"
+msgstr "断开"
+
+#: src/ui_connections.c:411
+msgid "Connect"
+msgstr "连接"
+
+#: src/ui_connections.c:413
+msgid "Details…"
+msgstr "详细信息…"
+
+#: src/ui_connections.c:420
+msgid "No groups yet"
+msgstr "暂无分组"
+
+#: src/ui_connections.c:435 src/ui_connections.c:1272
+msgid "Groups"
+msgstr "分组"
+
+#: src/ui_connections.c:447
+msgid "Add to new group…"
+msgstr "加入新分组…"
+
+#: src/ui_connections.c:512 src/ui_connections.c:738
+msgid "Autoconnect"
+msgstr "自动连接"
+
+#: src/ui_connections.c:977
+msgid "CONNECTIONS"
+msgstr "连接"
+
+#: src/ui_connections.c:979
+msgid "All"
+msgstr "全部"
+
+#: src/ui_connections.c:982
+msgid "Wireless"
+msgstr "无线"
+
+#: src/ui_connections.c:985
+msgid "Wired"
+msgstr "有线"
+
+#: src/ui_connections.c:988
+msgid "VPN"
+msgstr "VPN 连接"
+
+#: src/ui_connections.c:991
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+#: src/ui_connections.c:994
+msgid "Other system"
+msgstr "其他系统"
+
+#: src/ui_connections.c:997
+msgid "SMART"
+msgstr "智能"
+
+#: src/ui_connections.c:999 src/ui_connections.c:1493
+msgid "Frequent"
+msgstr "常用"
+
+#: src/ui_connections.c:1002 src/ui_connections.c:1494
+msgid "History"
+msgstr "历史"
+
+#: src/ui_connections.c:1005
+msgid "Ungrouped"
+msgstr "未分组"
+
+#: src/ui_connections.c:1008
+msgid "GROUPS"
+msgstr "分组"
+
+#: src/ui_connections.c:1019 src/ui_connections.c:1024
+msgid "Manage groups…"
+msgstr "管理分组…"
+
+#: src/ui_connections.c:1032 src/ui_scanner.c:310
+msgid "Wi-Fi Scan"
+msgstr "Wi-Fi 扫描"
+
+#: src/ui_connections.c:1076
+#, c-format
+msgid "%u connections"
+msgstr "%u 个连接"
+
+#: src/ui_connections.c:1120
+msgid "Name"
+msgstr "名称"
+
+#: src/ui_connections.c:1121
+msgid "Type"
+msgstr "类型"
+
+#: src/ui_connections.c:1122
+msgid "State"
+msgstr "状态"
+
+#: src/ui_connections.c:1123
+msgid "Recent"
+msgstr "最近使用"
+
+#: src/ui_connections.c:1124
+msgid "Uses"
+msgstr "使用次数"
+
+#: src/ui_connections.c:1189
+msgid "Icon updated"
+msgstr "图标已更新"
+
+#: src/ui_connections.c:1207
+msgid "Icon reset"
+msgstr "图标已重置"
+
+#: src/ui_connections.c:1264
+msgid "Custom icon…"
+msgstr "自定义图标…"
+
+#: src/ui_connections.c:1265
+msgid "Reset icon"
+msgstr "重置图标"
+
+#: src/ui_connections.c:1287
+msgid "No groups yet — use Manage groups."
+msgstr "暂无分组——请使用“管理分组”。"
+
+#: src/ui_connections.c:1291 src/ui_connections.c:1457
+#: src/ui_connections.c:1512 src/ui_connections.c:1556
+#: src/ui_connections.c:1618 src/ui_connections.c:1730
+msgid "Close"
+msgstr "关闭"
+
+#: src/ui_connections.c:1363
+msgid "Theme updated"
+msgstr "主题已更新"
+
+#: src/ui_connections.c:1373 src/ui_connections.c:1603
+msgid "Appearance / Style"
+msgstr "外观 / 风格"
+
+#: src/ui_connections.c:1384
+msgid "Choose a color style"
+msgstr "选择配色风格"
+
+#: src/ui_connections.c:1391
+msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
+msgstr ""
+"主题与 observer 保持一致：light、dark、innocent、maiden、girl、morandi…"
+
+#: src/ui_connections.c:1469 src/ui_connections.c:1612
+msgid "Keyboard shortcuts"
+msgstr "键盘快捷键"
+
+#: src/ui_connections.c:1480
+msgid "Shortcuts"
+msgstr "快捷键"
+
+#: src/ui_connections.c
+msgid "Quit"
+msgstr "退出"
+
+#: src/ui_connections.c
+msgid "Toggle menu labels"
+msgstr "切换菜单文字"
+
+#: src/ui_connections.c
+msgid "Toggle properties pane"
+msgstr "切换属性面板"
+
+#: src/ui_connections.c
+msgid "This shortcuts window"
+msgstr "本快捷键窗口"
+
+#: src/ui_connections.c
+msgid "Style list"
+msgstr "风格列表"
+
+#: src/ui_connections.c
+msgid "Style / appearance"
+msgstr "风格 / 外观"
+
+#: src/ui_connections.c
+msgid "Icons view"
+msgstr "图标视图"
+
+#: src/ui_connections.c
+msgid "List view"
+msgstr "列表视图"
+
+#: src/ui_connections.c
+msgid "Wi-Fi scanner"
+msgstr "Wi-Fi 扫描器"
+
+#: src/ui_connections.c
+msgid "Wireless filter"
+msgstr "无线筛选"
+
+#: src/ui_connections.c:1527
+msgid "Manage groups"
+msgstr "管理分组"
+
+#: src/ui_connections.c:1545
+msgid "New group name"
+msgstr "新分组名称"
+
+#: src/ui_connections.c:1547
+msgid "Add"
+msgstr "添加"
+
+#: src/ui_connections.c:1548
+msgid "Delete last"
+msgstr "删除最后一个"
+
+#: src/ui_connections.c:1695
+#, c-format
+msgid "Version %s"
+msgstr "版本 %s"
+
+#: src/ui_connections.c:1702
+#, c-format
+msgid "Author: %s <%s>"
+msgstr "作者：%s <%s>"
+
+#: src/ui_connections.c:1708
+msgid "License: AGPL-3.0-or-later"
+msgstr "许可证：AGPL-3.0 或更高版本"
+
+#: src/ui_connections.c:1713
+msgid "Version history"
+msgstr "版本历史"
+
+msgid "Connect anyway"
+msgstr "仍然连接"
+
+msgid "No signal — Connect anyway uses the saved profile"
+msgstr "无信号 —「仍然连接」会使用已保存的配置"
+
+msgid "Show QR code"
+msgstr "显示二维码"
+
+msgid "Large QR"
+msgstr "大二维码"
+
+msgid "Checked: large QR with bigger text. Unchecked: small QR."
+msgstr "勾选：大二维码并放大文字。不勾选：小二维码。"
+
+msgid "Printed large Wi-Fi QR label"
+msgstr "已打印大号 Wi-Fi 二维码标签"
+
+msgid "Printed small Wi-Fi QR label"
+msgstr "已打印小号 Wi-Fi 二维码标签"
+
+msgid "SSID: %s"
+msgstr "SSID：%s"
+
+msgid "Password: %s"
+msgstr "密码：%s"
+
+msgid "Print label"
+msgstr "打印标签"
+
+msgid "Print QR sticker on the barcode label printer"
+msgstr "用条码标签机打印二维码贴纸"
+
+msgid "No ACLAS label printer configured in CUPS"
+msgstr "CUPS 中未配置 ACLAS 标签打印机"
+
+msgid "Print failed: %s"
+msgstr "打印失败：%s"
+
+msgid "Printed Wi-Fi QR label"
+msgstr "已打印 Wi-Fi 二维码标签"
+
+msgid "Preparing Wi-Fi QR code…"
+msgstr "正在准备 Wi-Fi 二维码…"
+
+msgid "Wi-Fi QR code"
+msgstr "Wi-Fi 二维码"
+
+msgid "Scan this QR code with your phone to join the Wi-Fi network."
+msgstr "用手机扫描此二维码即可连接该 Wi-Fi。"
+
+msgid "Network: %s"
+msgstr "网络：%s"
+
+msgid "Security: %s"
+msgstr "安全性：%s"
+
+msgid "Password is embedded in the QR code and not shown here."
+msgstr "密码已写入二维码，此处不显示。"
+
+msgid "Could not create QR code: %s"
+msgstr "无法生成二维码：%s"
+
+msgid "unknown error"
+msgstr "未知错误"
+
+msgid "QR code: %s"
+msgstr "二维码：%s"
+
+msgid "Not a Wi-Fi connection"
+msgstr "不是 Wi-Fi 连接"
+
+msgid "Wi-Fi SSID is missing"
+msgstr "缺少 Wi-Fi SSID"
+
+msgid "Enterprise Wi-Fi cannot be shared as a QR code"
+msgstr "企业级 Wi-Fi 无法用二维码分享"
+
+msgid "Wi-Fi password is not available"
+msgstr "无法取得 Wi-Fi 密码"
+
+msgid "Connection not found"
+msgstr "未找到连接"
+
+msgid "Missing connection"
+msgstr "缺少连接"
+
+msgid "Could not build Wi-Fi QR code"
+msgstr "无法生成 Wi-Fi 二维码"
+
+msgid "Properties"
+msgstr "属性"
+
+msgid "Log"
+msgstr "日志"
+
+msgid "Ready"
+msgstr "就绪"
+
+msgid "Shortcuts (Ctrl+/)"
+msgstr "快捷键 (Ctrl+/)"
+
+msgid "Properties pane (F2)"
+msgstr "属性面板 (F2)"
+
+#: src/ui_scanner.c:324
+msgid "Signal"
+msgstr "信号"
+
+#: src/ui_scanner.c:331
+msgid "Channel"
+msgstr "信道"

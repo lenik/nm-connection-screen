@@ -1,0 +1,451 @@
+# Japanese translations for nm-connection-screen package.
+# Copyright (C) 2026 THE nm-connection-screen'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the nm-connection-screen package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nm-connection-screen 0.1.0\n"
+"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
+"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"PO-Revision-Date: 2026-12-04 20:40+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/nm-connection-screen.c:27
+msgid ""
+"Usage: nm-connection-screen [OPTION]...\n"
+"Touchscreen-friendly NetworkManager connection manager.\n"
+msgstr ""
+"使い方: nm-connection-screen [オプション]...\n"
+"タッチスクリーンで操作しやすい NetworkManager 接続マネージャーです。\n"
+
+#: src/nm-connection-screen.c:32
+msgid "start in fullscreen mode\n"
+msgstr "全画面モードで起動する\n"
+
+#: src/nm-connection-screen.c:34
+msgid "show only GROUP at startup\n"
+msgstr "起動時にグループ GROUP のみを表示する\n"
+
+#: src/nm-connection-screen.c:36
+msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
+msgstr "GROUP に指定できる値: all、wireless|wifi、wired|ethernet、\n"
+
+#: src/nm-connection-screen.c:38
+msgid "vpn, bluetooth, other, frequent, ungrouped\n"
+msgstr "vpn、bluetooth、other、frequent、ungrouped のいずれか\n"
+
+#: src/nm-connection-screen.c:40
+msgid "repeat for more verbose loggings\n"
+msgstr "繰り返し指定するとより詳細なログを出力する\n"
+
+#: src/nm-connection-screen.c:42
+msgid "show less logging messages\n"
+msgstr "ログメッセージを減らす\n"
+
+#: src/nm-connection-screen.c:44
+msgid "display this help and exit\n"
+msgstr "このヘルプを表示して終了する\n"
+
+#: src/nm-connection-screen.c:46
+msgid "output version information and exit\n"
+msgstr "バージョン情報を表示して終了する\n"
+
+#: src/nm-connection-screen.c:48
+#, c-format
+msgid "Report bugs to: <%s>\n"
+msgstr "バグの報告先: <%s>\n"
+
+#: src/nm-connection-screen.c:99
+#, c-format
+msgid "Copyright (C) %d %s\n"
+msgstr "著作権 © %d %s\n"
+
+#: src/nm-connection-screen.c:100
+msgid ""
+"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr ""
+"ライセンス AGPL-3.0 以降: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/nm-connection-screen.c:102
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "これはフリーソフトウェアです: 自由に変更および再配布できます。\n"
+
+#: src/nm-connection-screen.c:104
+msgid "This project opposes AI exploitation and AI hegemony.\n"
+msgstr "このプロジェクトは AI による搾取と AI の覇権に反対します。\n"
+
+#: src/nm-connection-screen.c:105
+msgid ""
+"This project rejects mindless MIT-style licensing and politically naive BSD-"
+"style licensing.\n"
+msgstr ""
+"このプロジェクトは、無思慮な MIT 型ライセンスと政治的に素朴な BSD 型ライセン"
+"スを拒否します。\n"
+
+#: src/nm-connection-screen.c:108
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "法律で認められる範囲において、一切の保証はありません。\n"
+
+#: src/app.c:199 src/conn_util.c:109
+msgid "Connected"
+msgstr "接続済み"
+
+#: src/app.c:223
+msgid "Scanning Wi-Fi…"
+msgstr "Wi-Fi をスキャン中…"
+
+#: src/app.c:228
+msgid "Connections refreshed"
+msgstr "接続一覧を更新しました"
+
+#: src/app.c:378 src/ui_connections.c:1690
+msgid "NM Connection Screen"
+msgstr "NM 接続スクリーン"
+
+#: src/app.c:396
+msgid "NM Connection"
+msgstr "NM 接続"
+
+#: src/app.c:429 src/ui_connections.c:1495
+msgid "Refresh"
+msgstr "更新"
+
+#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
+msgid "Settings"
+msgstr "設定"
+
+#: src/app.c:436 src/ui_connections.c:1675
+msgid "About"
+msgstr "このアプリについて"
+
+#: src/app.c:446
+msgid "Menu"
+msgstr "メニュー"
+
+#: src/app.c:453
+msgid "Icons"
+msgstr "アイコン"
+
+#: src/app.c:454
+msgid "List"
+msgstr "リスト"
+
+#: src/app.c:481
+msgid ""
+"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
+"Ctrl+S Scan · F5 Refresh"
+msgstr ""
+"Ctrl+Q 終了 · F1 ショートカット · Ctrl+, 設定 · Ctrl+1 アイコン · Ctrl+2 リス"
+"ト · Ctrl+S スキャン · F5 更新"
+
+#: src/conn_util.c:111
+msgid "Connecting"
+msgstr "接続中"
+
+#: src/conn_util.c:113
+msgid "Disconnecting"
+msgstr "切断中"
+
+#: src/conn_util.c:115
+msgid "Disconnected"
+msgstr "切断済み"
+
+#: src/conn_util.c:117
+msgid "Unknown"
+msgstr "不明"
+
+#: src/ui_connections.c:113
+msgid "Disconnecting…"
+msgstr "切断しています…"
+
+#: src/ui_connections.c:116
+msgid "Connecting…"
+msgstr "接続しています…"
+
+#: src/ui_connections.c:214
+msgid "never"
+msgstr "なし"
+
+#: src/ui_connections.c:217 src/ui_connections.c:221
+msgid "just now"
+msgstr "たった今"
+
+#: src/ui_connections.c:224
+#, c-format
+msgid "%llum ago"
+msgstr "%llu分前"
+
+#: src/ui_connections.c:227
+#, c-format
+msgid "%lluh ago"
+msgstr "%llu時間前"
+
+#: src/ui_connections.c:229
+#, c-format
+msgid "%llud ago"
+msgstr "%llu日前"
+
+#: src/ui_connections.c:289
+msgid "Removed from group"
+msgstr "グループから削除しました"
+
+#: src/ui_connections.c:292
+msgid "Added to group"
+msgstr "グループに追加しました"
+
+#: src/ui_connections.c:327
+msgid "Group created"
+msgstr "グループを作成しました"
+
+#: src/ui_connections.c:334
+msgid "New group"
+msgstr "新しいグループ"
+
+#: src/ui_connections.c:344
+msgid "Group name"
+msgstr "グループ名"
+
+#: src/ui_connections.c:348
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: src/ui_connections.c:349
+msgid "Create & add"
+msgstr "作成して追加"
+
+#: src/ui_connections.c:411
+msgid "Disconnect"
+msgstr "切断"
+
+#: src/ui_connections.c:411
+msgid "Connect"
+msgstr "接続"
+
+#: src/ui_connections.c:413
+msgid "Details…"
+msgstr "詳細…"
+
+#: src/ui_connections.c:420
+msgid "No groups yet"
+msgstr "グループはまだありません"
+
+#: src/ui_connections.c:435 src/ui_connections.c:1272
+msgid "Groups"
+msgstr "グループ"
+
+#: src/ui_connections.c:447
+msgid "Add to new group…"
+msgstr "新しいグループに追加…"
+
+#: src/ui_connections.c:512 src/ui_connections.c:738
+msgid "Autoconnect"
+msgstr "自動接続"
+
+#: src/ui_connections.c:977
+msgid "CONNECTIONS"
+msgstr "接続"
+
+#: src/ui_connections.c:979
+msgid "All"
+msgstr "すべて"
+
+#: src/ui_connections.c:982
+msgid "Wireless"
+msgstr "無線"
+
+#: src/ui_connections.c:985
+msgid "Wired"
+msgstr "有線"
+
+#: src/ui_connections.c:988
+msgid "VPN"
+msgstr "VPN 接続"
+
+#: src/ui_connections.c:991
+msgid "Bluetooth"
+msgstr "Bluetooth 接続"
+
+#: src/ui_connections.c:994
+msgid "Other system"
+msgstr "その他"
+
+#: src/ui_connections.c:997
+msgid "SMART"
+msgstr "スマート"
+
+#: src/ui_connections.c:999 src/ui_connections.c:1493
+msgid "Frequent"
+msgstr "よく使う"
+
+#: src/ui_connections.c:1002 src/ui_connections.c:1494
+msgid "History"
+msgstr "履歴"
+
+#: src/ui_connections.c:1005
+msgid "Ungrouped"
+msgstr "未分類"
+
+#: src/ui_connections.c:1008
+msgid "GROUPS"
+msgstr "グループ"
+
+#: src/ui_connections.c:1019 src/ui_connections.c:1024
+msgid "Manage groups…"
+msgstr "グループを管理…"
+
+#: src/ui_connections.c:1032 src/ui_scanner.c:310
+msgid "Wi-Fi Scan"
+msgstr "Wi-Fi スキャン"
+
+#: src/ui_connections.c:1076
+#, c-format
+msgid "%u connections"
+msgstr "%u 件の接続"
+
+#: src/ui_connections.c:1120
+msgid "Name"
+msgstr "名前"
+
+#: src/ui_connections.c:1121
+msgid "Type"
+msgstr "種類"
+
+#: src/ui_connections.c:1122
+msgid "State"
+msgstr "状態"
+
+#: src/ui_connections.c:1123
+msgid "Recent"
+msgstr "最終使用"
+
+#: src/ui_connections.c:1124
+msgid "Uses"
+msgstr "使用回数"
+
+#: src/ui_connections.c:1189
+msgid "Icon updated"
+msgstr "アイコンを更新しました"
+
+#: src/ui_connections.c:1207
+msgid "Icon reset"
+msgstr "アイコンをリセットしました"
+
+#: src/ui_connections.c:1264
+msgid "Custom icon…"
+msgstr "カスタムアイコン…"
+
+#: src/ui_connections.c:1265
+msgid "Reset icon"
+msgstr "アイコンをリセット"
+
+#: src/ui_connections.c:1287
+msgid "No groups yet — use Manage groups."
+msgstr "グループはまだありません — 「グループを管理」を使ってください。"
+
+#: src/ui_connections.c:1291 src/ui_connections.c:1457
+#: src/ui_connections.c:1512 src/ui_connections.c:1556
+#: src/ui_connections.c:1618 src/ui_connections.c:1730
+msgid "Close"
+msgstr "閉じる"
+
+#: src/ui_connections.c:1363
+msgid "Theme updated"
+msgstr "テーマを更新しました"
+
+#: src/ui_connections.c:1373 src/ui_connections.c:1603
+msgid "Appearance / Style"
+msgstr "外観 / スタイル"
+
+#: src/ui_connections.c:1384
+msgid "Choose a color style"
+msgstr "配色スタイルを選択"
+
+#: src/ui_connections.c:1391
+msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
+msgstr ""
+"テーマは observer と共通です: light、dark、innocent、maiden、girl、morandi…"
+
+#: src/ui_connections.c:1469 src/ui_connections.c:1612
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+#: src/ui_connections.c:1480
+msgid "Shortcuts"
+msgstr "ショートカット"
+
+#: src/ui_connections.c:1486
+msgid "Quit"
+msgstr "終了"
+
+#: src/ui_connections.c:1487
+msgid "This shortcuts window"
+msgstr "このショートカット一覧"
+
+#: src/ui_connections.c:1488
+msgid "Style / appearance"
+msgstr "スタイル / 外観"
+
+#: src/ui_connections.c:1489
+msgid "Icons view"
+msgstr "アイコン表示"
+
+#: src/ui_connections.c:1490
+msgid "List view"
+msgstr "リスト表示"
+
+#: src/ui_connections.c:1491
+msgid "Wi-Fi scanner"
+msgstr "Wi-Fi スキャナー"
+
+#: src/ui_connections.c:1492
+msgid "Wireless filter"
+msgstr "無線で絞り込み"
+
+#: src/ui_connections.c:1527
+msgid "Manage groups"
+msgstr "グループの管理"
+
+#: src/ui_connections.c:1545
+msgid "New group name"
+msgstr "新しいグループの名前"
+
+#: src/ui_connections.c:1547
+msgid "Add"
+msgstr "追加"
+
+#: src/ui_connections.c:1548
+msgid "Delete last"
+msgstr "最後のグループを削除"
+
+#: src/ui_connections.c:1695
+#, c-format
+msgid "Version %s"
+msgstr "バージョン %s"
+
+#: src/ui_connections.c:1702
+#, c-format
+msgid "Author: %s <%s>"
+msgstr "作者: %s <%s>"
+
+#: src/ui_connections.c:1708
+msgid "License: AGPL-3.0-or-later"
+msgstr "ライセンス: AGPL-3.0 以降"
+
+#: src/ui_connections.c:1713
+msgid "Version history"
+msgstr "バージョン履歴"
+
+#: src/ui_scanner.c:324
+msgid "Signal"
+msgstr "信号強度"
+
+#: src/ui_scanner.c:331
+msgid "Channel"
+msgstr "チャンネル"
