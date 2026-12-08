@@ -152,6 +152,7 @@ void ui_card_select(CardCtx *ctx, GtkWidget *widget) {
         .autoconnect = ctx->autoconnect,
     };
     ui_inspector_update(app, &info);
+    app_show_conn_log(app, ctx->uuid);
     if (!ncs_nm_backend_pending_uuid(app->nm) && ctx->id && *ctx->id) {
         char *msg = g_strdup_printf(_("Selected: %s"), ctx->id);
         app_show_status(app, msg);

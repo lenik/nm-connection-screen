@@ -1,4 +1,16 @@
-nm-connection-screen (0.1.1) UNRELEASED; urgency=medium
+nm-connection-screen (0.1.2) UNRELEASED; urgency=medium
+
+  * Per-connection inspector logs; themed empty props/log panes.
+  * GROUPS sidebar section expandable (collapsed by default).
+  * Dark-mode menus and backdrop keep readable ink; theme Wi-Fi
+    scanner charts.
+  * Unparent nested menu popovers before button finalize (Gtk warning).
+  * Theme: style log/sash/dialogs; keep backdrop ink; darken/lighten
+    group colors; clearer stars/icons.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 08 Dec 2026 19:50:00 +0800
+
+nm-connection-screen (0.1.1) unstable; urgency=medium
 
   * Split the connections UI, window chrome, scanner charts, NetworkManager
     backend and theme data into smaller modules to clear ZL0001 warnings.

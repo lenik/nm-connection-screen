@@ -13,6 +13,7 @@
 #include <string.h>
 
 static GHashTable *group_color_providers; /* "RRGGBB" -> GtkCssProvider* */
+static gboolean group_colors_dark;
 
 static const char *color_class_key(const char *hex) {
     if (!hex || hex[0] != '#' || strlen(hex) != 7) {
@@ -21,20 +22,70 @@ static const char *color_class_key(const char *hex) {
     return hex + 1;
 }
 
-static char *mix_hex_toward_gray(const char *hex, double toward_gray) {
+static char *mix_hex_toward(const char *hex, double toward, double amount) {
     unsigned int r = 0, g = 0, b = 0;
     if (!hex || sscanf(hex, "#%02x%02x%02x", &r, &g, &b) != 3) {
         return g_strdup("#9A9A9A");
     }
-    const double gr = 0x9A;
-    int nr = (int)(r * (1.0 - toward_gray) + gr * toward_gray + 0.5);
-    int ng = (int)(g * (1.0 - toward_gray) + gr * toward_gray + 0.5);
-    int nb = (int)(b * (1.0 - toward_gray) + gr * toward_gray + 0.5);
+    amount = CLAMP(amount, 0.0, 1.0);
+    int nr = (int)(r * (1.0 - amount) + toward * amount + 0.5);
+    int ng = (int)(g * (1.0 - amount) + toward * amount + 0.5);
+    int nb = (int)(b * (1.0 - amount) + toward * amount + 0.5);
     return g_strdup_printf("#%02X%02X%02X", CLAMP(nr, 0, 255), CLAMP(ng, 0, 255), CLAMP(nb, 0, 255));
+}
+
+static char *mix_hex_toward_gray(const char *hex, double toward_gray) {
+    return mix_hex_toward(hex, 0x9A, toward_gray);
+}
+
+/* Text/icon tint from a group swatch: darker on light themes, lighter on dark. */
+static char *adapt_group_ink(const char *hex, gboolean dark) {
+    return mix_hex_toward(hex, dark ? 255.0 : 0.0, dark ? 0.42 : 0.36);
+}
+
+static void drop_group_color_provider(gpointer key, gpointer value, gpointer user_data) {
+    (void)key;
+    (void)user_data;
+    gtk_style_context_remove_provider_for_display(gdk_display_get_default(),
+                                                  GTK_STYLE_PROVIDER(value));
+}
+
+void ui_group_colors_retheme(AppState *app) {
+    const NcsTheme *theme = ncs_theme_find(app && app->prefs.theme ? app->prefs.theme : NULL);
+    gboolean dark = theme && theme->dark;
+    if (group_color_providers) {
+        g_hash_table_foreach(group_color_providers, drop_group_color_provider, NULL);
+        g_hash_table_remove_all(group_color_providers);
+    }
+    group_colors_dark = dark;
+    if (!app || !app->groups.groups) {
+        return;
+    }
+    for (guint i = 0; i < app->groups.groups->len; i++) {
+        NcsGroup *g = g_ptr_array_index(app->groups.groups, i);
+        if (g && g->color && *g->color) {
+            ui_apply_group_color_class(NULL, g->color); /* ensure CSS only */
+        }
+    }
 }
 
 /* Swatch chrome used to live in style.css; keep a tiny provider so colors show
  * even when data/style.css is empty. */
+void ui_prepare_themed_dialog(GtkWidget *dialog) {
+    if (!dialog) {
+        return;
+    }
+    gtk_widget_add_css_class(dialog, "ncs-window");
+}
+
+static void on_btn_destroy_unparent_popover(GtkWidget *btn, gpointer user_data) {
+    (void)btn;
+    GtkWidget *pop = user_data;
+    if (GTK_IS_WIDGET(pop) && gtk_widget_get_parent(pop)) {
+        gtk_widget_unparent(pop);
+    }
+}
+
 void ui_ensure_swatch_base_css(void) {
     static gboolean installed;
     if (installed) {
@@ -84,9 +135,11 @@ static void ensure_group_color_css(const char *hex) {
     if (g_hash_table_contains(group_color_providers, key)) {
         return;
     }
-    char *dim = mix_hex_toward_gray(hex, 0.55);
-    char *lighter = mix_hex_toward_gray(hex, 0.72);
-    /* window.ncs-window + ncs-gc raises specificity above theme state colors. */
+    char *ink = adapt_group_ink(hex, group_colors_dark);
+    char *dim = mix_hex_toward_gray(ink, 0.45);
+    char *lighter = mix_hex_toward_gray(ink, 0.65);
+    /* window.ncs-window + ncs-gc raises specificity above theme state colors.
+     * Swatch keeps the vivid pick; labels/icons use adapted ink. */
     char *css = g_strdup_printf(
         "window.ncs-window .ncs-desktop-icon.ncs-gc-%s.ncs-state-connected .ncs-desktop-glyph,\n"
         "window.ncs-window .ncs-desktop-icon.ncs-gc-%s.ncs-state-connected .ncs-desktop-label,\n"
@@ -123,14 +176,15 @@ static void ensure_group_color_css(const char *hex) {
         "  background-color: %s;\n"
         "  background-image: none;\n"
         "}\n",
-        /* 21 keys then color */ key, key, key, key, key, key, key, key, key, key, key, key, key,
-        key, key, key, key, key, key, key, key, hex,
-        /* selected bg */ key, hex, key, hex,
+        /* 21 keys then adapted ink */ key, key, key, key, key, key, key, key, key, key, key, key,
+        key, key, key, key, key, key, key, key, key, ink,
+        /* selected bg uses vivid pick */ key, hex, key, hex,
         /* unavailable / never-used */ key, key, key, dim, key, key, key, lighter,
-        /* swatch */ key, hex);
+        /* swatch keeps vivid */ key, hex);
     GtkCssProvider *prov = gtk_css_provider_new();
     gtk_css_provider_load_from_string(prov, css);
     g_free(css);
+    g_free(ink);
     g_free(dim);
     g_free(lighter);
     gtk_style_context_add_provider_for_display(gdk_display_get_default(), GTK_STYLE_PROVIDER(prov),
@@ -139,10 +193,13 @@ static void ensure_group_color_css(const char *hex) {
 }
 
 void ui_apply_group_color_class(GtkWidget *widget, const char *hex) {
-    if (!widget || !hex) {
+    if (!hex) {
         return;
     }
     ensure_group_color_css(hex);
+    if (!widget) {
+        return;
+    }
     const char *key = color_class_key(hex);
     if (!key) {
         return;
@@ -277,12 +334,14 @@ static GtkWidget *theme_submenu_button(const char *title, const char *icon_name,
         gtk_box_append(GTK_BOX(sub_box), theme_menu_row(t, cur_id));
     }
     GtkWidget *sub = gtk_popover_new();
+    gtk_widget_add_css_class(sub, "ncs-menu-popover");
     gtk_popover_set_child(GTK_POPOVER(sub), sub_box);
     gtk_popover_set_position(GTK_POPOVER(sub), GTK_POS_RIGHT);
     gtk_popover_set_has_arrow(GTK_POPOVER(sub), FALSE);
     gtk_popover_set_autohide(GTK_POPOVER(sub), TRUE);
     gtk_widget_set_parent(sub, btn);
     gtk_widget_insert_action_group(sub, "theme", actions);
+    g_signal_connect(btn, "destroy", G_CALLBACK(on_btn_destroy_unparent_popover), sub);
     g_signal_connect_swapped(btn, "clicked", G_CALLBACK(gtk_popover_popup), sub);
     return btn;
 }
@@ -354,6 +413,7 @@ void ui_style_settings_open(AppState *app) {
     g_free(cur_norm);
 
     GtkWidget *popover = gtk_popover_new();
+    gtk_widget_add_css_class(popover, "ncs-menu-popover");
     gtk_popover_set_child(GTK_POPOVER(popover), box);
     st->popover = popover;
     g_object_set_data_full(G_OBJECT(popover), "theme-state", st, theme_menu_state_free);

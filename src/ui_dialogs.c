@@ -6,6 +6,7 @@
 
 #include "app.h"
 #include "config.h"
+#include "ui_connections_private.h"
 
 #include <bas/locale/i18n.h>
 
@@ -45,6 +46,7 @@ static GtkWidget *shortcuts_entry(const char *icon, const char *keys, const char
 
 void ui_shortcuts_open(AppState *app) {
     GtkWidget *dialog = gtk_window_new();
+    ui_prepare_themed_dialog(dialog);
     gtk_window_set_transient_for(GTK_WINDOW(dialog), app->window);
     gtk_window_set_modal(GTK_WINDOW(dialog), TRUE);
     gtk_window_set_title(GTK_WINDOW(dialog), _("Keyboard shortcuts"));
@@ -150,6 +152,7 @@ static void on_settings_shortcuts(GtkButton *btn, gpointer user_data) {
 
 void ui_settings_open(AppState *app) {
     GtkWidget *dialog = gtk_window_new();
+    ui_prepare_themed_dialog(dialog);
     gtk_window_set_transient_for(GTK_WINDOW(dialog), app->window);
     gtk_window_set_modal(GTK_WINDOW(dialog), TRUE);
     gtk_window_set_title(GTK_WINDOW(dialog), _("Settings"));
@@ -372,6 +375,7 @@ static void on_text_dialog_map(GtkWidget *dialog, gpointer user_data) {
 static void show_centered_text_dialog(AppState *app, const char *title, const char *body,
                                       gboolean monospace) {
     GtkWidget *dialog = gtk_window_new();
+    ui_prepare_themed_dialog(dialog);
     gtk_window_set_transient_for(GTK_WINDOW(dialog), app->window);
     gtk_window_set_modal(GTK_WINDOW(dialog), TRUE);
     gtk_window_set_title(GTK_WINDOW(dialog), title);

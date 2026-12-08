@@ -115,6 +115,7 @@ void ui_connection_detail_open(AppState *app, const NcsConnInfo *info) {
     ctx->type = g_strdup(info->type);
 
     GtkWidget *dialog = gtk_window_new();
+    ui_prepare_themed_dialog(dialog);
     gtk_window_set_transient_for(GTK_WINDOW(dialog), app->window);
     gtk_window_set_modal(GTK_WINDOW(dialog), TRUE);
     gtk_window_set_title(GTK_WINDOW(dialog), info->id ? info->id : "Connection");
@@ -217,8 +218,10 @@ void ui_inspector_update(AppState *app, const NcsConnInfo *info) {
     if (!info) {
         GtkWidget *empty = gtk_label_new(_("Select a connection"));
         gtk_widget_add_css_class(empty, "ncs-muted");
+        gtk_widget_add_css_class(empty, "ncs-empty-hint");
         gtk_label_set_xalign(GTK_LABEL(empty), 0);
         gtk_box_append(GTK_BOX(app->right_props_box), empty);
+        app_show_conn_log(app, NULL);
         return;
     }
 
@@ -346,6 +349,5 @@ GtkWidget *ui_inspector_build(AppState *app) {
 
     gtk_box_append(GTK_BOX(pane), split);
     ui_inspector_update(app, NULL);
-    app_log_line(app, _("Ready"));
     return pane;
 }

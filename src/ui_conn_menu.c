@@ -75,6 +75,14 @@ static void popdown_ctx_popover(CtxMenuState *st) {
     }
 }
 
+static void on_btn_destroy_unparent_popover(GtkWidget *btn, gpointer user_data) {
+    (void)btn;
+    GtkWidget *pop = user_data;
+    if (GTK_IS_WIDGET(pop) && gtk_widget_get_parent(pop)) {
+        gtk_widget_unparent(pop);
+    }
+}
+
 static void on_ctx_action_connect(GSimpleAction *action, GVariant *param, gpointer user_data) {
     (void)action;
     (void)param;
@@ -309,12 +317,14 @@ void ui_conn_menu_popup(CardCtx *ctx, GtkWidget *anchor, gdouble x, gdouble y) {
         }
     }
     GtkWidget *sub = gtk_popover_new();
+    gtk_widget_add_css_class(sub, "ncs-menu-popover");
     gtk_popover_set_child(GTK_POPOVER(sub), sub_box);
     gtk_popover_set_position(GTK_POPOVER(sub), GTK_POS_RIGHT);
     gtk_popover_set_has_arrow(GTK_POPOVER(sub), FALSE);
     gtk_popover_set_autohide(GTK_POPOVER(sub), TRUE);
     gtk_widget_set_parent(sub, groups_btn);
     gtk_widget_insert_action_group(sub, "ctx", G_ACTION_GROUP(actions));
+    g_signal_connect(groups_btn, "destroy", G_CALLBACK(on_btn_destroy_unparent_popover), sub);
     g_signal_connect_swapped(groups_btn, "clicked", G_CALLBACK(gtk_popover_popup), sub);
     gtk_box_append(GTK_BOX(box), groups_btn);
 
@@ -323,6 +333,7 @@ void ui_conn_menu_popup(CardCtx *ctx, GtkWidget *anchor, gdouble x, gdouble y) {
                                               "ctx.new-group", NULL));
 
     GtkWidget *popover = gtk_popover_new();
+    gtk_widget_add_css_class(popover, "ncs-menu-popover");
     gtk_popover_set_child(GTK_POPOVER(popover), box);
     st->popover = popover;
     g_object_set_data_full(G_OBJECT(popover), "ctx-state", st, ctx_menu_state_free);

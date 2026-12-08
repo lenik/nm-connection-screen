@@ -88,40 +88,51 @@ char *ncs_theme_css(const NcsTheme *theme) {
         theme = ncs_theme_find("light-morandi");
     }
     const char *on_accent = theme->dark ? theme->bg : "#FFFFFF";
+    /* Pair focused + :backdrop so Adwaita does not wash out ink when unfocused. */
     return g_strdup_printf(
-        "window.ncs-window {\n"
+        "window.ncs-window, window.ncs-window:backdrop {\n"
         "  background: %s;\n"
         "  color: %s;\n"
         "}\n"
-        ".ncs-main {\n"
+        ".ncs-main, window.ncs-window:backdrop .ncs-main {\n"
         "  background: %s;\n"
         "  color: %s;\n"
         "}\n"
-        ".ncs-sidebar {\n"
+        ".ncs-sidebar, window.ncs-window:backdrop .ncs-sidebar {\n"
         "  background: %s;\n"
         "  border-right: 1px solid %s;\n"
         "  color: %s;\n"
         "}\n"
-        ".ncs-right-pane {\n"
+        ".ncs-right-pane, window.ncs-window:backdrop .ncs-right-pane {\n"
         "  background: %s;\n"
         "  border-left: 1px solid %s;\n"
         "  color: %s;\n"
         "}\n"
-        ".ncs-props-panel, .ncs-log-panel {\n"
+        ".ncs-props-panel, .ncs-log-panel,\n"
+        "window.ncs-window:backdrop .ncs-props-panel,\n"
+        "window.ncs-window:backdrop .ncs-log-panel {\n"
         "  background: %s;\n"
         "  color: %s;\n"
         "}\n"
-        ".ncs-pane-caption {\n"
+        ".ncs-pane-caption, window.ncs-window:backdrop .ncs-pane-caption {\n"
         "  background: %s;\n"
         "  color: %s;\n"
         "  border-bottom: 1px solid %s;\n"
         "}\n"
-        ".ncs-pane-caption-label {\n"
+        ".ncs-pane-caption-label { color: %s; }\n"
+        "textview.ncs-log-view, textview.ncs-log-view text,\n"
+        "window.ncs-window:backdrop textview.ncs-log-view,\n"
+        "window.ncs-window:backdrop textview.ncs-log-view text {\n"
+        "  background-color: %s;\n"
         "  color: %s;\n"
+        "  caret-color: %s;\n"
         "}\n"
-        ".ncs-log-view {\n"
+        "window.ncs-window paned > separator,\n"
+        "window.ncs-window:backdrop paned > separator {\n"
         "  background: %s;\n"
-        "  color: %s;\n"
+        "  background-color: %s;\n"
+        "  min-width: 5px;\n"
+        "  min-height: 5px;\n"
         "}\n"
         ".ncs-brand { color: %s; }\n"
         ".ncs-nav-section { color: %s; }\n"
@@ -142,18 +153,41 @@ char *ncs_theme_css(const NcsTheme *theme) {
         "  background: transparent;\n"
         "  border: none;\n"
         "}\n"
-        "button.ncs-view-btn {\n"
+        "button.ncs-view-btn, button.ncs-toolbar-btn {\n"
         "  background: transparent;\n"
         "  border: none;\n"
         "  box-shadow: none;\n"
         "  color: %s;\n"
         "}\n"
-        "button.ncs-view-btn:hover {\n"
+        "button.ncs-view-btn:hover, button.ncs-toolbar-btn:hover {\n"
         "  background: alpha(%s, 0.18);\n"
         "}\n"
         "button.ncs-view-btn.ncs-nav-active {\n"
         "  background: alpha(%s, 0.28);\n"
         "  color: %s;\n"
+        "}\n"
+        "button.ncs-group-icon-btn, button.ncs-star-btn,\n"
+        "button.ncs-group-icon-btn image, button.ncs-star-btn image,\n"
+        ".ncs-fav-badge, .ncs-auto-badge {\n"
+        "  color: %s;\n"
+        "}\n"
+        "button.ncs-star-btn {\n"
+        "  background: transparent;\n"
+        "  border: none;\n"
+        "  box-shadow: none;\n"
+        "  padding: 2px;\n"
+        "}\n"
+        "button.ncs-star-btn:hover {\n"
+        "  background: alpha(%s, 0.18);\n"
+        "}\n"
+        "button.ncs-group-icon-btn {\n"
+        "  background: alpha(%s, 0.10);\n"
+        "  border: 1px solid %s;\n"
+        "  box-shadow: none;\n"
+        "  color: %s;\n"
+        "}\n"
+        "button.ncs-group-icon-btn:hover {\n"
+        "  background: alpha(%s, 0.22);\n"
         "}\n"
         ".ncs-desktop-icon {\n"
         "  background: transparent;\n"
@@ -195,11 +229,15 @@ char *ncs_theme_css(const NcsTheme *theme) {
         "  background: alpha(%s, 0.22);\n"
         "}\n"
         ".ncs-list-row.ncs-desktop-selected.ncs-state-connected { color: %s; }\n"
-        ".ncs-panel {\n"
-        "  background: alpha(%s, 0.92);\n"
+        ".ncs-panel, .ncs-text-dialog-frame {\n"
+        "  background: alpha(%s, 0.96);\n"
         "  border: 1px solid %s;\n"
+        "  color: %s;\n"
         "}\n"
-        ".ncs-status, .ncs-muted, .ncs-status-bar { color: %s; }\n"
+        ".ncs-status, .ncs-muted, .ncs-status-bar,\n"
+        "window.ncs-window:backdrop .ncs-status,\n"
+        "window.ncs-window:backdrop .ncs-muted,\n"
+        "window.ncs-window:backdrop .ncs-status-bar { color: %s; }\n"
         ".ncs-sort-header {\n"
         "  background: transparent;\n"
         "  border: none;\n"
@@ -226,6 +264,66 @@ char *ncs_theme_css(const NcsTheme *theme) {
         "}\n"
         "button.ncs-footer-btn:hover {\n"
         "  background: alpha(%s, 0.18);\n"
+        "}\n"
+        ".ncs-text-dialog-title, .ncs-panel-title { color: %s; }\n"
+        "textview.ncs-text-dialog-body, textview.ncs-text-dialog-body text {\n"
+        "  background-color: %s;\n"
+        "  color: %s;\n"
+        "}\n"
+        ".ncs-badge {\n"
+        "  color: %s;\n"
+        "}\n"
+        ".ncs-empty-hint, window.ncs-window:backdrop .ncs-empty-hint {\n"
+        "  color: %s;\n"
+        "}\n"
+        "button.ncs-nav-section-btn {\n"
+        "  background: transparent;\n"
+        "  border: none;\n"
+        "  box-shadow: none;\n"
+        "  color: %s;\n"
+        "  padding: 2px 0;\n"
+        "}\n"
+        "button.ncs-nav-section-btn:hover {\n"
+        "  background: alpha(%s, 0.12);\n"
+        "}\n"
+        "popover.background, popover > contents,\n"
+        "popover.ncs-menu-popover, popover.ncs-menu-popover > contents,\n"
+        "window.ncs-window:backdrop popover.background,\n"
+        "window.ncs-window:backdrop popover > contents {\n"
+        "  background: %s;\n"
+        "  background-color: %s;\n"
+        "  color: %s;\n"
+        "  border: 1px solid %s;\n"
+        "}\n"
+        ".ncs-ctx-menu, .ncs-ctx-menu label, .ncs-ctx-menu image,\n"
+        "button.ncs-ctx-item, button.ncs-ctx-item label, button.ncs-ctx-item image,\n"
+        "button.ncs-theme-row, button.ncs-theme-row label, button.ncs-theme-row image,\n"
+        "popover.ncs-menu-popover label, popover.ncs-menu-popover image,\n"
+        "window.ncs-window:backdrop .ncs-ctx-menu label,\n"
+        "window.ncs-window:backdrop .ncs-ctx-menu image,\n"
+        "window.ncs-window:backdrop button.ncs-ctx-item,\n"
+        "window.ncs-window:backdrop button.ncs-ctx-item label,\n"
+        "window.ncs-window:backdrop button.ncs-ctx-item image,\n"
+        "window.ncs-window:backdrop button.ncs-theme-row,\n"
+        "window.ncs-window:backdrop button.ncs-theme-row label,\n"
+        "window.ncs-window:backdrop button.ncs-theme-row image,\n"
+        "window.ncs-window:backdrop popover.ncs-menu-popover label,\n"
+        "window.ncs-window:backdrop popover.ncs-menu-popover image {\n"
+        "  color: %s;\n"
+        "}\n"
+        "button.ncs-ctx-item {\n"
+        "  background: transparent;\n"
+        "  border: none;\n"
+        "  box-shadow: none;\n"
+        "}\n"
+        "button.ncs-ctx-item:hover {\n"
+        "  background: alpha(%s, 0.18);\n"
+        "}\n"
+        ".ncs-props-panel scrolledwindow, .ncs-log-panel scrolledwindow,\n"
+        "window.ncs-window:backdrop .ncs-props-panel,\n"
+        "window.ncs-window:backdrop .ncs-log-panel {\n"
+        "  background: %s;\n"
+        "  color: %s;\n"
         "}\n",
         /* window */ theme->bg, theme->ink,
         /* main */ theme->bg, theme->ink,
@@ -233,14 +331,27 @@ char *ncs_theme_css(const NcsTheme *theme) {
         /* right pane */ theme->surface, theme->border, theme->ink,
         /* props/log panels */ theme->surface, theme->ink,
         /* pane caption */ theme->surface2, theme->ink, theme->border, theme->ink,
-        /* log view */ theme->bg, theme->ink,
+        /* log view */ theme->bg, theme->ink, theme->ink,
+        /* sash */ theme->border, theme->border,
         /* brand / section */ theme->accent, theme->muted,
         /* nav */ theme->ink, theme->accent, theme->accent, on_accent,
-        /* view btn */ theme->ink, theme->accent, theme->accent, theme->accent,
+        /* view/toolbar btn */ theme->ink, theme->accent, theme->accent, theme->accent,
+        /* stars / badges */ theme->accent,
+        /* star btn hover */ theme->accent,
+        /* group icon btn */ theme->surface2, theme->border, theme->ink, theme->accent,
         /* desktop */ theme->ink, theme->ok, theme->accent, theme->muted, theme->accent,
         theme->accent, on_accent, theme->accent,
         /* list */ theme->ink, theme->ok, theme->accent, theme->muted, theme->accent, theme->ok,
-        /* panel */ theme->surface, theme->border, theme->muted, theme->border, theme->accent,
+        /* panel */ theme->surface, theme->border, theme->ink, theme->muted, theme->border,
+        theme->accent,
         /* theme rows */ theme->ink, theme->accent, theme->accent,
-        /* footer */ theme->ink, theme->accent);
+        /* footer */ theme->ink, theme->accent,
+        /* dialog titles */ theme->ink,
+        /* dialog body */ theme->bg, theme->ink,
+        /* badge */ theme->ink,
+        /* empty hint */ theme->muted,
+        /* groups header btn */ theme->muted, theme->accent,
+        /* popover */ theme->surface, theme->surface, theme->ink, theme->border,
+        /* menu items */ theme->ink, theme->accent,
+        /* empty panes */ theme->surface, theme->ink);
 }

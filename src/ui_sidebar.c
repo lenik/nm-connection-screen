@@ -240,6 +240,45 @@ static GtkWidget *make_nav_section(AppState *app, const char *title) {
     return l;
 }
 
+static void on_groups_section_toggle(GtkButton *btn, gpointer user_data) {
+    (void)btn;
+    AppState *app = user_data;
+    app->groups_nav_expanded = !app->groups_nav_expanded;
+    ui_sidebar_reload(app);
+}
+
+static GtkWidget *make_groups_section_header(AppState *app) {
+    if (app->sidebar_compact) {
+        GtkWidget *btn = gtk_button_new();
+        gtk_widget_add_css_class(btn, "ncs-nav-item");
+        gtk_widget_add_css_class(btn, "flat");
+        GtkWidget *img = gtk_image_new_from_icon_name(
+            app->groups_nav_expanded ? "pan-down-symbolic" : "pan-end-symbolic");
+        gtk_image_set_pixel_size(GTK_IMAGE(img), 22);
+        gtk_button_set_child(GTK_BUTTON(btn), img);
+        gtk_widget_set_tooltip_text(btn, _("Groups"));
+        g_signal_connect(btn, "clicked", G_CALLBACK(on_groups_section_toggle), app);
+        return btn;
+    }
+    GtkWidget *btn = gtk_button_new();
+    gtk_widget_add_css_class(btn, "ncs-nav-section-btn");
+    gtk_widget_add_css_class(btn, "flat");
+    GtkWidget *row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
+    GtkWidget *chev = gtk_label_new(app->groups_nav_expanded ? "▾" : "▸");
+    gtk_widget_add_css_class(chev, "ncs-nav-section");
+    GtkWidget *l = gtk_label_new(_("GROUPS"));
+    gtk_widget_add_css_class(l, "ncs-nav-section");
+    gtk_label_set_xalign(GTK_LABEL(l), 0);
+    gtk_widget_set_hexpand(l, TRUE);
+    gtk_box_append(GTK_BOX(row), chev);
+    gtk_box_append(GTK_BOX(row), l);
+    gtk_button_set_child(GTK_BUTTON(btn), row);
+    gtk_widget_set_tooltip_text(btn, app->groups_nav_expanded ? _("Collapse groups")
+                                                              : _("Expand groups"));
+    g_signal_connect(btn, "clicked", G_CALLBACK(on_groups_section_toggle), app);
+    return btn;
+}
+
 void ui_sidebar_reload(AppState *app) {
     if (!app->sidebar_box) {
         return;
@@ -286,19 +325,20 @@ void ui_sidebar_reload(AppState *app) {
                    make_nav_btn(app, "history", _("History"), "connections",
                                 on_conn && strcmp(sel, "history") == 0, FALSE));
 
-    /* Same section header typography/spacing as CONNECTIONS / SMART (tmp). */
-    gtk_box_append(GTK_BOX(app->sidebar_box), make_nav_section(app, _("GROUPS")));
-    ncs_groups_sort_by_order(&app->groups);
-    for (guint i = 0; i < app->groups.groups->len; i++) {
-        NcsGroup *g = g_ptr_array_index(app->groups.groups, i);
+    gtk_box_append(GTK_BOX(app->sidebar_box), make_groups_section_header(app));
+    if (app->groups_nav_expanded) {
+        ncs_groups_sort_by_order(&app->groups);
+        for (guint i = 0; i < app->groups.groups->len; i++) {
+            NcsGroup *g = g_ptr_array_index(app->groups.groups, i);
+            gtk_box_append(GTK_BOX(app->sidebar_box),
+                           make_nav_btn_ex(app, g->id, g->name, "connections",
+                                           on_conn && strcmp(sel, g->id) == 0, TRUE, g->icon_name,
+                                           g->icon_path, g->color));
+        }
         gtk_box_append(GTK_BOX(app->sidebar_box),
-                       make_nav_btn_ex(app, g->id, g->name, "connections",
-                                       on_conn && strcmp(sel, g->id) == 0, TRUE, g->icon_name,
-                                       g->icon_path, g->color));
+                       make_nav_btn(app, "ungrouped", _("Ungrouped"), "connections",
+                                    on_conn && strcmp(sel, "ungrouped") == 0, TRUE));
     }
-    gtk_box_append(GTK_BOX(app->sidebar_box),
-                   make_nav_btn(app, "ungrouped", _("Ungrouped"), "connections",
-                                on_conn && strcmp(sel, "ungrouped") == 0, TRUE));
 
     if (app->draft_new_group) {
         GtkWidget *draft = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
@@ -320,7 +360,7 @@ void ui_sidebar_reload(AppState *app) {
         g_object_set_data(G_OBJECT(app->sidebar_box), "draft-group-entry", entry);
         gtk_box_append(GTK_BOX(app->sidebar_box), draft);
         g_idle_add(focus_draft_group_entry_idle, entry);
-    } else {
+    } else if (app->groups_nav_expanded) {
         g_object_set_data(G_OBJECT(app->sidebar_box), "draft-group-entry", NULL);
         GtkWidget *add_group = gtk_button_new();
         GtkWidget *agrow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
@@ -340,6 +380,8 @@ void ui_sidebar_reload(AppState *app) {
         }
         g_signal_connect(add_group, "clicked", G_CALLBACK(on_sidebar_new_group), app);
         gtk_box_append(GTK_BOX(app->sidebar_box), add_group);
+    } else {
+        g_object_set_data(G_OBJECT(app->sidebar_box), "draft-group-entry", NULL);
     }
 
     GtkWidget *sep = gtk_separator_new(GTK_ORIENTATION_HORIZONTAL);

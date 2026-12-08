@@ -93,6 +93,7 @@ static void ui_wifi_qr_dialog_open(AppState *app, const char *conn_id, const cha
     }
 
     GtkWidget *dialog = gtk_window_new();
+    ui_prepare_themed_dialog(dialog);
     gtk_window_set_transient_for(GTK_WINDOW(dialog), app->window);
     gtk_window_set_modal(GTK_WINDOW(dialog), TRUE);
     gtk_window_set_title(GTK_WINDOW(dialog), _("Wi-Fi QR code"));
@@ -191,6 +192,7 @@ static void ui_wifi_qr_dialog_open(AppState *app, const char *conn_id, const cha
 
 static void ui_wifi_qr_error_dialog(AppState *app, const char *conn_id, const char *message) {
     GtkWidget *dialog = gtk_window_new();
+    ui_prepare_themed_dialog(dialog);
     gtk_window_set_transient_for(GTK_WINDOW(dialog), app->window);
     gtk_window_set_modal(GTK_WINDOW(dialog), TRUE);
     gtk_window_set_title(GTK_WINDOW(dialog), _("Wi-Fi QR code"));

@@ -5,32 +5,61 @@
  */
 
 #include "ui_scanner_charts.h"
+#include "theme.h"
 
 #include <bas/locale/i18n.h>
 
+#include <stdio.h>
 #include <string.h>
 
 typedef struct {
     double r, g, b;
 } NcsColor;
 
-static NcsColor color_for_key(const char *key) {
+static gboolean parse_hex_rgb(const char *hex, NcsColor *out) {
+    unsigned int r = 0, g = 0, b = 0;
+    if (!hex || sscanf(hex, "#%02x%02x%02x", &r, &g, &b) != 3) {
+        return FALSE;
+    }
+    out->r = r / 255.0;
+    out->g = g / 255.0;
+    out->b = b / 255.0;
+    return TRUE;
+}
+
+static const NcsTheme *scanner_theme(AppState *app) {
+    return ncs_theme_find(app && app->prefs.theme ? app->prefs.theme : NULL);
+}
+
+static NcsColor color_for_key(AppState *app, const char *key) {
+    const NcsTheme *theme = scanner_theme(app);
     guint h = g_str_hash(key ? key : "");
+    double lift = theme && theme->dark ? 0.35 : 0.15;
     NcsColor c = {
-        .r = 0.20 + ((h >> 0) & 0xff) / 320.0,
-        .g = 0.25 + ((h >> 8) & 0xff) / 320.0,
-        .b = 0.30 + ((h >> 16) & 0xff) / 320.0,
+        .r = lift + ((h >> 0) & 0xff) / 380.0,
+        .g = lift + ((h >> 8) & 0xff) / 380.0,
+        .b = lift + ((h >> 16) & 0xff) / 380.0,
     };
-    if (c.r > 0.92) {
-        c.r = 0.92;
+    if (c.r > 0.95) {
+        c.r = 0.95;
     }
-    if (c.g > 0.92) {
-        c.g = 0.92;
+    if (c.g > 0.95) {
+        c.g = 0.95;
     }
-    if (c.b > 0.92) {
-        c.b = 0.92;
+    if (c.b > 0.95) {
+        c.b = 0.95;
     }
     return c;
+}
+
+static void fill_chart_bg(cairo_t *cr, AppState *app) {
+    NcsColor bg = {.r = 0.99, .g = 0.99, .b = 1.0};
+    const NcsTheme *theme = scanner_theme(app);
+    if (theme) {
+        parse_hex_rgb(theme->bg, &bg);
+    }
+    cairo_set_source_rgb(cr, bg.r, bg.g, bg.b);
+    cairo_paint(cr);
 }
 
 static GtkWidget *legend_box(AppState *app) {
@@ -54,9 +83,16 @@ gboolean ui_scanner_band_matches(int filter, const char *band) {
     }
 }
 
-static void draw_grid(cairo_t *cr, int w, int h, double top, double bottom) {
+static void draw_grid(cairo_t *cr, AppState *app, int w, int h, double top, double bottom) {
     (void)h;
-    cairo_set_source_rgba(cr, 0.4, 0.45, 0.5, 0.25);
+    NcsColor grid = {.r = 0.4, .g = 0.45, .b = 0.5};
+    NcsColor ink = {.r = 0.35, .g = 0.4, .b = 0.45};
+    const NcsTheme *theme = scanner_theme(app);
+    if (theme) {
+        parse_hex_rgb(theme->border, &grid);
+        parse_hex_rgb(theme->muted, &ink);
+    }
+    cairo_set_source_rgba(cr, grid.r, grid.g, grid.b, 0.35);
     cairo_set_line_width(cr, 1.0);
     for (int i = 0; i <= 4; i++) {
         double y = top + (bottom - top) * i / 4.0;
@@ -64,7 +100,7 @@ static void draw_grid(cairo_t *cr, int w, int h, double top, double bottom) {
         cairo_line_to(cr, w - 16, y);
         cairo_stroke(cr);
     }
-    cairo_set_source_rgba(cr, 0.35, 0.4, 0.45, 0.95);
+    cairo_set_source_rgba(cr, ink.r, ink.g, ink.b, 0.95);
     cairo_select_font_face(cr, "Sans", CAIRO_FONT_SLANT_NORMAL, CAIRO_FONT_WEIGHT_NORMAL);
     cairo_set_font_size(cr, 11);
     cairo_move_to(cr, 4, top + 11);
@@ -163,7 +199,7 @@ void ui_scanner_refresh_legend(AppState *app) {
             .bssid = key,
             .ssid = s->ssid,
             .last = g_array_index(s->samples, gint8, s->samples->len - 1),
-            .c = color_for_key(key),
+            .c = color_for_key(app, key),
         };
         g_array_append_val(legs, L);
     }
@@ -212,14 +248,13 @@ void ui_scanner_draw_timeline(GtkDrawingArea *area, cairo_t *cr, int width, int 
                               gpointer user_data) {
     (void)area;
     AppState *app = user_data;
-    cairo_set_source_rgb(cr, 0.99, 0.99, 1.0);
-    cairo_paint(cr);
+    fill_chart_bg(cr, app);
 
     double top = 20, bottom = height - 24;
     if (bottom <= top + 20) {
         return;
     }
-    draw_grid(cr, width, height, top, bottom);
+    draw_grid(cr, app, width, height, top, bottom);
 
     if (!app->signal_series) {
         return;
@@ -234,7 +269,7 @@ void ui_scanner_draw_timeline(GtkDrawingArea *area, cairo_t *cr, int width, int 
         if (!s->samples || s->samples->len < 2) {
             continue;
         }
-        NcsColor c = color_for_key(bssid);
+        NcsColor c = color_for_key(app, bssid);
         gboolean selected = app->selected_bssid && strcmp(app->selected_bssid, bssid) == 0;
         cairo_set_source_rgba(cr, c.r, c.g, c.b, selected ? 1.0 : 0.7);
         cairo_set_line_width(cr, selected ? 2.8 : 1.7);
@@ -278,16 +313,20 @@ void ui_scanner_draw_channel(GtkDrawingArea *area, cairo_t *cr, int width, int h
                              gpointer user_data) {
     (void)area;
     AppState *app = user_data;
-    cairo_set_source_rgb(cr, 0.99, 0.99, 1.0);
-    cairo_paint(cr);
+    fill_chart_bg(cr, app);
 
     double top = 24, bottom = height - 36;
     if (bottom <= top + 20) {
         return;
     }
-    draw_grid(cr, width, height, top, bottom);
+    draw_grid(cr, app, width, height, top, bottom);
 
-    cairo_set_source_rgba(cr, 0.3, 0.35, 0.4, 0.95);
+    NcsColor label = {.r = 0.3, .g = 0.35, .b = 0.4};
+    const NcsTheme *theme = scanner_theme(app);
+    if (theme) {
+        parse_hex_rgb(theme->ink, &label);
+    }
+    cairo_set_source_rgba(cr, label.r, label.g, label.b, 0.95);
     cairo_set_font_size(cr, 13);
     double usable = width - 64.0;
     if (app->scanner_band == NCS_BAND_24) {
@@ -323,7 +362,7 @@ void ui_scanner_draw_channel(GtkDrawingArea *area, cairo_t *cr, int width, int h
         if (!ui_scanner_band_matches(app->scanner_band, ap->band)) {
             continue;
         }
-        NcsColor c = color_for_key(ap->bssid);
+        NcsColor c = color_for_key(app, ap->bssid);
         gboolean selected = app->selected_bssid && strcmp(app->selected_bssid, ap->bssid) == 0;
         double cx = channel_x_for_band(ap->channel, ap->band, width, app->scanner_band);
         double peak = dbm_to_y(ap->strength_dbm, top, bottom);

@@ -7,6 +7,7 @@
 #include "app_window.h"
 #include "commons.h"
 #include "config.h"
+#include "ui_connections_private.h"
 
 #include <bas/locale/i18n.h>
 
@@ -72,6 +73,7 @@ void app_apply_theme(AppState *app, const char *theme_id) {
     char *css = ncs_theme_css(theme);
     gtk_css_provider_load_from_string(app->theme_css, css);
     g_free(css);
+    ui_group_colors_retheme(app);
 }
 
 void app_quit(AppState *app) {
@@ -196,29 +198,79 @@ static void on_nm_activated(NcsNmBackend *backend, const char *uuid, gpointer us
     app_persist_all(app);
     app_refresh_connections(app);
     app_show_status(app, _("Connected"));
-    app_log_line(app, _("Connected"));
+    app_log_line_for(app, uuid, _("Connected"));
 }
 
 static void on_nm_error(NcsNmBackend *backend, const char *message, gpointer user_data) {
-    (void)backend;
     AppState *app = user_data;
+    const char *uuid = ncs_nm_backend_pending_uuid(backend);
     app_refresh_connections(app);
     if (message && *message) {
         char *msg = g_strdup_printf(_("Connection failed: %s"), message);
         app_show_status(app, msg);
-        app_log_line(app, msg);
+        if (uuid) {
+            app_log_line_for(app, uuid, msg);
+        } else {
+            app_log_line(app, msg);
+        }
         g_free(msg);
     } else {
         app_show_status(app, _("Connection failed"));
-        app_log_line(app, _("Connection failed"));
+        if (uuid) {
+            app_log_line_for(app, uuid, _("Connection failed"));
+        } else {
+            app_log_line(app, _("Connection failed"));
+        }
     }
 }
 
-void app_log_line(AppState *app, const char *msg) {
-    if (!app || !app->right_log_view || !msg) {
+static void free_log_string(gpointer p) {
+    g_string_free(p, TRUE);
+}
+
+static void ensure_conn_logs(AppState *app) {
+    if (!app->conn_logs) {
+        app->conn_logs = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, free_log_string);
+    }
+}
+
+static GString *conn_log_buf(AppState *app, const char *uuid) {
+    if (!app || !uuid || !*uuid) {
+        return NULL;
+    }
+    ensure_conn_logs(app);
+    GString *s = g_hash_table_lookup(app->conn_logs, uuid);
+    if (!s) {
+        s = g_string_new(NULL);
+        g_hash_table_insert(app->conn_logs, g_strdup(uuid), s);
+    }
+    return s;
+}
+
+void app_show_conn_log(AppState *app, const char *uuid) {
+    if (!app || !app->right_log_view) {
         return;
     }
     GtkTextBuffer *buf = gtk_text_view_get_buffer(GTK_TEXT_VIEW(app->right_log_view));
+    gtk_text_buffer_set_text(buf, "", -1);
+    if (!uuid || !*uuid) {
+        return;
+    }
+    GString *s = conn_log_buf(app, uuid);
+    if (s && s->len > 0) {
+        gtk_text_buffer_set_text(buf, s->str, (int)s->len);
+        GtkTextIter end;
+        gtk_text_buffer_get_end_iter(buf, &end);
+        GtkTextMark *mark = gtk_text_buffer_create_mark(buf, NULL, &end, FALSE);
+        gtk_text_view_scroll_mark_onscreen(GTK_TEXT_VIEW(app->right_log_view), mark);
+        gtk_text_buffer_delete_mark(buf, mark);
+    }
+}
+
+void app_log_line_for(AppState *app, const char *uuid, const char *msg) {
+    if (!app || !msg || !uuid || !*uuid) {
+        return;
+    }
     GDateTime *now = g_date_time_new_now_local();
     char *ts = g_date_time_format(now, "%H:%M:%S");
     g_date_time_unref(now);
@@ -227,16 +279,32 @@ void app_log_line(AppState *app, const char *msg) {
     g_free(ts);
     g_free(valid);
 
-    GtkTextIter end;
-    gtk_text_buffer_get_end_iter(buf, &end);
-    gtk_text_buffer_insert(buf, &end, line, -1);
-    g_free(line);
+    GString *s = conn_log_buf(app, uuid);
+    if (s) {
+        g_string_append(s, line);
+    }
 
-    /* Keep view scrolled to the newest line. */
-    gtk_text_buffer_get_end_iter(buf, &end);
-    GtkTextMark *mark = gtk_text_buffer_create_mark(buf, NULL, &end, FALSE);
-    gtk_text_view_scroll_mark_onscreen(GTK_TEXT_VIEW(app->right_log_view), mark);
-    gtk_text_buffer_delete_mark(buf, mark);
+    /* Mirror into the view only when this connection is selected. */
+    if (app->right_log_view && app->selected_uuid && strcmp(app->selected_uuid, uuid) == 0) {
+        GtkTextBuffer *buf = gtk_text_view_get_buffer(GTK_TEXT_VIEW(app->right_log_view));
+        GtkTextIter end;
+        gtk_text_buffer_get_end_iter(buf, &end);
+        gtk_text_buffer_insert(buf, &end, line, -1);
+        gtk_text_buffer_get_end_iter(buf, &end);
+        GtkTextMark *mark = gtk_text_buffer_create_mark(buf, NULL, &end, FALSE);
+        gtk_text_view_scroll_mark_onscreen(GTK_TEXT_VIEW(app->right_log_view), mark);
+        gtk_text_buffer_delete_mark(buf, mark);
+    }
+    g_free(line);
+}
+
+void app_log_line(AppState *app, const char *msg) {
+    if (!app || !msg) {
+        return;
+    }
+    if (app->selected_uuid && *app->selected_uuid) {
+        app_log_line_for(app, app->selected_uuid, msg);
+    }
 }
 
 static gboolean on_sample_tick(gpointer user_data) {
@@ -416,6 +484,7 @@ static gboolean on_key_pressed(GtkEventControllerKey *controller, guint keyval, 
             g_clear_pointer(&app->selected_uuid, g_free);
             ui_connections_reload(app);
             ui_inspector_update(app, NULL);
+            app_show_conn_log(app, NULL);
             return TRUE;
         }
         return FALSE;
@@ -438,6 +507,7 @@ static void app_state_clear(AppState *app) {
     g_clear_pointer(&app->selected_uuid, g_free);
     g_clear_pointer(&app->selected_bssid, g_free);
     g_clear_pointer(&app->draft_new_group_member_uuid, g_free);
+    g_clear_pointer(&app->conn_logs, g_hash_table_unref);
     g_clear_pointer(&app->signal_series, g_hash_table_unref);
     g_clear_object(&app->base_css);
     g_clear_object(&app->theme_css);

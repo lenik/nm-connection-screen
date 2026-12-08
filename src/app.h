@@ -69,6 +69,7 @@ struct AppState {
     GtkWidget *right_pane;
     GtkWidget *right_props_box;
     GtkWidget *right_log_view;
+    GHashTable *conn_logs; /* uuid -> GString* of log text */
     GtkWidget *sidebar;
     GtkWidget *sidebar_box;
     GtkWidget *sidebar_brand_label;
@@ -125,6 +126,8 @@ void app_persist_all(AppState *app);
 void app_show_status(AppState *app, const char *msg);
 void app_set_busy(AppState *app, gboolean busy);
 void app_log_line(AppState *app, const char *msg);
+void app_log_line_for(AppState *app, const char *uuid, const char *msg);
+void app_show_conn_log(AppState *app, const char *uuid);
 void app_set_right_pane_visible(AppState *app, gboolean visible);
 void ui_inspector_update(AppState *app, const NcsConnInfo *info);
 GtkWidget *ui_inspector_build(AppState *app);

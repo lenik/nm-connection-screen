@@ -53,6 +53,8 @@ void ui_group_editor_reload(AppState *app);
 void ui_ensure_swatch_base_css(void);
 void ui_apply_group_color_class(GtkWidget *widget, const char *hex);
 void ui_apply_conn_group_color(GtkWidget *widget, AppState *app, const NcsConnInfo *info);
+void ui_group_colors_retheme(AppState *app);
+void ui_prepare_themed_dialog(GtkWidget *dialog);
 
 /* ui_inspector.c */
 void ui_conn_pick_icon(AppState *app, const char *uuid);
