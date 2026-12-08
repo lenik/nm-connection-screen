@@ -19,7 +19,17 @@ MINGW_CC := $(shell command -v x86_64-w64-mingw32-gcc 2>/dev/null)
 all:
 	"$(HOST_SH)" run $(KIND) -- $(MAKE) -C "$(CURDIR)" local
 
-local: $(ARTIFACT)
+# Soft-skip when cross bas-c is missing so zfr publish does not fail hard
+# (zfr only checks for mingw-gcc; GTK/NM/bas for mingw are often absent).
+local:
+	@set -e; \
+	pc=$$(command -v x86_64-w64-mingw32-pkg-config 2>/dev/null \
+		|| command -v i686-w64-mingw32-pkg-config 2>/dev/null || true); \
+	if [ -z "$$pc" ] || ! "$$pc" --exists bas-c 2>/dev/null; then \
+		echo "mingw: skip (cross bas-c unavailable)" >&2; \
+		exit 0; \
+	fi; \
+	$(MAKE) "$(ARTIFACT)"
 
 stage:
 	rm -rf "$(STAGE)" "$(BUILD)"

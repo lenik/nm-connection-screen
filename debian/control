@@ -13,6 +13,7 @@ Architecture: any
 Depends:
     ${shlibs:Depends},
     ${misc:Depends},
+    libbas-c1,
     cups-client,
     tabler-icons
 Description: Touchscreen NetworkManager connection manager
