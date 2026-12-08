@@ -14,6 +14,7 @@
 static const char *const stock_names[] = {
     "network",
     "arrows-split",
+    "arrows-maximize",
     "wifi",
     "wifi-0",
     "wifi-1",

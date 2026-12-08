@@ -146,8 +146,13 @@ static void log_list_prepend_line(AppState *app, const char *line) {
         g_free(event);
         return;
     }
-    GtkWidget *row = log_row_new(app, ts, event);
+    GtkWidget *body = log_row_new(app, ts, event);
     g_free(event);
+    GtkWidget *row = gtk_list_box_row_new();
+    gtk_list_box_row_set_child(GTK_LIST_BOX_ROW(row), body);
+    gtk_list_box_row_set_activatable(GTK_LIST_BOX_ROW(row), FALSE);
+    gtk_list_box_row_set_selectable(GTK_LIST_BOX_ROW(row), FALSE);
+    gtk_widget_add_css_class(row, "ncs-log-row");
     gtk_list_box_prepend(GTK_LIST_BOX(app->right_log_list), row);
 }
 

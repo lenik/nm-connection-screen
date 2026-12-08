@@ -4,10 +4,12 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+#include "app_keys.h"
 #include "app_window.h"
 #include "paths.h"
 #include "config.h"
 #include "ui_connections_private.h"
+#include "window_geom.h"
 
 #include <bas/locale/i18n.h>
 
@@ -78,7 +80,13 @@ void app_apply_theme(AppState *app, const char *theme_id) {
 }
 
 void app_quit(AppState *app) {
-    if (app && app->gtk_app) {
+    if (!app) {
+        return;
+    }
+    /* Ctrl+Q skips close-request — capture size before tearing down. */
+    ncs_window_geom_capture(app);
+    app_persist_all(app);
+    if (app->gtk_app) {
         g_application_quit(G_APPLICATION(app->gtk_app));
     }
 }
@@ -263,188 +271,6 @@ static gboolean on_sample_tick(gpointer user_data) {
     return G_SOURCE_CONTINUE;
 }
 
-static void select_nav_group(AppState *app, const char *group_id) {
-    g_free(app->selected_group_id);
-    app->selected_group_id = g_strdup(group_id);
-    app_show_page(app, "connections");
-}
-
-static void activate_selected_connection(AppState *app) {
-    if (!app || !app->selected_uuid || !*app->selected_uuid) {
-        return;
-    }
-    GPtrArray *list = ncs_nm_backend_list_connections(app->nm);
-    NcsConnInfo *hit = NULL;
-    for (guint i = 0; i < list->len; i++) {
-        NcsConnInfo *info = g_ptr_array_index(list, i);
-        if (info->uuid && strcmp(info->uuid, app->selected_uuid) == 0) {
-            hit = info;
-            break;
-        }
-    }
-    if (!hit) {
-        ncs_conn_info_list_free(list);
-        return;
-    }
-    char *name = g_utf8_make_valid(hit->id ? hit->id : _("connection"), -1);
-    if (hit->state == NCS_CONN_STATE_ACTIVATED || hit->state == NCS_CONN_STATE_ACTIVATING) {
-        char *msg = g_strdup_printf(_("Disconnecting %s..."), name);
-        app_show_status(app, msg);
-        app_log_line(app, msg);
-        g_free(msg);
-        ncs_nm_backend_deactivate(app->nm, hit->uuid);
-    } else {
-        char *msg = g_strdup_printf(_("Connecting to %s..."), name);
-        app_show_status(app, msg);
-        app_log_line(app, msg);
-        g_free(msg);
-        ncs_nm_backend_activate(app->nm, hit->uuid);
-    }
-    g_free(name);
-    ncs_conn_info_list_free(list);
-}
-
-static gboolean on_key_pressed(GtkEventControllerKey *controller, guint keyval, guint keycode,
-                               GdkModifierType state, gpointer user_data) {
-    (void)controller;
-    (void)keycode;
-    AppState *app = user_data;
-    gboolean ctrl = (state & GDK_CONTROL_MASK) != 0;
-    /* Ignore Shift/Alt alone so typing in entries still works; Ctrl chords stay. */
-    GdkModifierType mods = state & (GDK_CONTROL_MASK | GDK_ALT_MASK | GDK_SUPER_MASK);
-
-    if (ctrl && (keyval == GDK_KEY_q || keyval == GDK_KEY_Q)) {
-        app_quit(app);
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_r || keyval == GDK_KEY_R)) {
-        app_window_refresh(app);
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_1)) {
-        app_set_view_mode(app, NCS_VIEW_ICONS);
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_2)) {
-        app_set_view_mode(app, NCS_VIEW_LIST);
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_comma)) {
-        ui_style_settings_open(app);
-        return TRUE;
-    }
-    if (keyval == GDK_KEY_F1) {
-        app_toggle_menu_labels(app);
-        return TRUE;
-    }
-    if (keyval == GDK_KEY_F2) {
-        app_set_right_pane_visible(app, !app->prefs.right_pane_visible);
-        return TRUE;
-    }
-    if (keyval == GDK_KEY_F3) {
-        app_show_page(app, "about");
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_slash || keyval == GDK_KEY_question)) {
-        ui_shortcuts_open(app);
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_a || keyval == GDK_KEY_A)) {
-        select_nav_group(app, "all");
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_w || keyval == GDK_KEY_W)) {
-        select_nav_group(app, "wireless");
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_e || keyval == GDK_KEY_E)) {
-        select_nav_group(app, "wired");
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_v || keyval == GDK_KEY_V)) {
-        select_nav_group(app, "vpn");
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_b || keyval == GDK_KEY_B)) {
-        select_nav_group(app, "bridge");
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_t || keyval == GDK_KEY_T)) {
-        select_nav_group(app, "bluetooth");
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_o || keyval == GDK_KEY_O)) {
-        select_nav_group(app, "other");
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_y || keyval == GDK_KEY_Y)) {
-        select_nav_group(app, "favorites");
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_f || keyval == GDK_KEY_F)) {
-        select_nav_group(app, "frequent");
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_h || keyval == GDK_KEY_H)) {
-        select_nav_group(app, "history");
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_u || keyval == GDK_KEY_U)) {
-        app_window_toggle_unused(app);
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_g || keyval == GDK_KEY_G)) {
-        app_window_toggle_grouping(app);
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_s || keyval == GDK_KEY_S)) {
-        app_show_page(app, "scanner");
-        return TRUE;
-    }
-    if (keyval == GDK_KEY_F5) {
-        app_window_refresh(app);
-        return TRUE;
-    }
-    if (keyval == GDK_KEY_F11) {
-        app_window_toggle_fullscreen(app);
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_plus || keyval == GDK_KEY_equal || keyval == GDK_KEY_KP_Add)) {
-        app_icon_zoom_step(app, 1);
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_minus || keyval == GDK_KEY_KP_Subtract)) {
-        app_icon_zoom_step(app, -1);
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_0 || keyval == GDK_KEY_KP_0)) {
-        app_icon_zoom_step(app, 0);
-        return TRUE;
-    }
-    if (mods == 0 && (keyval == GDK_KEY_Return || keyval == GDK_KEY_KP_Enter ||
-                      keyval == GDK_KEY_space)) {
-        /* Don't steal Space/Enter from focused entries or buttons. */
-        GtkWidget *focus = gtk_window_get_focus(app->window);
-        if (focus && (GTK_IS_EDITABLE(focus) || GTK_IS_TEXT(focus) || GTK_IS_TEXT_VIEW(focus) ||
-                      GTK_IS_ENTRY(focus))) {
-            return FALSE;
-        }
-        activate_selected_connection(app);
-        return TRUE;
-    }
-    if (mods == 0 && keyval == GDK_KEY_Escape) {
-        if (app->selected_uuid) {
-            g_clear_pointer(&app->selected_uuid, g_free);
-            ui_connections_reload(app);
-            ui_inspector_update(app, NULL);
-            app_show_conn_log(app, NULL);
-            return TRUE;
-        }
-        return FALSE;
-    }
-    return FALSE;
-}
-
 static void app_state_clear(AppState *app) {
     if (app->sample_timer) {
         g_source_remove(app->sample_timer);
@@ -477,9 +303,7 @@ static void on_activate(GtkApplication *gtk_app, gpointer user_data) {
     /* Apply -l/--large chrome+font now that the window exists. */
     app_set_large_icons(app, app->prefs.large_icons, FALSE);
 
-    GtkEventController *keys = gtk_event_controller_key_new();
-    g_signal_connect(keys, "key-pressed", G_CALLBACK(on_key_pressed), app);
-    gtk_widget_add_controller(GTK_WIDGET(app->window), keys);
+    app_keys_install(app);
 
     ncs_nm_backend_set_changed_cb(app->nm, on_nm_changed, app);
     ncs_nm_backend_set_activated_cb(app->nm, on_nm_activated, app);
@@ -570,6 +394,7 @@ int app_run(int argc, char **argv, const AppRunOpts *opts) {
     int status = g_application_run(G_APPLICATION(gtk_app), argc, argv);
     g_object_unref(gtk_app);
 
+    ncs_window_geom_capture(&app);
     app_persist_all(&app);
     app_state_clear(&app);
     return status;

@@ -273,6 +273,8 @@ GtkWidget *ui_scanner_build(AppState *app) {
     gtk_widget_set_hexpand(panel, TRUE);
 
     GtkWidget *stack = gtk_stack_new();
+    gtk_stack_set_vhomogeneous(GTK_STACK(stack), FALSE);
+    gtk_stack_set_hhomogeneous(GTK_STACK(stack), FALSE);
     gtk_stack_set_transition_type(GTK_STACK(stack), GTK_STACK_TRANSITION_TYPE_CROSSFADE);
     gtk_widget_set_vexpand(stack, TRUE);
     gtk_widget_set_hexpand(stack, TRUE);
@@ -280,14 +282,12 @@ GtkWidget *ui_scanner_build(AppState *app) {
     GtkWidget *timeline = gtk_drawing_area_new();
     gtk_widget_set_hexpand(timeline, TRUE);
     gtk_widget_set_vexpand(timeline, TRUE);
-    gtk_widget_set_size_request(timeline, -1, 280);
     gtk_drawing_area_set_draw_func(GTK_DRAWING_AREA(timeline), ui_scanner_draw_timeline, app, NULL);
     gtk_stack_add_named(GTK_STACK(stack), timeline, "signal");
 
     GtkWidget *channel = gtk_drawing_area_new();
     gtk_widget_set_hexpand(channel, TRUE);
     gtk_widget_set_vexpand(channel, TRUE);
-    gtk_widget_set_size_request(channel, -1, 280);
     gtk_drawing_area_set_draw_func(GTK_DRAWING_AREA(channel), ui_scanner_draw_channel, app, NULL);
     gtk_stack_add_named(GTK_STACK(stack), channel, "channel");
 

@@ -39,9 +39,9 @@ static int sidebar_font_em_px(const AppState *app) {
 }
 
 int app_compact_sidebar_width(const AppState *app) {
-    /* Match icon-only chrome: nav glyph + padding used in this window. */
+    /* Icon-only rail: glyph + modest padding (keep tight so icons read centered). */
     int glyph = app_chrome_icon_size(app, 26);
-    return glyph + 46;
+    return glyph + 20;
 }
 
 int app_expanded_sidebar_width(const AppState *app) {

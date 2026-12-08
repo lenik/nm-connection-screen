@@ -722,8 +722,8 @@ msgid "Bluetooth"
 msgstr "Bluetooth bağlantıları"
 
 #: src/ui_dialogs.c:90 src/ui_sidebar.c:325
-msgid "Other system"
-msgstr "Diğer"
+msgid "System"
+msgstr "Sistem"
 
 #: src/ui_dialogs.c:91
 msgid "All connections"
@@ -1137,3 +1137,12 @@ msgstr "2.4+5"
 #: src/ui_scanner_charts.c:174
 msgid "Legend — each color is one AP (SSID / dBm)"
 msgstr "Gösterge — her renk bir AP (SSID / dBm)"
+
+msgid "Toggle large UI"
+msgstr "Büyük arayüzü aç/kapat"
+
+msgid "Cycle theme"
+msgstr "Temayı döngüle"
+
+msgid "Theme: %s"
+msgstr "Tema: %s"

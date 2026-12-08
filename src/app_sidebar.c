@@ -6,6 +6,7 @@
 
 #include "app_sidebar.h"
 #include "stock_icons.h"
+#include "window_geom.h"
 
 #include <bas/locale/i18n.h>
 
@@ -58,18 +59,28 @@ static void footer_exit_apply(AppState *app, int px) {
     }
     GtkWidget *img = g_object_get_data(G_OBJECT(app->footer_exit_btn), "img");
     GtkWidget *lab = g_object_get_data(G_OBJECT(app->footer_exit_btn), "lab");
-    GtkWidget *row = img ? gtk_widget_get_parent(img) : NULL;
+    GtkWidget *row = NULL;
+    if (img) {
+        GtkWidget *parent = gtk_widget_get_parent(img);
+        if (parent && parent != app->footer_exit_btn) {
+            row = parent;
+        }
+    }
     chrome_image_set_pixel(img, "tabler:logout", px);
     if (lab) {
         gtk_widget_set_visible(lab, !app->sidebar_compact);
     }
     if (img) {
-        gtk_widget_set_halign(img, app->sidebar_compact ? GTK_ALIGN_CENTER : GTK_ALIGN_START);
-        gtk_widget_set_hexpand(img, app->sidebar_compact);
+        gtk_widget_set_halign(img, GTK_ALIGN_CENTER);
+        gtk_widget_set_valign(img, GTK_ALIGN_CENTER);
+        gtk_widget_set_hexpand(img, TRUE);
     }
     if (row) {
-        gtk_widget_set_halign(row, app->sidebar_compact ? GTK_ALIGN_CENTER : GTK_ALIGN_FILL);
+        gtk_widget_set_halign(row, GTK_ALIGN_FILL);
+        gtk_widget_set_hexpand(row, TRUE);
     }
+    gtk_widget_set_halign(app->footer_exit_btn, GTK_ALIGN_FILL);
+    gtk_widget_set_hexpand(app->footer_exit_btn, TRUE);
 }
 
 static void toolbar_chrome_apply(AppState *app) {
@@ -99,23 +110,30 @@ static void sidebar_footer_apply(AppState *app) {
         if (app->sidebar_compact) {
             gtk_orientable_set_orientation(GTK_ORIENTABLE(app->footer_tools),
                                            GTK_ORIENTATION_VERTICAL);
-            gtk_widget_set_halign(app->footer_tools, GTK_ALIGN_CENTER);
+            gtk_widget_set_halign(app->footer_tools, GTK_ALIGN_FILL);
+            gtk_widget_set_hexpand(app->footer_tools, TRUE);
+            if (app->footer_style_btn) {
+                gtk_widget_set_halign(app->footer_style_btn, GTK_ALIGN_FILL);
+                gtk_widget_set_hexpand(app->footer_style_btn, TRUE);
+            }
+            if (app->footer_keys_btn) {
+                gtk_widget_set_halign(app->footer_keys_btn, GTK_ALIGN_FILL);
+                gtk_widget_set_hexpand(app->footer_keys_btn, TRUE);
+            }
         } else {
             gtk_orientable_set_orientation(GTK_ORIENTABLE(app->footer_tools),
                                            GTK_ORIENTATION_HORIZONTAL);
             gtk_widget_set_halign(app->footer_tools, GTK_ALIGN_START);
+            gtk_widget_set_hexpand(app->footer_tools, TRUE);
         }
     }
-    gtk_widget_set_halign(app->sidebar_footer,
-                          app->sidebar_compact ? GTK_ALIGN_CENTER : GTK_ALIGN_FILL);
-    if (app->footer_exit_btn) {
-        gtk_widget_set_halign(app->footer_exit_btn,
-                              app->sidebar_compact ? GTK_ALIGN_CENTER : GTK_ALIGN_FILL);
-    }
+    gtk_widget_set_halign(app->sidebar_footer, GTK_ALIGN_FILL);
+    gtk_widget_set_hexpand(app->sidebar_footer, TRUE);
 }
 
-/* GTK paned pushes start-child left when measure-width > sash. Keep hadj at 0 so
- * the menu stays left-aligned inside the clip host and the sash trims the right. */
+/* GTK paned pushes start-child left when measure-width > sash. EXTERNAL
+ * scrolled host measures ≈0 min-width; keep hadj at 0 so the rail stays
+ * left-aligned and the sash trims the right edge (not the icons). */
 static void on_sidebar_clip_hadj(GtkAdjustment *adj, gpointer user_data) {
     (void)user_data;
     if (adj && gtk_adjustment_get_value(adj) != 0.0) {
@@ -144,12 +162,39 @@ void app_toggle_menu_labels(AppState *app) {
     if (!app || !app->paned) {
         return;
     }
-    gboolean want_compact = !app->sidebar_compact;
+    gboolean was_compact = app->sidebar_compact;
+    gboolean want_compact = !was_compact;
     int pos = want_compact ? app_compact_sidebar_width(app) : app_expanded_sidebar_width(app);
     app->prefs.sidebar_width = pos;
     gtk_paned_set_position(GTK_PANED(app->paned), pos);
+    ncs_window_geom_on_mode_change(app, was_compact, want_compact);
     app_sidebar_apply_mode(app);
     app_persist_all(app);
+}
+
+/* Compact: rail width == sash so icons center in the visible column.
+ * Expanded: rail stays at label width; EXTERNAL host + hadj=0 clips on the right. */
+void app_sidebar_sync_rail_width(AppState *app) {
+    if (!app || !app->sidebar_rail) {
+        return;
+    }
+    int rail_w;
+    if (app->sidebar_compact) {
+        rail_w = app->prefs.sidebar_width;
+        if (rail_w <= 1) {
+            rail_w = gtk_widget_get_width(app->sidebar);
+        }
+        int min_w = app_compact_sidebar_width(app);
+        if (rail_w < min_w) {
+            rail_w = min_w;
+        }
+    } else {
+        rail_w = app_expanded_sidebar_width(app);
+    }
+    gtk_widget_set_size_request(app->sidebar_rail, rail_w, -1);
+    gtk_widget_set_hexpand(app->sidebar_rail, FALSE);
+    gtk_widget_set_halign(app->sidebar_rail, GTK_ALIGN_START);
+    app_sidebar_clip_lock_hadj(app);
 }
 
 void app_sidebar_apply_mode(AppState *app) {
@@ -166,13 +211,7 @@ void app_sidebar_apply_mode(AppState *app) {
         gtk_widget_add_css_class(app->sidebar, "ncs-sidebar-expanded");
         gtk_widget_remove_css_class(app->sidebar, "ncs-sidebar-compact");
     }
-    /* Clip host must keep min-width 0 so GtkPaned never left-shifts it. Rail
-     * holds the natural menu width; EXTERNAL hadj=0 shows the left edge. */
-    if (app->sidebar_rail) {
-        int rail_w = compact ? app_compact_sidebar_width(app) : app_expanded_sidebar_width(app);
-        gtk_widget_set_size_request(app->sidebar_rail, rail_w, -1);
-    }
-    app_sidebar_clip_lock_hadj(app);
+    app_sidebar_sync_rail_width(app);
     if (app->sidebar_brand_box) {
         gtk_widget_set_visible(app->sidebar_brand_box, !compact);
         GtkWidget *brand_icon = g_object_get_data(G_OBJECT(app->sidebar_brand_box), "brand-icon");
@@ -189,15 +228,16 @@ void app_sidebar_apply_mode(AppState *app) {
 
 
 void app_sidebar_build(AppState *app) {
-    /* Clip host: GtkScrolledWindow with EXTERNAL horizontal policy measures
-     * min-width ≈ 0, so GtkPaned will not left-shift it past the sash. The rail
-     * keeps full menu width; hadjustment stays at 0 → right edge is clipped. */
+    /* Clip host must measure min-width ≈ 0 so GtkPaned does not left-shift it
+     * when the sash is narrower than the rail. EXTERNAL + hadj locked at 0
+     * keeps the left edge of the menu visible and clips on the right. Vertical
+     * NEVER so height-fit (not scrolling) owns short windows. */
     GtkWidget *sidebar_clip = gtk_scrolled_window_new();
     gtk_widget_add_css_class(sidebar_clip, "ncs-sidebar");
     gtk_widget_add_css_class(sidebar_clip, "ncs-sidebar-clip");
     gtk_widget_set_vexpand(sidebar_clip, TRUE);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(sidebar_clip), GTK_POLICY_EXTERNAL,
-                                   GTK_POLICY_AUTOMATIC);
+                                   GTK_POLICY_NEVER);
     gtk_scrolled_window_set_propagate_natural_width(GTK_SCROLLED_WINDOW(sidebar_clip), FALSE);
     gtk_scrolled_window_set_propagate_natural_height(GTK_SCROLLED_WINDOW(sidebar_clip), FALSE);
     app->sidebar = sidebar_clip;
@@ -207,6 +247,7 @@ void app_sidebar_build(AppState *app) {
     gtk_widget_set_halign(app->sidebar_rail, GTK_ALIGN_START);
     gtk_widget_set_valign(app->sidebar_rail, GTK_ALIGN_FILL);
     gtk_widget_set_vexpand(app->sidebar_rail, TRUE);
+    gtk_widget_set_hexpand(app->sidebar_rail, FALSE);
     {
         int rail_w = (app->prefs.sidebar_width > 0 && app->prefs.sidebar_width < 120)
                          ? app_compact_sidebar_width(app)
@@ -215,6 +256,7 @@ void app_sidebar_build(AppState *app) {
     }
 
     app->sidebar_brand_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+    gtk_widget_add_css_class(app->sidebar_brand_box, "ncs-brand-box");
     gtk_widget_set_margin_start(app->sidebar_brand_box, 14);
     gtk_widget_set_margin_end(app->sidebar_brand_box, 14);
     gtk_widget_set_margin_top(app->sidebar_brand_box, 18);
@@ -242,6 +284,8 @@ void app_sidebar_build(AppState *app) {
     app->sidebar_footer = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);
     gtk_widget_add_css_class(app->sidebar_footer, "ncs-sidebar-footer");
     gtk_widget_set_halign(app->sidebar_footer, GTK_ALIGN_FILL);
+    gtk_widget_set_valign(app->sidebar_footer, GTK_ALIGN_END);
+    gtk_widget_set_vexpand(app->sidebar_footer, FALSE);
     gtk_widget_set_margin_start(app->sidebar_footer, 10);
     gtk_widget_set_margin_end(app->sidebar_footer, 10);
     gtk_widget_set_margin_top(app->sidebar_footer, 4);
@@ -276,6 +320,7 @@ void app_sidebar_build(AppState *app) {
         app->footer_exit_btn = gtk_button_new();
         gtk_button_set_child(GTK_BUTTON(app->footer_exit_btn), exit_row);
         gtk_widget_add_css_class(app->footer_exit_btn, "ncs-nav-item");
+        gtk_widget_add_css_class(app->footer_exit_btn, "ncs-exit-btn");
         gtk_widget_add_css_class(app->footer_exit_btn, "flat");
         gtk_widget_set_tooltip_text(app->footer_exit_btn, _("Exit (Ctrl+Q)"));
         gtk_widget_set_halign(app->footer_exit_btn, GTK_ALIGN_FILL);

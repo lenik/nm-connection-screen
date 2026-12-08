@@ -72,10 +72,12 @@ static void update_show_all_btn(AppState *app) {
     }
     if (app->show_all_unused) {
         gtk_widget_add_css_class(app->show_all_btn, "ncs-nav-active");
-        gtk_widget_set_tooltip_text(app->show_all_btn, _("Hide unused connections (Ctrl+U)"));
+        gtk_widget_set_tooltip_text(app->show_all_btn,
+                                    _("Hide unused / user-hidden connections (Ctrl+U)"));
     } else {
         gtk_widget_remove_css_class(app->show_all_btn, "ncs-nav-active");
-        gtk_widget_set_tooltip_text(app->show_all_btn, _("Show unused connections (Ctrl+U)"));
+        gtk_widget_set_tooltip_text(app->show_all_btn,
+                                    _("Show unused / user-hidden connections (Ctrl+U)"));
     }
 }
 
@@ -257,9 +259,11 @@ static void on_paned_position(GObject *obj, GParamSpec *pspec, gpointer user_dat
     /* Compact (icon-only) follows sash position only — not window width. */
     gboolean compact = pos < 120;
     if (compact != was_compact) {
+        ncs_window_geom_on_mode_change(app, was_compact, compact);
         app_sidebar_apply_mode(app);
     } else {
-        app_sidebar_clip_lock_hadj(app);
+        /* Stay in compact: keep rail width == sash so icons stay centered. */
+        app_sidebar_sync_rail_width(app);
     }
     app_persist_all(app);
 }
@@ -269,15 +273,25 @@ void app_window_build(AppState *app) {
     app->window = GTK_WINDOW(window);
     gtk_window_set_title(app->window, _("NM Connection Screen"));
     {
-        int dw = app->prefs.window_width > 0 ? app->prefs.window_width : 1220;
-        int dh = app->prefs.window_height > 0 ? app->prefs.window_height : 780;
-        if (dw < 640) {
-            dw = 640;
+        gboolean start_compact =
+            app->prefs.sidebar_width > 0 && app->prefs.sidebar_width < 120;
+        int dw = start_compact ? app->prefs.window_width_compact : app->prefs.window_width;
+        int dh = start_compact ? app->prefs.window_height_compact : app->prefs.window_height;
+        if (dw <= 0) {
+            dw = start_compact ? 1000 : 1220;
         }
-        if (dh < 480) {
-            dh = 480;
+        if (dh <= 0) {
+            dh = start_compact ? 700 : 780;
+        }
+        if (dw < 200) {
+            dw = 200;
+        }
+        if (dh < 100) {
+            dh = 100;
         }
         gtk_window_set_default_size(app->window, dw, dh);
+        /* Soft floor — keep below content so the window can shrink with scroll. */
+        gtk_widget_set_size_request(window, 200, 100);
     }
     gtk_widget_add_css_class(window, "ncs-window");
     ncs_window_geom_connect(app);
@@ -351,6 +365,10 @@ void app_window_build(AppState *app) {
     app->menu_btn = NULL;
 
     app->stack = GTK_STACK(gtk_stack_new());
+    /* Homogeneous (GTK default) sizes to the tallest page (scanner charts),
+     * which floors the window min-height even on Connections. */
+    gtk_stack_set_vhomogeneous(app->stack, FALSE);
+    gtk_stack_set_hhomogeneous(app->stack, FALSE);
     gtk_stack_set_transition_type(app->stack, GTK_STACK_TRANSITION_TYPE_CROSSFADE);
     gtk_widget_set_vexpand(GTK_WIDGET(app->stack), TRUE);
     gtk_widget_add_css_class(GTK_WIDGET(app->stack), "ncs-content");
@@ -390,9 +408,10 @@ void app_window_build(AppState *app) {
     gtk_paned_set_start_child(GTK_PANED(app->content_paned), main_col);
     gtk_paned_set_end_child(GTK_PANED(app->content_paned), app->right_pane);
     gtk_paned_set_resize_start_child(GTK_PANED(app->content_paned), TRUE);
-    gtk_paned_set_shrink_start_child(GTK_PANED(app->content_paned), FALSE);
+    /* Allow both panes to shrink so window height is not floored by content mins. */
+    gtk_paned_set_shrink_start_child(GTK_PANED(app->content_paned), TRUE);
     gtk_paned_set_resize_end_child(GTK_PANED(app->content_paned), FALSE);
-    gtk_paned_set_shrink_end_child(GTK_PANED(app->content_paned), FALSE);
+    gtk_paned_set_shrink_end_child(GTK_PANED(app->content_paned), TRUE);
     gtk_paned_set_wide_handle(GTK_PANED(app->content_paned), TRUE);
     g_signal_connect(app->content_paned, "notify::position", G_CALLBACK(on_content_paned_position),
                      app);
@@ -413,9 +432,14 @@ void app_window_build(AppState *app) {
         side_w = app_expanded_sidebar_width(app);
     }
     gtk_paned_set_position(GTK_PANED(app->paned), side_w);
-    gtk_window_set_child(app->window, app->paned);
 
-    app_set_right_pane_visible(app, app->prefs.right_pane_visible);
+    app->window_overlay = gtk_overlay_new();
+    app->ctx_dismiss = NULL;
+    gtk_overlay_set_child(GTK_OVERLAY(app->window_overlay), app->paned);
+    gtk_window_set_child(app->window, app->window_overlay);
+
+    /* Always start with the inspector hidden; F2 / toolbar toggles for the session. */
+    app_set_right_pane_visible(app, FALSE);
 
     g_signal_connect(app->paned, "notify::position", G_CALLBACK(on_paned_position), app);
 }

@@ -1,4 +1,36 @@
-nm-connection-screen (0.1.6) UNRELEASED; urgency=medium
+nm-connection-screen (0.1.7) UNRELEASED; urgency=medium
+
+  * Wired menu uses Tabler plug icon (match shortcuts).
+  * Rename Other system nav entry to System.
+  * Allow shrinking the window to about 100px tall.
+  * F4 toggles large UI (--large); Ctrl+Shift+PageUp/Down cycles themes.
+  * Window can shrink shorter (scroll panes / inspector no longer floor
+    height); remember size on quit; separate sizes for normal vs compact.
+  * Stack pages non-homogeneous so scanner/about no longer floor height;
+    content paned children may shrink; about page scrolls.
+  * Log list: no row separators, hover, or focus chrome.
+  * Context menu: full-window dismiss shield so outside touch closes it.
+  * Ctrl+Shift+PageUp/Down handled in capture phase (Prior/Next too).
+  * Sidebar Exit stays pinned at the bottom while height-fit hides other
+    items; no vertical scroll of the menu rail.
+  * Right properties pane always starts hidden.
+  * Themes: richer surfaces/accents (content, status, badges, about,
+    accent2 for activating); more widgets carry theme CSS classes.
+  * F1 compact/expanded restores the remembered window size for that mode.
+  * Sidebar: overflow clip (not scrolled) so touch activates menu icons;
+    compact icons centered on the rail.
+  * Compact menu: icon is the button child (centered); tighter rail width.
+  * Sidebar sash: restore EXTERNAL clip + hadj=0 so dragging left clips the
+    right edge instead of shoving the menu off the left.
+  * Compact rail width follows the sash so menu icons stay centered.
+  * Connection context menu Hide / Unhide; Del toggles hidden (Ctrl+U
+    reveals hidden with unused).
+  * Hide applies to live ssid: rows and matching SSID twins (Del no
+    longer leaves the AP visible).
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Wed, 09 Dec 2026 02:25:00 +0800
+
+nm-connection-screen (0.1.6) unstable; urgency=medium
 
   * Sidebar: when short on height, hide lower-priority menu entries
     (exit, wireless, wired, favorites… before about/all).

@@ -26,6 +26,8 @@ char *ui_format_conn_type_label(const char *type);
 char *ui_format_rate_kbps(guint32 rate_kbps);
 void ui_clear_box_children(GtkWidget *box);
 void ui_connections_reload_items(AppState *app);
+/* Toggle user-hidden mark; reloads UI. Returns new hidden state. */
+gboolean ui_conn_toggle_hidden(AppState *app, const char *uuid);
 
 /* ui_conn_card.c */
 void ui_set_card_icon(GtkImage *image, AppState *app, const NcsConnInfo *info);

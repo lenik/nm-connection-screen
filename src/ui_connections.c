@@ -81,9 +81,95 @@ gboolean ui_conn_is_wifi(const NcsConnInfo *info) {
            (g_str_has_prefix(info->type, "802-11-wireless") || strcmp(info->type, "wifi") == 0);
 }
 
+/* Match by uuid and by ssid:… twin so live-AP and saved profile hide together. */
+static gboolean conn_is_user_hidden(AppState *app, const NcsConnInfo *info) {
+    if (!app || !info || !info->uuid || !*info->uuid) {
+        return FALSE;
+    }
+    if (ncs_prefs_is_hidden(&app->prefs, info->uuid)) {
+        return TRUE;
+    }
+    const char *ssid = info->ssid;
+    if ((!ssid || !*ssid) && g_str_has_prefix(info->uuid, "ssid:")) {
+        ssid = info->uuid + 5;
+    }
+    if (ssid && *ssid) {
+        char *key = g_strdup_printf("ssid:%s", ssid);
+        gboolean hit = ncs_prefs_is_hidden(&app->prefs, key);
+        g_free(key);
+        if (hit) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static void prefs_set_hidden_related(AppState *app, const char *uuid, gboolean hidden) {
+    if (!app || !uuid || !*uuid) {
+        return;
+    }
+    ncs_prefs_set_hidden(&app->prefs, uuid, hidden);
+    const char *ssid = NULL;
+    if (g_str_has_prefix(uuid, "ssid:")) {
+        ssid = uuid + 5;
+    } else {
+        GPtrArray *raw = ncs_nm_backend_list_connections(app->nm);
+        for (guint i = 0; i < raw->len; i++) {
+            NcsConnInfo *info = g_ptr_array_index(raw, i);
+            if (info->uuid && strcmp(info->uuid, uuid) == 0) {
+                if (info->ssid && *info->ssid) {
+                    ssid = info->ssid;
+                }
+                break;
+            }
+        }
+        if (ssid && *ssid) {
+            char *key = g_strdup_printf("ssid:%s", ssid);
+            ncs_prefs_set_hidden(&app->prefs, key, hidden);
+            g_free(key);
+        }
+        /* Also mark every row that shares this SSID (saved ↔ live). */
+        if (ssid && *ssid) {
+            for (guint i = 0; i < raw->len; i++) {
+                NcsConnInfo *info = g_ptr_array_index(raw, i);
+                if (!info->uuid || strcmp(info->uuid, uuid) == 0) {
+                    continue;
+                }
+                const char *other = info->ssid;
+                if ((!other || !*other) && g_str_has_prefix(info->uuid, "ssid:")) {
+                    other = info->uuid + 5;
+                }
+                if (other && strcmp(other, ssid) == 0) {
+                    ncs_prefs_set_hidden(&app->prefs, info->uuid, hidden);
+                }
+            }
+        }
+        ncs_conn_info_list_free(raw);
+        return;
+    }
+    if (ssid && *ssid) {
+        GPtrArray *raw = ncs_nm_backend_list_connections(app->nm);
+        for (guint i = 0; i < raw->len; i++) {
+            NcsConnInfo *info = g_ptr_array_index(raw, i);
+            if (!info->uuid || strcmp(info->uuid, uuid) == 0) {
+                continue;
+            }
+            if (info->ssid && strcmp(info->ssid, ssid) == 0) {
+                ncs_prefs_set_hidden(&app->prefs, info->uuid, hidden);
+            }
+        }
+        ncs_conn_info_list_free(raw);
+    }
+}
+
 static gboolean conn_matches_filter(AppState *app, const NcsConnInfo *info) {
     const char *sel = app->selected_group_id ? app->selected_group_id : "wireless";
     gboolean favorite = ncs_prefs_is_favorite(&app->prefs, info->uuid);
+
+    /* User-hidden (incl. live ssid: rows) stay out unless Ctrl+U reveals them. */
+    if (conn_is_user_hidden(app, info) && !app->show_all_unused) {
+        return FALSE;
+    }
 
     if (strcmp(sel, "history") == 0) {
         /* Out-of-range / unavailable only — stale/never-used stay out. */
@@ -125,6 +211,56 @@ static gboolean conn_matches_filter(AppState *app, const NcsConnInfo *info) {
     return group && ncs_group_has_member(group, info->uuid);
 }
 
+static gboolean uuid_is_user_hidden(AppState *app, const char *uuid) {
+    if (!app || !uuid || !*uuid) {
+        return FALSE;
+    }
+    if (ncs_prefs_is_hidden(&app->prefs, uuid)) {
+        return TRUE;
+    }
+    const char *ssid = NULL;
+    char *owned_ssid = NULL;
+    if (g_str_has_prefix(uuid, "ssid:")) {
+        ssid = uuid + 5;
+    } else {
+        GPtrArray *raw = ncs_nm_backend_list_connections(app->nm);
+        for (guint i = 0; i < raw->len; i++) {
+            NcsConnInfo *info = g_ptr_array_index(raw, i);
+            if (info->uuid && strcmp(info->uuid, uuid) == 0 && info->ssid && *info->ssid) {
+                owned_ssid = g_strdup(info->ssid);
+                ssid = owned_ssid;
+                break;
+            }
+        }
+        ncs_conn_info_list_free(raw);
+    }
+    gboolean hit = FALSE;
+    if (ssid && *ssid) {
+        char *key = g_strdup_printf("ssid:%s", ssid);
+        hit = ncs_prefs_is_hidden(&app->prefs, key);
+        g_free(key);
+    }
+    g_free(owned_ssid);
+    return hit;
+}
+
+gboolean ui_conn_toggle_hidden(AppState *app, const char *uuid) {
+    if (!app || !uuid || !*uuid) {
+        return FALSE;
+    }
+    gboolean on = !uuid_is_user_hidden(app, uuid);
+    prefs_set_hidden_related(app, uuid, on);
+    app_persist_all(app);
+    if (on && app->selected_uuid && strcmp(app->selected_uuid, uuid) == 0) {
+        g_clear_pointer(&app->selected_uuid, g_free);
+        ui_inspector_update(app, NULL);
+        app_show_conn_log(app, NULL);
+    }
+    ui_connections_reload(app);
+    app_show_status(app, on ? _("Connection hidden") : _("Connection unhidden"));
+    return on;
+}
+
 void ui_apply_conn_dim_classes(GtkWidget *widget, AppState *app, const NcsConnInfo *info) {
     if (!info->available) {
         gtk_widget_add_css_class(widget, "ncs-state-unavailable");
@@ -132,6 +268,10 @@ void ui_apply_conn_dim_classes(GtkWidget *widget, AppState *app, const NcsConnIn
     }
     if (is_never_used(app, info)) {
         gtk_widget_add_css_class(widget, "ncs-state-never-used");
+    }
+    if (conn_is_user_hidden(app, info)) {
+        gtk_widget_add_css_class(widget, "ncs-state-hidden");
+        gtk_widget_set_tooltip_text(widget, _("Hidden — Del or Unhide to show again"));
     }
 }
 
@@ -469,6 +609,7 @@ void ui_connections_reload(AppState *app) {
 
 GtkWidget *ui_connections_build(AppState *app) {
     GtkWidget *page = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+    gtk_widget_add_css_class(page, "ncs-connections-page");
     /* No end margin — scrollbar must sit on the window edge. */
     gtk_widget_set_margin_start(page, 0);
     gtk_widget_set_margin_end(page, 0);
@@ -481,16 +622,21 @@ GtkWidget *ui_connections_build(AppState *app) {
     gtk_box_append(GTK_BOX(page), group_bar);
 
     GtkWidget *view_stack = gtk_stack_new();
+    gtk_stack_set_vhomogeneous(GTK_STACK(view_stack), FALSE);
+    gtk_stack_set_hhomogeneous(GTK_STACK(view_stack), FALSE);
     gtk_widget_set_vexpand(view_stack, TRUE);
     gtk_widget_set_hexpand(view_stack, TRUE);
+    gtk_widget_add_css_class(view_stack, "ncs-content-body");
 
     /* Icons view — FlowBox flex-row wrap; vertical scroll only. */
     GtkWidget *icon_scroll = gtk_scrolled_window_new();
+    gtk_widget_add_css_class(icon_scroll, "ncs-desktop-scroll");
     gtk_widget_set_vexpand(icon_scroll, TRUE);
     gtk_widget_set_hexpand(icon_scroll, TRUE);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(icon_scroll), GTK_POLICY_NEVER,
                                    GTK_POLICY_AUTOMATIC);
     gtk_scrolled_window_set_propagate_natural_width(GTK_SCROLLED_WINDOW(icon_scroll), FALSE);
+    gtk_scrolled_window_set_propagate_natural_height(GTK_SCROLLED_WINDOW(icon_scroll), FALSE);
 
     GtkWidget *board = gtk_flow_box_new();
     gtk_widget_add_css_class(board, "ncs-desktop");

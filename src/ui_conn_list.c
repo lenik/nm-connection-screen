@@ -521,11 +521,14 @@ static void fill_sort_header(AppState *app, GtkWidget *header) {
 GtkWidget *ui_conn_list_build(AppState *app, GtkWidget *page) {
     /* List view: outer horizontal scroll (shrink to ~20em); inner vertical for rows. */
     GtkWidget *list_hscroll = gtk_scrolled_window_new();
+    gtk_widget_add_css_class(list_hscroll, "ncs-list-scroll");
+    gtk_widget_add_css_class(list_hscroll, "ncs-desktop-scroll");
     gtk_widget_set_vexpand(list_hscroll, TRUE);
     gtk_widget_set_hexpand(list_hscroll, TRUE);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(list_hscroll), GTK_POLICY_AUTOMATIC,
                                    GTK_POLICY_NEVER);
     gtk_scrolled_window_set_propagate_natural_width(GTK_SCROLLED_WINDOW(list_hscroll), FALSE);
+    gtk_scrolled_window_set_propagate_natural_height(GTK_SCROLLED_WINDOW(list_hscroll), FALSE);
 
     GtkWidget *list_wrap = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
     GtkWidget *header = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, NCS_LIST_COL_GAP);
@@ -539,6 +542,7 @@ GtkWidget *ui_conn_list_build(AppState *app, GtkWidget *page) {
     gtk_widget_set_vexpand(list_scroll, TRUE);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(list_scroll), GTK_POLICY_NEVER,
                                    GTK_POLICY_AUTOMATIC);
+    gtk_scrolled_window_set_propagate_natural_height(GTK_SCROLLED_WINDOW(list_scroll), FALSE);
     GtkWidget *list_box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 2);
     gtk_widget_set_margin_start(list_box, 12);
     gtk_widget_set_margin_end(list_box, 4);

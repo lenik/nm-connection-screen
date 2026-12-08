@@ -722,8 +722,8 @@ msgid "Bluetooth"
 msgstr "புளூடூத்"
 
 #: src/ui_dialogs.c:90 src/ui_sidebar.c:325
-msgid "Other system"
-msgstr "மற்றவை"
+msgid "System"
+msgstr "கணினி"
 
 #: src/ui_dialogs.c:91
 msgid "All connections"
@@ -1137,3 +1137,12 @@ msgstr "2.4+5"
 #: src/ui_scanner_charts.c:174
 msgid "Legend — each color is one AP (SSID / dBm)"
 msgstr "விளக்கம் — ஒவ்வொரு நிறமும் ஒரு AP (SSID / dBm)"
+
+msgid "Toggle large UI"
+msgstr "பெரிய UI மாற்று"
+
+msgid "Cycle theme"
+msgstr "தீம் மாற்று"
+
+msgid "Theme: %s"
+msgstr "தீம்: %s"

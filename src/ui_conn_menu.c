@@ -181,6 +181,17 @@ static void on_ctx_action_toggle_favorite(GSimpleAction *action, GVariant *param
     app_show_status(app, on ? _("Added to favorites") : _("Removed from favorites"));
 }
 
+static void on_ctx_action_toggle_hidden(GSimpleAction *action, GVariant *param, gpointer user_data) {
+    (void)action;
+    (void)param;
+    CtxMenuState *st = user_data;
+    char *uuid = g_strdup(st->uuid);
+    AppState *app = st->app;
+    popdown_ctx_popover(st);
+    ui_conn_toggle_hidden(app, uuid);
+    g_free(uuid);
+}
+
 static void on_ctx_action_new_group(GSimpleAction *action, GVariant *param, gpointer user_data) {
     (void)action;
     (void)param;
@@ -205,60 +216,80 @@ static gboolean ctx_popover_unparent_idle(gpointer data) {
     return G_SOURCE_REMOVE;
 }
 
-static void ctx_remove_outside_dismiss(GtkWidget *popover) {
-    if (!GTK_IS_WIDGET(popover)) {
+static void ctx_remove_dismiss_shield(AppState *app) {
+    if (!app || !app->ctx_dismiss) {
         return;
     }
-    GtkEventController *outside = g_object_get_data(G_OBJECT(popover), "ncs-outside-dismiss");
-    GtkWidget *host = g_object_get_data(G_OBJECT(popover), "ncs-outside-host");
-    if (outside && host && GTK_IS_WIDGET(host)) {
-        gtk_widget_remove_controller(host, outside);
+    GtkWidget *shield = app->ctx_dismiss;
+    app->ctx_dismiss = NULL;
+    if (app->window_overlay && GTK_IS_WIDGET(shield) && gtk_widget_get_parent(shield)) {
+        gtk_overlay_remove_overlay(GTK_OVERLAY(app->window_overlay), shield);
     }
-    g_object_set_data(G_OBJECT(popover), "ncs-outside-dismiss", NULL);
-    g_object_set_data(G_OBJECT(popover), "ncs-outside-host", NULL);
 }
 
-/* GtkPopover autohide often misses finger taps outside (emulated pointer /
- * scrolled children eat the event). Capture on the window and pop down. */
-static void on_ctx_outside_pressed(GtkGestureClick *gesture, gint n_press, gdouble x, gdouble y,
+/* Full-window transparent shield under the popover: touch/click outside the
+ * menu always hits this (popover grab/autohide is unreliable for touch). */
+static void on_ctx_dismiss_pressed(GtkGestureClick *gesture, gint n_press, gdouble x, gdouble y,
                                    gpointer user_data) {
     (void)n_press;
+    (void)x;
+    (void)y;
     GtkWidget *popover = user_data;
-    if (!GTK_IS_POPOVER(popover) || !gtk_widget_get_visible(popover)) {
-        return;
-    }
-    GtkWidget *host = gtk_event_controller_get_widget(GTK_EVENT_CONTROLLER(gesture));
-    if (!host) {
-        return;
-    }
-    GtkWidget *pick = gtk_widget_pick(host, x, y, GTK_PICK_DEFAULT);
-    for (GtkWidget *w = pick; w; w = gtk_widget_get_parent(w)) {
-        if (GTK_IS_POPOVER(w)) {
-            return; /* press landed in this menu or a nested submenu */
-        }
-    }
     gtk_gesture_set_state(GTK_GESTURE(gesture), GTK_EVENT_SEQUENCE_CLAIMED);
-    gtk_popover_popdown(GTK_POPOVER(popover));
+    if (GTK_IS_POPOVER(popover) && gtk_widget_get_visible(popover)) {
+        gtk_popover_popdown(GTK_POPOVER(popover));
+    }
 }
 
-static void ctx_install_outside_dismiss(GtkWidget *popover, GtkWidget *host) {
-    if (!popover || !host) {
+static gboolean on_ctx_dismiss_legacy(GtkEventControllerLegacy *controller, GdkEvent *event,
+                                      gpointer user_data) {
+    (void)controller;
+    GtkWidget *popover = user_data;
+    GdkEventType t = gdk_event_get_event_type(event);
+    if (t != GDK_BUTTON_PRESS && t != GDK_TOUCH_BEGIN) {
+        return FALSE;
+    }
+    if (GTK_IS_POPOVER(popover) && gtk_widget_get_visible(popover)) {
+        gtk_popover_popdown(GTK_POPOVER(popover));
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static void ctx_install_dismiss_shield(AppState *app, GtkWidget *popover) {
+    if (!app || !app->window_overlay || !popover) {
         return;
     }
-    ctx_remove_outside_dismiss(popover);
-    GtkGesture *outside = gtk_gesture_click_new();
-    gtk_gesture_single_set_button(GTK_GESTURE_SINGLE(outside), 0); /* any button / touch */
-    gtk_event_controller_set_propagation_phase(GTK_EVENT_CONTROLLER(outside), GTK_PHASE_CAPTURE);
-    g_signal_connect(outside, "pressed", G_CALLBACK(on_ctx_outside_pressed), popover);
-    gtk_widget_add_controller(host, GTK_EVENT_CONTROLLER(outside));
-    g_object_set_data(G_OBJECT(popover), "ncs-outside-dismiss", outside);
-    g_object_set_data(G_OBJECT(popover), "ncs-outside-host", host);
+    ctx_remove_dismiss_shield(app);
+
+    GtkWidget *shield = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+    gtk_widget_add_css_class(shield, "ncs-ctx-dismiss");
+    gtk_widget_set_hexpand(shield, TRUE);
+    gtk_widget_set_vexpand(shield, TRUE);
+    gtk_widget_set_can_target(shield, TRUE);
+    gtk_widget_set_focusable(shield, FALSE);
+
+    GtkGesture *click = gtk_gesture_click_new();
+    gtk_gesture_single_set_button(GTK_GESTURE_SINGLE(click), 0); /* any button / touch */
+    gtk_event_controller_set_propagation_phase(GTK_EVENT_CONTROLLER(click), GTK_PHASE_CAPTURE);
+    g_signal_connect(click, "pressed", G_CALLBACK(on_ctx_dismiss_pressed), popover);
+    gtk_widget_add_controller(shield, GTK_EVENT_CONTROLLER(click));
+
+    /* Touch-begin that never becomes a click still dismisses. */
+    GtkEventController *legacy = gtk_event_controller_legacy_new();
+    gtk_event_controller_set_propagation_phase(legacy, GTK_PHASE_CAPTURE);
+    g_signal_connect(legacy, "event", G_CALLBACK(on_ctx_dismiss_legacy), popover);
+    gtk_widget_add_controller(shield, GTK_EVENT_CONTROLLER(legacy));
+
+    app->ctx_dismiss = shield;
+    gtk_overlay_add_overlay(GTK_OVERLAY(app->window_overlay), shield);
+    gtk_overlay_set_measure_overlay(GTK_OVERLAY(app->window_overlay), shield, FALSE);
 }
 
 static void on_ctx_popover_closed(GtkPopover *popover, gpointer user_data) {
-    (void)user_data;
+    AppState *app = user_data;
     /* Do not clear "ctx" here — Show QR / Connect would become no-ops. */
-    ctx_remove_outside_dismiss(GTK_WIDGET(popover));
+    ctx_remove_dismiss_shield(app);
     g_idle_add(ctx_popover_unparent_idle, GTK_WIDGET(popover));
 }
 
@@ -279,6 +310,7 @@ void ui_conn_menu_popup(CardCtx *ctx, GtkWidget *anchor, gdouble x, gdouble y) {
         {"details", on_ctx_action_details, NULL, NULL, NULL, {0}},
         {"show-qr", on_ctx_action_show_qr, NULL, NULL, NULL, {0}},
         {"toggle-favorite", on_ctx_action_toggle_favorite, NULL, NULL, NULL, {0}},
+        {"toggle-hidden", on_ctx_action_toggle_hidden, NULL, NULL, NULL, {0}},
         {"set-icon", on_ctx_action_set_icon, NULL, NULL, NULL, {0}},
         {"clear-icon", on_ctx_action_clear_icon, NULL, NULL, NULL, {0}},
         {"toggle-group", on_ctx_action_toggle_group, "s", NULL, NULL, {0}},
@@ -295,6 +327,14 @@ void ui_conn_menu_popup(CardCtx *ctx, GtkWidget *anchor, gdouble x, gdouble y) {
     gboolean connected =
         ctx->state == NCS_CONN_STATE_ACTIVATED || ctx->state == NCS_CONN_STATE_ACTIVATING;
     gboolean is_fav = ncs_prefs_is_favorite(&ctx->app->prefs, ctx->uuid);
+    gboolean is_hidden = ncs_prefs_is_hidden(&ctx->app->prefs, ctx->uuid);
+    if (!is_hidden && ctx->ssid && *ctx->ssid) {
+        char *ssid_key = g_strdup_printf("ssid:%s", ctx->ssid);
+        is_hidden = ncs_prefs_is_hidden(&ctx->app->prefs, ssid_key);
+        g_free(ssid_key);
+    } else if (!is_hidden && ctx->uuid && g_str_has_prefix(ctx->uuid, "ssid:")) {
+        is_hidden = ncs_prefs_is_hidden(&ctx->app->prefs, ctx->uuid);
+    }
     const char *connect_label = _("Connect");
     if (connected) {
         connect_label = _("Disconnect");
@@ -322,6 +362,10 @@ void ui_conn_menu_popup(CardCtx *ctx, GtkWidget *anchor, gdouble x, gdouble y) {
                    ui_ctx_menu_row(is_fav ? _("Remove from favorites") : _("Add to favorites"),
                                 is_fav ? "tabler:star-off" : "tabler:star", NULL,
                                 "ctx.toggle-favorite", NULL));
+    gtk_box_append(GTK_BOX(box),
+                   ui_ctx_menu_row(is_hidden ? _("Unhide") : _("Hide"),
+                                is_hidden ? "tabler:eye" : "tabler:eye-off", NULL,
+                                "ctx.toggle-hidden", NULL));
     gtk_box_append(GTK_BOX(box),
                    ui_ctx_menu_row(_("Set icon…"), "tabler:photo", NULL, "ctx.set-icon", NULL));
     gtk_box_append(GTK_BOX(box),
@@ -408,7 +452,7 @@ void ui_conn_menu_popup(CardCtx *ctx, GtkWidget *anchor, gdouble x, gdouble y) {
         }
         gtk_popover_set_pointing_to(GTK_POPOVER(popover), &rect);
     }
-    g_signal_connect(popover, "closed", G_CALLBACK(on_ctx_popover_closed), NULL);
-    ctx_install_outside_dismiss(popover, root ? root : anchor);
+    g_signal_connect(popover, "closed", G_CALLBACK(on_ctx_popover_closed), app);
+    ctx_install_dismiss_shield(app, popover);
     gtk_popover_popup(GTK_POPOVER(popover));
 }

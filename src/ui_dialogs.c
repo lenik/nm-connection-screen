@@ -77,9 +77,11 @@ void ui_shortcuts_open(AppState *app) {
         {"tabler:zoom-reset", "Ctrl+0", N_("Reset icon zoom")},
         {"tabler:keyboard", "Ctrl+/", N_("This shortcuts window")},
         {"tabler:color-swatch", "Ctrl+,", N_("Style list")},
+        {"tabler:color-swatch", "Ctrl+Shift+PgUp/PgDn", N_("Cycle theme")},
         {"tabler:menu-2", "F1", N_("Toggle menu labels")},
         {"tabler:list-details", "F2", N_("Toggle properties pane")},
         {"tabler:info-circle", "F3", N_("About")},
+        {"tabler:arrows-maximize", "F4", N_("Toggle large UI")},
         {"tabler:layout-grid", "Ctrl+1", N_("Icons view")},
         {"tabler:list", "Ctrl+2", N_("List view")},
         {"tabler:wifi", "Ctrl+S", N_("Wi-Fi scanner")},
@@ -88,14 +90,15 @@ void ui_shortcuts_open(AppState *app) {
         {"tabler:cloud-network", "Ctrl+V", N_("VPN")},
         {"tabler:building-bridge", "Ctrl+B", N_("Bridge")},
         {"tabler:bluetooth", "Ctrl+T", N_("Bluetooth")},
-        {"tabler:network", "Ctrl+O", N_("Other system")},
+        {"tabler:network", "Ctrl+O", N_("System")},
         {"tabler:list", "Ctrl+A", N_("All connections")},
         {"tabler:star", "Ctrl+Y", N_("Favorites")},
         {"tabler:arrows-split", "Ctrl+F", N_("Frequent")},
         {"tabler:history", "Ctrl+H", N_("History")},
-        {"tabler:eye", "Ctrl+U", N_("Toggle show unused")},
+        {"tabler:eye", "Ctrl+U", N_("Toggle show unused / hidden")},
         {"tabler:arrows-split", "Ctrl+G", N_("Toggle grouping")},
         {"tabler:plug-connected", "Enter", N_("Connect / disconnect selected")},
+        {"tabler:eye-off", "Del", N_("Hide / unhide selected")},
         {"tabler:x", "Esc", N_("Clear selection")},
         {NULL, NULL, NULL},
     };
@@ -505,6 +508,13 @@ void ui_about_show(AppState *app) {
 }
 
 GtkWidget *ui_about_build(AppState *app) {
+    GtkWidget *scroll = gtk_scrolled_window_new();
+    gtk_widget_set_hexpand(scroll, TRUE);
+    gtk_widget_set_vexpand(scroll, TRUE);
+    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scroll), GTK_POLICY_NEVER,
+                                   GTK_POLICY_AUTOMATIC);
+    gtk_scrolled_window_set_propagate_natural_height(GTK_SCROLLED_WINDOW(scroll), FALSE);
+
     GtkWidget *page = gtk_box_new(GTK_ORIENTATION_VERTICAL, 14);
     gtk_widget_set_margin_top(page, 36);
     gtk_widget_set_margin_bottom(page, 24);
@@ -557,6 +567,7 @@ GtkWidget *ui_about_build(AppState *app) {
     gtk_box_append(GTK_BOX(btns), lic_btn);
     gtk_box_append(GTK_BOX(page), btns);
 
+    gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(scroll), page);
     app->about_page = page;
-    return page;
+    return scroll;
 }

@@ -316,15 +316,15 @@ GtkWidget *ui_inspector_build(AppState *app) {
     gtk_widget_set_vexpand(split, TRUE);
     gtk_paned_set_wide_handle(GTK_PANED(split), TRUE);
     gtk_paned_set_resize_start_child(GTK_PANED(split), TRUE);
-    gtk_paned_set_shrink_start_child(GTK_PANED(split), FALSE);
+    gtk_paned_set_shrink_start_child(GTK_PANED(split), TRUE);
     gtk_paned_set_resize_end_child(GTK_PANED(split), TRUE);
-    gtk_paned_set_shrink_end_child(GTK_PANED(split), FALSE);
+    gtk_paned_set_shrink_end_child(GTK_PANED(split), TRUE);
     g_signal_connect(split, "map", G_CALLBACK(on_inspector_split_map), app);
 
     /* Top: properties */
     GtkWidget *props_wrap = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
     gtk_widget_add_css_class(props_wrap, "ncs-props-panel");
-    gtk_widget_set_size_request(props_wrap, -1, 120);
+    gtk_widget_set_size_request(props_wrap, -1, 0);
 
     GtkWidget *props_cap = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
     gtk_widget_add_css_class(props_cap, "ncs-pane-caption");
@@ -343,6 +343,7 @@ GtkWidget *ui_inspector_build(AppState *app) {
     gtk_widget_set_margin_bottom(props_scroll, 8);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(props_scroll), GTK_POLICY_NEVER,
                                    GTK_POLICY_AUTOMATIC);
+    gtk_scrolled_window_set_propagate_natural_height(GTK_SCROLLED_WINDOW(props_scroll), FALSE);
     app->right_props_box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
     gtk_widget_add_css_class(app->right_props_box, "ncs-props-body");
     gtk_widget_set_hexpand(app->right_props_box, TRUE);
@@ -354,7 +355,7 @@ GtkWidget *ui_inspector_build(AppState *app) {
     /* Bottom: log table (Time | Event) */
     GtkWidget *log_wrap = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
     gtk_widget_add_css_class(log_wrap, "ncs-log-panel");
-    gtk_widget_set_size_request(log_wrap, -1, 80);
+    gtk_widget_set_size_request(log_wrap, -1, 0);
 
     GtkWidget *log_cap = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
     gtk_widget_add_css_class(log_cap, "ncs-pane-caption");
@@ -387,9 +388,12 @@ GtkWidget *ui_inspector_build(AppState *app) {
     gtk_widget_set_vexpand(log_scroll, TRUE);
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(log_scroll), GTK_POLICY_NEVER,
                                    GTK_POLICY_AUTOMATIC);
+    gtk_scrolled_window_set_propagate_natural_height(GTK_SCROLLED_WINDOW(log_scroll), FALSE);
     app->right_log_list = gtk_list_box_new();
     gtk_list_box_set_selection_mode(GTK_LIST_BOX(app->right_log_list), GTK_SELECTION_NONE);
+    gtk_list_box_set_show_separators(GTK_LIST_BOX(app->right_log_list), FALSE);
     gtk_widget_add_css_class(app->right_log_list, "ncs-log-list");
+    gtk_widget_add_css_class(app->right_log_list, "transparent");
     gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(log_scroll), app->right_log_list);
     gtk_box_append(GTK_BOX(log_wrap), log_scroll);
     gtk_paned_set_end_child(GTK_PANED(split), log_wrap);

@@ -722,8 +722,8 @@ msgid "Bluetooth"
 msgstr "Bluetooth 接続"
 
 #: src/ui_dialogs.c:90 src/ui_sidebar.c:325
-msgid "Other system"
-msgstr "その他"
+msgid "System"
+msgstr "システム"
 
 #: src/ui_dialogs.c:91
 msgid "All connections"
@@ -1137,3 +1137,12 @@ msgstr "2.4+5"
 #: src/ui_scanner_charts.c:174
 msgid "Legend — each color is one AP (SSID / dBm)"
 msgstr "凡例 — 各色は 1 つの AP（SSID / dBm）"
+
+msgid "Toggle large UI"
+msgstr "大きい UI を切り替え"
+
+msgid "Cycle theme"
+msgstr "テーマを切り替え"
+
+msgid "Theme: %s"
+msgstr "テーマ: %s"

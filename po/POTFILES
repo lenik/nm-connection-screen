@@ -1,5 +1,6 @@
 src/nm-connection-screen.c
 src/app.c
+src/app_keys.c
 src/app_window.c
 src/conn_util.c
 src/conn_props.c

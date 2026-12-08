@@ -85,22 +85,165 @@ static void on_window_fullscreened(GObject *obj, GParamSpec *pspec, gpointer use
     ncs_window_apply_fullscreen_chrome(user_data);
 }
 
-static void persist_window_size(AppState *app) {
+static void prefs_size_for_mode(const NcsPrefs *p, gboolean compact, int *w_out, int *h_out) {
+    int w = compact ? p->window_width_compact : p->window_width;
+    int h = compact ? p->window_height_compact : p->window_height;
+    if (w <= 0) {
+        w = compact ? 1000 : 1220;
+    }
+    if (h <= 0) {
+        h = compact ? 700 : 780;
+    }
+    if (w < 200) {
+        w = 200;
+    }
+    if (h < 100) {
+        h = 100;
+    }
+    if (w_out) {
+        *w_out = w;
+    }
+    if (h_out) {
+        *h_out = h;
+    }
+}
+
+static void prefs_store_size_for_mode(NcsPrefs *p, gboolean compact, int w, int h) {
+    if (w < 200 || h < 100) {
+        return;
+    }
+    if (compact) {
+        p->window_width_compact = w;
+        p->window_height_compact = h;
+    } else {
+        p->window_width = w;
+        p->window_height = h;
+    }
+}
+
+void ncs_window_geom_capture(AppState *app) {
     if (!app || !app->window || gtk_window_is_fullscreen(app->window)) {
         return;
     }
     int w = gtk_widget_get_width(GTK_WIDGET(app->window));
     int h = gtk_widget_get_height(GTK_WIDGET(app->window));
-    if (w >= 640 && h >= 480) {
-        app->prefs.window_width = w;
-        app->prefs.window_height = h;
-        app_persist_all(app);
+    if (w <= 1 || h <= 1) {
+        gtk_window_get_default_size(app->window, &w, &h);
+    }
+    prefs_store_size_for_mode(&app->prefs, app->sidebar_compact, w, h);
+}
+
+typedef struct {
+    GtkWindow *window;
+    int w;
+    int h;
+} PendingResize;
+
+static gboolean clear_temp_size_request(gpointer data) {
+    GtkWindow *window = data;
+    if (GTK_IS_WINDOW(window)) {
+        /* Soft floor — matches app_window startup request. */
+        gtk_widget_set_size_request(GTK_WIDGET(window), 200, 100);
+    }
+    return G_SOURCE_REMOVE;
+}
+
+static gboolean pending_resize_idle(gpointer data) {
+    PendingResize *pr = data;
+    if (!pr) {
+        return G_SOURCE_REMOVE;
+    }
+    GtkWindow *window = pr->window;
+    int w = pr->w;
+    int h = pr->h;
+    g_free(pr);
+    if (!GTK_IS_WINDOW(window) || w < 200 || h < 100) {
+        return G_SOURCE_REMOVE;
+    }
+    if (gtk_window_is_maximized(window)) {
+        gtk_window_unmaximize(window);
+    }
+    gtk_window_set_default_size(window, w, h);
+    if (!gtk_widget_get_mapped(GTK_WIDGET(window))) {
+        return G_SOURCE_REMOVE;
+    }
+    GtkNative *native = gtk_widget_get_native(GTK_WIDGET(window));
+    if (!native) {
+        return G_SOURCE_REMOVE;
+    }
+    GdkSurface *surface = gtk_native_get_surface(native);
+    if (!surface) {
+        return G_SOURCE_REMOVE;
+    }
+#ifdef GDK_WINDOWING_X11
+    GdkDisplay *display = gdk_surface_get_display(surface);
+    if (GDK_IS_X11_DISPLAY(display)) {
+        G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+        Display *xdpy = gdk_x11_display_get_xdisplay(display);
+        Window xid = gdk_x11_surface_get_xid(surface);
+        XResizeWindow(xdpy, xid, (unsigned)w, (unsigned)h);
+        XFlush(xdpy);
+        G_GNUC_END_IGNORE_DEPRECATIONS
+        return G_SOURCE_REMOVE;
+    }
+#endif
+    /* Non-X11: temporarily pin size-request so the compositor accepts the size. */
+    gtk_widget_set_size_request(GTK_WIDGET(window), w, h);
+    g_timeout_add(120, clear_temp_size_request, window);
+    (void)surface;
+    return G_SOURCE_REMOVE;
+}
+
+static void resize_mapped_window(GtkWindow *window, int w, int h) {
+    if (!window || w < 200 || h < 100) {
+        return;
+    }
+    gtk_window_set_default_size(window, w, h);
+    if (!gtk_widget_get_mapped(GTK_WIDGET(window))) {
+        return;
+    }
+    /* Defer so F1 paned/layout updates settle before the WM resize. */
+    PendingResize *pr = g_new(PendingResize, 1);
+    pr->window = window;
+    pr->w = w;
+    pr->h = h;
+    g_idle_add(pending_resize_idle, pr);
+}
+
+void ncs_window_geom_apply(AppState *app) {
+    if (!app || !app->window) {
+        return;
+    }
+    int w = 0, h = 0;
+    prefs_size_for_mode(&app->prefs, app->sidebar_compact, &w, &h);
+    resize_mapped_window(app->window, w, h);
+}
+
+void ncs_window_geom_on_mode_change(AppState *app, gboolean was_compact, gboolean now_compact) {
+    if (!app || was_compact == now_compact) {
+        return;
+    }
+    /* Save the size belonging to the mode we are leaving. */
+    if (app->window && !gtk_window_is_fullscreen(app->window)) {
+        int w = gtk_widget_get_width(GTK_WIDGET(app->window));
+        int h = gtk_widget_get_height(GTK_WIDGET(app->window));
+        if (w <= 1 || h <= 1) {
+            gtk_window_get_default_size(app->window, &w, &h);
+        }
+        prefs_store_size_for_mode(&app->prefs, was_compact, w, h);
+    }
+    int w = 0, h = 0;
+    prefs_size_for_mode(&app->prefs, now_compact, &w, &h);
+    if (app->window) {
+        resize_mapped_window(app->window, w, h);
     }
 }
 
 static gboolean on_window_close_request(GtkWindow *window, gpointer user_data) {
     (void)window;
-    persist_window_size(user_data);
+    AppState *app = user_data;
+    ncs_window_geom_capture(app);
+    app_persist_all(app);
     return FALSE;
 }
 

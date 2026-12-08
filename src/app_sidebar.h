@@ -32,6 +32,7 @@ enum {
 
 void app_sidebar_build(AppState *app);
 void app_sidebar_clip_lock_hadj(AppState *app);
+void app_sidebar_sync_rail_width(AppState *app);
 void app_sidebar_tag_fit(GtkWidget *w, const char *key, int prio, int sub, const char *kind,
                          const char *section);
 void app_sidebar_queue_fit(AppState *app);

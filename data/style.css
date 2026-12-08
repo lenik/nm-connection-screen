@@ -1,16 +1,28 @@
 /* Layout only. Keep the desktop's base font size and the active theme's colors. */
-.ncs-sidebar-clip {
+window.ncs-window,
+.ncs-main,
+.ncs-sidebar-clip,
+.ncs-sidebar-rail,
+.ncs-right-pane,
+.ncs-props-panel,
+.ncs-log-panel,
+.ncs-desktop,
+scrolledwindow {
   min-width: 0;
+  min-height: 0;
 }
 
 .ncs-sidebar-inner {
   padding: 0 10px 8px 10px;
 }
 
-/* Compact rail: drop side padding so icons sit on the center line. */
+button.ncs-nav-item {
+  padding: 4px 6px;
+}
+
+/* Compact rail: icon-only — zero side padding, fill width, center glyph. */
 .ncs-sidebar-compact .ncs-sidebar-inner {
-  padding-left: 0;
-  padding-right: 0;
+  padding: 0 0 8px 0;
 }
 
 .ncs-sidebar-compact .ncs-sidebar-footer {
@@ -18,13 +30,22 @@
   margin-right: 0;
 }
 
-.ncs-sidebar-compact button.ncs-nav-item {
-  padding-left: 0;
-  padding-right: 0;
+.ncs-sidebar-compact .ncs-sidebar-rail {
+  min-width: 0;
 }
 
-button.ncs-nav-item {
-  padding: 4px 6px;
+.ncs-sidebar-compact button.ncs-nav-item,
+.ncs-sidebar-compact button.ncs-footer-btn,
+.ncs-sidebar-compact button.ncs-exit-btn {
+  padding: 6px 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.ncs-sidebar-compact button.ncs-nav-item.ncs-nav-item-active {
+  margin-left: 6px;
+  margin-right: 6px;
+  border-radius: 8px;
 }
 
 /* -l/--large: larger chrome icons + raised UI font. */
@@ -72,6 +93,10 @@ window.ncs-window.ncs-large {
   opacity: 0.55;
 }
 
+.ncs-state-hidden {
+  opacity: 0.4;
+}
+
 /* Log body matches Time/Event column headers (.ncs-muted → 0.9em). */
 .ncs-log-time,
 .ncs-log-event {
@@ -80,9 +105,34 @@ window.ncs-window.ncs-large {
 
 .ncs-log-list {
   background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
 }
 
-.ncs-log-list > row {
+.ncs-log-list > row,
+.ncs-log-list > row.activatable,
+.ncs-log-list > row:hover,
+.ncs-log-list > row.activatable:hover,
+.ncs-log-list > row:active,
+.ncs-log-list > row:selected,
+.ncs-log-list > row:focus,
+.ncs-log-list > row:focus-within,
+.ncs-log-list > row:checked {
   padding: 0;
   min-height: 0;
+  background: transparent;
+  background-color: transparent;
+  border: none;
+  border-bottom: none;
+  box-shadow: none;
+  outline: none;
+  outline-style: none;
+}
+
+.ncs-ctx-dismiss {
+  /* Fully transparent but still hit-testable (opacity:0 can drop events). */
+  background-color: rgba(0, 0, 0, 0);
+  border: none;
+  box-shadow: none;
 }

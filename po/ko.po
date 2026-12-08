@@ -722,8 +722,8 @@ msgid "Bluetooth"
 msgstr "블루투스"
 
 #: src/ui_dialogs.c:90 src/ui_sidebar.c:325
-msgid "Other system"
-msgstr "기타"
+msgid "System"
+msgstr "시스템"
 
 #: src/ui_dialogs.c:91
 msgid "All connections"
@@ -1137,3 +1137,12 @@ msgstr "2.4+5"
 #: src/ui_scanner_charts.c:174
 msgid "Legend — each color is one AP (SSID / dBm)"
 msgstr "범례 — 각 색은 AP 하나(SSID / dBm)"
+
+msgid "Toggle large UI"
+msgstr "큰 UI 전환"
+
+msgid "Cycle theme"
+msgstr "테마 순환"
+
+msgid "Theme: %s"
+msgstr "테마: %s"

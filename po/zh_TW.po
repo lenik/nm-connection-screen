@@ -722,8 +722,8 @@ msgid "Bluetooth"
 msgstr "藍牙"
 
 #: src/ui_dialogs.c:90 src/ui_sidebar.c:325
-msgid "Other system"
-msgstr "其他系統"
+msgid "System"
+msgstr "系統"
 
 #: src/ui_dialogs.c:91
 msgid "All connections"
@@ -1136,3 +1136,12 @@ msgstr "2.4+5"
 #: src/ui_scanner_charts.c:174
 msgid "Legend — each color is one AP (SSID / dBm)"
 msgstr "圖例 — 每種顏色對應一個 AP（SSID / dBm）"
+
+msgid "Toggle large UI"
+msgstr "切換大介面"
+
+msgid "Cycle theme"
+msgstr "循環切換主題"
+
+msgid "Theme: %s"
+msgstr "主題：%s"

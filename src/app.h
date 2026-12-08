@@ -67,6 +67,8 @@ struct AppState {
     GtkWidget *status_bar;
     GtkWidget *status_label;   /* left: selection / verbose messages */
     GtkWidget *status_work;    /* right: busy spinner / work icon */
+    GtkWidget *window_overlay; /* root overlay: paned + ctx-menu dismiss shield */
+    GtkWidget *ctx_dismiss;    /* transparent overlay while context menu is open */
     GtkWidget *paned;          /* left sidebar | content */
     GtkWidget *content_paned;  /* main | right inspector */
     GtkWidget *right_pane;
@@ -76,8 +78,8 @@ struct AppState {
     GtkWidget *right_log_list; /* GtkListBox of Time | Event rows */
     GtkSizeGroup *right_log_time_sg;
     GHashTable *conn_logs; /* uuid -> GString* of log text */
-    GtkWidget *sidebar;        /* paned start: scrolled clip host (min-width ≈ 0) */
-    GtkWidget *sidebar_rail;   /* full-width menu column inside the clip host */
+    GtkWidget *sidebar;        /* paned start: EXTERNAL scroll clip (min-width ≈ 0) */
+    GtkWidget *sidebar_rail;   /* fixed-width menu column; hadj=0 → clip on the right */
     GtkWidget *sidebar_scroll; /* same as sidebar (scrolled clip host) */
     GtkWidget *sidebar_box;
     GtkWidget *sidebar_brand_box;

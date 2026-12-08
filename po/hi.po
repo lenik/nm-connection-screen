@@ -722,8 +722,8 @@ msgid "Bluetooth"
 msgstr "ब्लूटूथ"
 
 #: src/ui_dialogs.c:90 src/ui_sidebar.c:325
-msgid "Other system"
-msgstr "अन्य"
+msgid "System"
+msgstr "सिस्टम"
 
 #: src/ui_dialogs.c:91
 msgid "All connections"
@@ -1137,3 +1137,12 @@ msgstr "2.4+5"
 #: src/ui_scanner_charts.c:174
 msgid "Legend — each color is one AP (SSID / dBm)"
 msgstr "लेजेंड — प्रत्येक रंग एक AP (SSID / dBm)"
+
+msgid "Toggle large UI"
+msgstr "बड़ा UI टॉगल करें"
+
+msgid "Cycle theme"
+msgstr "थीम चक्र"
+
+msgid "Theme: %s"
+msgstr "थीम: %s"

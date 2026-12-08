@@ -722,8 +722,8 @@ msgid "Bluetooth"
 msgstr "Kết nối Bluetooth"
 
 #: src/ui_dialogs.c:90 src/ui_sidebar.c:325
-msgid "Other system"
-msgstr "Khác"
+msgid "System"
+msgstr "Hệ thống"
 
 #: src/ui_dialogs.c:91
 msgid "All connections"
@@ -1137,3 +1137,12 @@ msgstr "2.4+5"
 #: src/ui_scanner_charts.c:174
 msgid "Legend — each color is one AP (SSID / dBm)"
 msgstr "Chú giải — mỗi màu là một AP (SSID / dBm)"
+
+msgid "Toggle large UI"
+msgstr "Bật/tắt giao diện lớn"
+
+msgid "Cycle theme"
+msgstr "Chuyển chủ đề"
+
+msgid "Theme: %s"
+msgstr "Chủ đề: %s"

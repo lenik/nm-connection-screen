@@ -81,6 +81,9 @@ typedef struct {
     int height;
     gboolean selected;
     gboolean keep;
+    gboolean is_exit;
+    gboolean is_tool;
+    gboolean is_brand;
 } FitItem;
 
 static int cmp_fit_item(gconstpointer a, gconstpointer b) {
@@ -93,6 +96,20 @@ static int cmp_fit_item(gconstpointer a, gconstpointer b) {
         return ia->sub - ib->sub;
     }
     return 0;
+}
+
+static GtkWidget *section_widget_for(GPtrArray *sections, const char *sid) {
+    if (!sections || !sid) {
+        return NULL;
+    }
+    for (guint i = 0; i < sections->len; i++) {
+        GtkWidget *sec = sections->pdata[i];
+        const char *id = g_object_get_data(G_OBJECT(sec), "ncs-fit-section");
+        if (id && strcmp(id, sid) == 0) {
+            return sec;
+        }
+    }
+    return NULL;
 }
 
 static void sidebar_fit_apply(AppState *app) {
@@ -139,6 +156,9 @@ static void sidebar_fit_apply(AppState *app) {
                 .height = measure_nat_h(c, for_w),
                 .selected = widget_fit_selected(app, c),
                 .keep = FALSE,
+                .is_exit = FALSE,
+                .is_tool = FALSE,
+                .is_brand = FALSE,
             };
             g_array_append_val(items, it);
         }
@@ -152,6 +172,7 @@ static void sidebar_fit_apply(AppState *app) {
             continue;
         }
         gtk_widget_set_visible(c, TRUE);
+        const char *key = g_object_get_data(G_OBJECT(c), "ncs-fit-key");
         FitItem it = {
             .w = c,
             .prio = GPOINTER_TO_INT(g_object_get_data(G_OBJECT(c), "ncs-fit-prio")),
@@ -159,6 +180,9 @@ static void sidebar_fit_apply(AppState *app) {
             .height = measure_nat_h(c, for_w),
             .selected = widget_fit_selected(app, c),
             .keep = FALSE,
+            .is_exit = key && strcmp(key, "exit") == 0,
+            .is_tool = (c == app->footer_style_btn || c == app->footer_keys_btn),
+            .is_brand = FALSE,
         };
         g_array_append_val(items, it);
     }
@@ -171,6 +195,9 @@ static void sidebar_fit_apply(AppState *app) {
             .height = measure_nat_h(app->sidebar_brand_box, for_w),
             .selected = FALSE,
             .keep = FALSE,
+            .is_exit = FALSE,
+            .is_tool = FALSE,
+            .is_brand = TRUE,
         };
         app_sidebar_tag_fit(app->sidebar_brand_box, "brand", NCS_FIT_BRAND, 0, "item", NULL);
         g_array_append_val(items, it);
@@ -185,66 +212,103 @@ static void sidebar_fit_apply(AppState *app) {
     int footer_spacing =
         app->sidebar_footer ? gtk_box_get_spacing(GTK_BOX(app->sidebar_footer)) : 0;
 
-    /* Reserve selected + exit first. */
-    int used = footer_chrome;
-    int kept_nav = 0;
-    int kept_footer_tools = 0;
-    gboolean kept_exit = FALSE;
+    /* Exit is pinned: always reserve it (and footer chrome) before anything else. */
+    int exit_h = 0;
     for (guint i = 0; i < items->len; i++) {
         FitItem *it = &g_array_index(items, FitItem, i);
-        if (!it->selected) {
+        if (it->is_exit) {
+            it->keep = TRUE;
+            exit_h = it->height;
+            break;
+        }
+    }
+    int budget = avail - footer_chrome - exit_h;
+    if (budget < 0) {
+        budget = 0;
+    }
+
+    int used = 0;
+    int kept_nav = 0;
+    int kept_footer_tools = 0;
+    /* Keys are stable "ncs-fit-section" strings owned by the widgets. */
+    GHashTable *paid_sections = g_hash_table_new(g_str_hash, g_str_equal);
+
+    /* Selected nav (not exit) always kept — charged against the exit-reserved budget. */
+    for (guint i = 0; i < items->len; i++) {
+        FitItem *it = &g_array_index(items, FitItem, i);
+        if (it->is_exit || !it->selected) {
             continue;
         }
+        int extra = it->height;
+        const char *isec = g_object_get_data(G_OBJECT(it->w), "ncs-fit-section");
+        if (isec && !g_hash_table_contains(paid_sections, isec)) {
+            GtkWidget *sec = section_widget_for(sections, isec);
+            if (sec) {
+                extra += measure_nat_h(sec, for_w);
+            }
+        }
+        if (it->is_tool) {
+            if (kept_footer_tools == 0) {
+                extra += footer_spacing;
+            }
+        } else if (!it->is_brand && kept_nav > 0) {
+            extra += box_spacing;
+        }
         it->keep = TRUE;
-        used += it->height;
-        const char *key = g_object_get_data(G_OBJECT(it->w), "ncs-fit-key");
-        if (key && strcmp(key, "exit") == 0) {
-            kept_exit = TRUE;
-            used += footer_spacing;
-        } else if (it->w == app->footer_style_btn || it->w == app->footer_keys_btn) {
+        used += extra;
+        if (isec) {
+            g_hash_table_add(paid_sections, (gpointer)isec);
+        }
+        if (it->is_tool) {
             kept_footer_tools++;
-        } else if (it->w != app->sidebar_brand_box) {
+        } else if (!it->is_brand) {
             kept_nav++;
         }
+    }
+    if (used > budget) {
+        used = budget; /* remaining optional items get nothing */
     }
 
     g_array_sort(items, cmp_fit_item);
     for (guint i = 0; i < items->len; i++) {
         FitItem *it = &g_array_index(items, FitItem, i);
-        if (it->keep) {
+        if (it->keep || it->is_exit) {
             continue;
         }
         int extra = it->height;
-        const char *key = g_object_get_data(G_OBJECT(it->w), "ncs-fit-key");
-        gboolean is_exit = key && strcmp(key, "exit") == 0;
-        gboolean is_tool = it->w == app->footer_style_btn || it->w == app->footer_keys_btn;
-        gboolean is_brand = it->w == app->sidebar_brand_box;
-        if (is_exit && !kept_exit) {
-            extra += footer_spacing;
-        } else if (is_tool) {
-            if (kept_footer_tools == 0 && kept_exit) {
+        const char *isec = g_object_get_data(G_OBJECT(it->w), "ncs-fit-section");
+        if (isec && !g_hash_table_contains(paid_sections, isec)) {
+            GtkWidget *sec = section_widget_for(sections, isec);
+            if (sec) {
+                extra += measure_nat_h(sec, for_w);
+            }
+        }
+        if (it->is_tool) {
+            if (kept_footer_tools == 0) {
                 extra += footer_spacing;
             }
-        } else if (!is_brand && kept_nav > 0) {
+        } else if (!it->is_brand && kept_nav > 0) {
             extra += box_spacing;
         }
-        if (used + extra > avail) {
+        if (used + extra > budget) {
             continue;
         }
         it->keep = TRUE;
         used += extra;
-        if (is_exit) {
-            kept_exit = TRUE;
-        } else if (is_tool) {
+        if (isec) {
+            g_hash_table_add(paid_sections, (gpointer)isec);
+        }
+        if (it->is_tool) {
             kept_footer_tools++;
-        } else if (!is_brand) {
+        } else if (!it->is_brand) {
             kept_nav++;
         }
     }
 
+    /* Apply item visibility — exit always on. */
     for (guint i = 0; i < items->len; i++) {
         FitItem *it = &g_array_index(items, FitItem, i);
-        gtk_widget_set_visible(it->w, it->keep);
+        gtk_widget_set_visible(it->w, it->is_exit ? TRUE : it->keep);
     }
 
     for (guint i = 0; i < sections->len; i++) {
@@ -300,7 +364,15 @@ static void sidebar_fit_apply(AppState *app) {
     if (app->footer_tools) {
         gtk_widget_set_visible(app->footer_tools, kept_footer_tools > 0);
     }
+    if (app->footer_exit_btn) {
+        gtk_widget_set_visible(app->footer_exit_btn, TRUE);
+    }
+    if (app->sidebar_footer) {
+        gtk_widget_set_visible(app->sidebar_footer, TRUE);
+        gtk_widget_set_valign(app->sidebar_footer, GTK_ALIGN_END);
+    }
 
+    g_hash_table_destroy(paid_sections);
     g_array_free(items, TRUE);
     g_ptr_array_free(sections, TRUE);
     g_ptr_array_free(seps, TRUE);
@@ -330,10 +402,18 @@ static gboolean on_sidebar_fit_tick(GtkWidget *widget, GdkFrameClock *clock, gpo
     (void)clock;
     AppState *app = user_data;
     int h = gtk_widget_get_height(widget);
-    int prev = GPOINTER_TO_INT(g_object_get_data(G_OBJECT(widget), "ncs-fit-last-h"));
-    if (h > 1 && h != prev) {
+    int w = gtk_widget_get_width(widget);
+    int prev_h = GPOINTER_TO_INT(g_object_get_data(G_OBJECT(widget), "ncs-fit-last-h"));
+    int prev_w = GPOINTER_TO_INT(g_object_get_data(G_OBJECT(widget), "ncs-fit-last-w"));
+    if (h > 1 && h != prev_h) {
         g_object_set_data(G_OBJECT(widget), "ncs-fit-last-h", GINT_TO_POINTER(h));
         app_sidebar_queue_fit(app);
+    }
+    if (app && app->sidebar_compact && w > 1 && w != prev_w) {
+        g_object_set_data(G_OBJECT(widget), "ncs-fit-last-w", GINT_TO_POINTER(w));
+        /* Compact rail must match sash width or icons sit left of center. */
+        app->prefs.sidebar_width = w;
+        app_sidebar_sync_rail_width(app);
     }
     return G_SOURCE_CONTINUE;
 }

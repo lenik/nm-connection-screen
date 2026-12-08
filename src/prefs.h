@@ -24,9 +24,12 @@ typedef struct {
     gboolean icon_zoom_user; /* TRUE once the user sets zoom explicitly */
     gboolean large_icons; /* larger UI font + menu/toolbar/button icons */
     gboolean large_icons_user; /* TRUE once user/CLI sets --large */
-    gint window_width;
+    gint window_width;  /* expanded (full menu) mode */
     gint window_height;
+    gint window_width_compact; /* icon-only menu mode */
+    gint window_height_compact;
     GPtrArray *favorites; /* char* connection uuids */
+    GPtrArray *hidden;    /* char* connection uuids marked hidden */
 } NcsPrefs;
 
 void ncs_prefs_init(NcsPrefs *p);
@@ -36,5 +39,8 @@ gboolean ncs_prefs_save(const NcsPrefs *p, GError **error);
 
 gboolean ncs_prefs_is_favorite(const NcsPrefs *p, const char *uuid);
 void ncs_prefs_set_favorite(NcsPrefs *p, const char *uuid, gboolean favorite);
+
+gboolean ncs_prefs_is_hidden(const NcsPrefs *p, const char *uuid);
+void ncs_prefs_set_hidden(NcsPrefs *p, const char *uuid, gboolean hidden);
 
 #endif /* PREFS_H */

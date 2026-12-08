@@ -722,8 +722,8 @@ msgid "Bluetooth"
 msgstr "Koneksi Bluetooth"
 
 #: src/ui_dialogs.c:90 src/ui_sidebar.c:325
-msgid "Other system"
-msgstr "Lainnya"
+msgid "System"
+msgstr "Sistem"
 
 #: src/ui_dialogs.c:91
 msgid "All connections"
@@ -1137,3 +1137,12 @@ msgstr "2.4+5"
 #: src/ui_scanner_charts.c:174
 msgid "Legend — each color is one AP (SSID / dBm)"
 msgstr "Legenda — setiap warna adalah satu AP (SSID / dBm)"
+
+msgid "Toggle large UI"
+msgstr "Alihkan UI besar"
+
+msgid "Cycle theme"
+msgstr "Putar tema"
+
+msgid "Theme: %s"
+msgstr "Tema: %s"

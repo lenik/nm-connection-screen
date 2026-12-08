@@ -108,6 +108,7 @@ lib_sources = [
     'src/app.c',
     'src/app_window.c',
     'src/app_sidebar.c',
+    'src/app_keys.c',
     'src/sidebar_fit.c',
     'src/icon_zoom.c',
     'src/window_geom.c',

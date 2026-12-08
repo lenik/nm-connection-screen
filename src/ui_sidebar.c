@@ -129,7 +129,7 @@ static const char *nav_icon_for(const char *id, const char *page) {
         return "network-wireless-symbolic";
     }
     if (strcmp(id, "wired") == 0) {
-        return "network-wired-symbolic";
+        return "tabler:plug";
     }
     if (strcmp(id, "vpn") == 0) {
         return "network-vpn-symbolic";
@@ -182,7 +182,6 @@ static GtkWidget *make_nav_btn_ex(AppState *app, const char *id, const char *lab
                                   gboolean active, gboolean indent, const char *icon_name,
                                   const char *icon_path, const char *color) {
     GtkWidget *btn = gtk_button_new();
-    GtkWidget *row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
     const char *iname = icon_name ? icon_name : nav_icon_for(id, page);
     GtkWidget *img;
     /* Match tmp: themed icons via from_icon_name. Tabler/file only when that item
@@ -195,21 +194,24 @@ static GtkWidget *make_nav_btn_ex(AppState *app, const char *id, const char *lab
         img = gtk_image_new_from_icon_name(iname && *iname ? iname : "folder-symbolic");
         gtk_image_set_pixel_size(GTK_IMAGE(img), nav_icon_px(app));
     }
-    gtk_box_append(GTK_BOX(row), img);
     if (!app->sidebar_compact) {
+        GtkWidget *row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+        gtk_box_append(GTK_BOX(row), img);
         GtkWidget *lab = gtk_label_new(label);
         gtk_label_set_xalign(GTK_LABEL(lab), 0);
         gtk_label_set_ellipsize(GTK_LABEL(lab), PANGO_ELLIPSIZE_END);
         gtk_widget_set_hexpand(lab, TRUE);
         gtk_box_append(GTK_BOX(row), lab);
+        gtk_widget_set_halign(row, GTK_ALIGN_FILL);
+        gtk_button_set_child(GTK_BUTTON(btn), row);
     } else {
-        /* Icon-only: center the glyph in the narrow rail. */
+        /* Icon-only: image is the button child so GTK centers it in the allocation. */
         gtk_widget_set_halign(img, GTK_ALIGN_CENTER);
-        gtk_widget_set_hexpand(img, TRUE);
-        gtk_widget_set_halign(row, GTK_ALIGN_CENTER);
+        gtk_widget_set_valign(img, GTK_ALIGN_CENTER);
+        gtk_button_set_child(GTK_BUTTON(btn), img);
     }
-    gtk_button_set_child(GTK_BUTTON(btn), row);
     gtk_widget_set_tooltip_text(btn, label);
+    gtk_widget_add_css_class(btn, "flat");
 
     gtk_widget_add_css_class(btn, "ncs-nav-item");
     if (indent && !app->sidebar_compact) {
@@ -227,10 +229,8 @@ static GtkWidget *make_nav_btn_ex(AppState *app, const char *id, const char *lab
     if (page) {
         g_object_set_data_full(G_OBJECT(btn), "nav-page", g_strdup(page), g_free);
     }
-    gtk_widget_set_halign(btn, app->sidebar_compact ? GTK_ALIGN_CENTER : GTK_ALIGN_FILL);
-    if (app->sidebar_compact) {
-        gtk_widget_set_hexpand(btn, TRUE);
-    }
+    gtk_widget_set_halign(btn, GTK_ALIGN_FILL);
+    gtk_widget_set_hexpand(btn, TRUE);
     g_signal_connect(btn, "clicked", G_CALLBACK(on_sidebar_item), app);
     return btn;
 }
@@ -283,8 +283,9 @@ static GtkWidget *make_groups_section_header(AppState *app) {
             app->groups_nav_expanded ? "pan-down-symbolic" : "pan-end-symbolic");
         gtk_image_set_pixel_size(GTK_IMAGE(img), nav_icon_px(app));
         gtk_widget_set_halign(img, GTK_ALIGN_CENTER);
+        gtk_widget_set_hexpand(img, TRUE);
         gtk_button_set_child(GTK_BUTTON(btn), img);
-        gtk_widget_set_halign(btn, GTK_ALIGN_CENTER);
+        gtk_widget_set_halign(btn, GTK_ALIGN_FILL);
         gtk_widget_set_hexpand(btn, TRUE);
         gtk_widget_set_tooltip_text(btn, _("Groups"));
         g_signal_connect(btn, "clicked", G_CALLBACK(on_groups_section_toggle), app);
@@ -351,7 +352,7 @@ void ui_sidebar_reload(AppState *app) {
                          on_conn && strcmp(sel, "bluetooth") == 0, TRUE);
         tag_nav_item(b, "bluetooth", NCS_FIT_BLUETOOTH, 0, "connections");
         gtk_box_append(GTK_BOX(app->sidebar_box), b);
-        b = make_nav_btn(app, "other", _("Other system"), "connections",
+        b = make_nav_btn(app, "other", _("System"), "connections",
                          on_conn && strcmp(sel, "other") == 0, TRUE);
         tag_nav_item(b, "other", NCS_FIT_OTHER, 0, "connections");
         gtk_box_append(GTK_BOX(app->sidebar_box), b);

@@ -27,7 +27,10 @@ void ncs_prefs_init(NcsPrefs *p) {
     p->large_icons_user = FALSE;
     p->window_width = 1220;
     p->window_height = 780;
+    p->window_width_compact = 1000;
+    p->window_height_compact = 700;
     p->favorites = g_ptr_array_new_with_free_func(g_free);
+    p->hidden = g_ptr_array_new_with_free_func(g_free);
 }
 
 void ncs_prefs_clear(NcsPrefs *p) {
@@ -37,6 +40,10 @@ void ncs_prefs_clear(NcsPrefs *p) {
     if (p->favorites) {
         g_ptr_array_free(p->favorites, TRUE);
         p->favorites = NULL;
+    }
+    if (p->hidden) {
+        g_ptr_array_free(p->hidden, TRUE);
+        p->hidden = NULL;
     }
 }
 
@@ -69,6 +76,38 @@ void ncs_prefs_set_favorite(NcsPrefs *p, const char *uuid, gboolean favorite) {
     }
     if (favorite) {
         g_ptr_array_add(p->favorites, g_strdup(uuid));
+    }
+}
+
+gboolean ncs_prefs_is_hidden(const NcsPrefs *p, const char *uuid) {
+    if (!p || !p->hidden || !uuid || !*uuid) {
+        return FALSE;
+    }
+    for (guint i = 0; i < p->hidden->len; i++) {
+        if (strcmp(g_ptr_array_index(p->hidden, i), uuid) == 0) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+void ncs_prefs_set_hidden(NcsPrefs *p, const char *uuid, gboolean hidden) {
+    if (!p || !uuid || !*uuid) {
+        return;
+    }
+    if (!p->hidden) {
+        p->hidden = g_ptr_array_new_with_free_func(g_free);
+    }
+    for (guint i = 0; i < p->hidden->len; i++) {
+        if (strcmp(g_ptr_array_index(p->hidden, i), uuid) == 0) {
+            if (!hidden) {
+                g_ptr_array_remove_index(p->hidden, i);
+            }
+            return;
+        }
+    }
+    if (hidden) {
+        g_ptr_array_add(p->hidden, g_strdup(uuid));
     }
 }
 
@@ -161,15 +200,31 @@ gboolean ncs_prefs_load(NcsPrefs *p, GError **error) {
     }
     if (json_object_has_member(obj, "window_width")) {
         p->window_width = (gint)json_object_get_int_member(obj, "window_width");
-        if (p->window_width < 640) {
-            p->window_width = 640;
+        if (p->window_width < 200) {
+            p->window_width = 200;
         }
     }
     if (json_object_has_member(obj, "window_height")) {
         p->window_height = (gint)json_object_get_int_member(obj, "window_height");
-        if (p->window_height < 480) {
-            p->window_height = 480;
+        if (p->window_height < 100) {
+            p->window_height = 100;
         }
+    }
+    if (json_object_has_member(obj, "window_width_compact")) {
+        p->window_width_compact = (gint)json_object_get_int_member(obj, "window_width_compact");
+    } else {
+        p->window_width_compact = p->window_width > 0 ? p->window_width : 1000;
+    }
+    if (p->window_width_compact < 200) {
+        p->window_width_compact = 200;
+    }
+    if (json_object_has_member(obj, "window_height_compact")) {
+        p->window_height_compact = (gint)json_object_get_int_member(obj, "window_height_compact");
+    } else {
+        p->window_height_compact = p->window_height > 0 ? p->window_height : 700;
+    }
+    if (p->window_height_compact < 100) {
+        p->window_height_compact = 100;
     }
     if (json_object_has_member(obj, "favorites")) {
         JsonArray *arr = json_object_get_array_member(obj, "favorites");
@@ -184,6 +239,23 @@ gboolean ncs_prefs_load(NcsPrefs *p, GError **error) {
                 const char *uuid = json_array_get_string_element(arr, i);
                 if (uuid && *uuid) {
                     g_ptr_array_add(p->favorites, g_strdup(uuid));
+                }
+            }
+        }
+    }
+    if (json_object_has_member(obj, "hidden")) {
+        JsonArray *arr = json_object_get_array_member(obj, "hidden");
+        if (arr) {
+            if (!p->hidden) {
+                p->hidden = g_ptr_array_new_with_free_func(g_free);
+            } else {
+                g_ptr_array_set_size(p->hidden, 0);
+            }
+            guint n = json_array_get_length(arr);
+            for (guint i = 0; i < n; i++) {
+                const char *uuid = json_array_get_string_element(arr, i);
+                if (uuid && *uuid) {
+                    g_ptr_array_add(p->hidden, g_strdup(uuid));
                 }
             }
         }
@@ -238,11 +310,23 @@ gboolean ncs_prefs_save(const NcsPrefs *p, GError **error) {
     json_builder_add_int_value(b, p->window_width > 0 ? p->window_width : 1220);
     json_builder_set_member_name(b, "window_height");
     json_builder_add_int_value(b, p->window_height > 0 ? p->window_height : 780);
+    json_builder_set_member_name(b, "window_width_compact");
+    json_builder_add_int_value(b, p->window_width_compact > 0 ? p->window_width_compact : 1000);
+    json_builder_set_member_name(b, "window_height_compact");
+    json_builder_add_int_value(b, p->window_height_compact > 0 ? p->window_height_compact : 700);
     json_builder_set_member_name(b, "favorites");
     json_builder_begin_array(b);
     if (p->favorites) {
         for (guint i = 0; i < p->favorites->len; i++) {
             json_builder_add_string_value(b, g_ptr_array_index(p->favorites, i));
+        }
+    }
+    json_builder_end_array(b);
+    json_builder_set_member_name(b, "hidden");
+    json_builder_begin_array(b);
+    if (p->hidden) {
+        for (guint i = 0; i < p->hidden->len; i++) {
+            json_builder_add_string_value(b, g_ptr_array_index(p->hidden, i));
         }
     }
     json_builder_end_array(b);

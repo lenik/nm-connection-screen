@@ -722,8 +722,8 @@ msgid "Bluetooth"
 msgstr "Bludento"
 
 #: src/ui_dialogs.c:90 src/ui_sidebar.c:325
-msgid "Other system"
-msgstr "Aliaj"
+msgid "System"
+msgstr "Sistemo"
 
 #: src/ui_dialogs.c:91
 msgid "All connections"
@@ -1137,3 +1137,12 @@ msgstr "2.4+5"
 #: src/ui_scanner_charts.c:174
 msgid "Legend — each color is one AP (SSID / dBm)"
 msgstr "Legendo — ĉiu koloro estas unu AP (SSID / dBm)"
+
+msgid "Toggle large UI"
+msgstr "Baskuligi grandan fasadon"
+
+msgid "Cycle theme"
+msgstr "Cikligi etoson"
+
+msgid "Theme: %s"
+msgstr "Etoso: %s"
