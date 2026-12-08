@@ -23,6 +23,8 @@ typedef struct {
     char *id;
     char *type; /* NM connection type string */
     char *ssid; /* wireless SSID if any */
+    char *iface; /* bound interface name if known */
+    char *detail; /* secondary label (e.g. bridge purpose) */
     NcsConnState state;
     gboolean visible;
     /* FALSE for Wi-Fi whose SSID is not in the current scan (→ History). */
@@ -30,6 +32,12 @@ typedef struct {
     gboolean autoconnect;
     /* NM profile last-success timestamp (unix seconds), 0 if never. */
     guint64 last_nm_ts;
+    /* Current link rate in kbit/s when known (0 if idle/unknown). */
+    guint32 rate_kbps;
+    /* Best matching AP strength 0–100 for nearby Wi-Fi; 0 if unknown/unavailable. */
+    guint8 strength;
+    /* Highest observed PHY label, e.g. "802.11ac"; NULL if unknown/non-Wi-Fi. */
+    char *wifi_std;
 } NcsConnInfo;
 
 typedef struct {

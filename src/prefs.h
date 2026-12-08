@@ -19,11 +19,16 @@ typedef struct {
     gint sidebar_width; /* paned position; <96 ⇒ icon-only */
     gboolean right_pane_visible;
     gint right_pane_width;
+    gboolean grouping; /* when TRUE, hide grouped conns from type views */
+    GPtrArray *favorites; /* char* connection uuids */
 } NcsPrefs;
 
 void ncs_prefs_init(NcsPrefs *p);
 void ncs_prefs_clear(NcsPrefs *p);
 gboolean ncs_prefs_load(NcsPrefs *p, GError **error);
 gboolean ncs_prefs_save(const NcsPrefs *p, GError **error);
+
+gboolean ncs_prefs_is_favorite(const NcsPrefs *p, const char *uuid);
+void ncs_prefs_set_favorite(NcsPrefs *p, const char *uuid, gboolean favorite);
 
 #endif /* PREFS_H */

@@ -7,6 +7,7 @@
 #include "app.h"
 #include "commons.h"
 #include "config.h"
+#include "stock_icons.h"
 
 #include <bas/locale/i18n.h>
 
@@ -18,9 +19,13 @@ static void add_provider(GtkCssProvider *provider, guint priority) {
 }
 
 static GtkWidget *icon_only_button(const char *icon_name, const char *tooltip) {
-    GtkWidget *btn = gtk_button_new_from_icon_name(icon_name);
+    GtkWidget *btn = gtk_button_new();
     gtk_widget_add_css_class(btn, "ncs-view-btn");
     gtk_widget_add_css_class(btn, "flat");
+    GtkWidget *img = gtk_image_new();
+    gtk_image_set_pixel_size(GTK_IMAGE(img), 18);
+    ncs_stock_icon_apply(GTK_IMAGE(img), icon_name, NULL, icon_name);
+    gtk_button_set_child(GTK_BUTTON(btn), img);
     if (tooltip && *tooltip) {
         gtk_widget_set_tooltip_text(btn, tooltip);
     }
@@ -28,17 +33,34 @@ static GtkWidget *icon_only_button(const char *icon_name, const char *tooltip) {
 }
 
 static GtkWidget *footer_icon_button(const char *icon_name, const char *tooltip, int pixel) {
-    GtkWidget *img = gtk_image_new_from_icon_name(icon_name);
+    GtkWidget *img = gtk_image_new();
     gtk_image_set_pixel_size(GTK_IMAGE(img), pixel);
+    ncs_stock_icon_apply(GTK_IMAGE(img), icon_name, NULL, icon_name);
     GtkWidget *btn = gtk_button_new();
     gtk_button_set_child(GTK_BUTTON(btn), img);
     gtk_widget_add_css_class(btn, "ncs-footer-btn");
     gtk_widget_add_css_class(btn, "flat");
     g_object_set_data(G_OBJECT(btn), "img", img);
+    g_object_set_data_full(G_OBJECT(btn), "icon-name", g_strdup(icon_name), g_free);
     if (tooltip && *tooltip) {
         gtk_widget_set_tooltip_text(btn, tooltip);
     }
     return btn;
+}
+
+static void footer_btn_set_pixel(GtkWidget *btn, int px) {
+    if (!btn) {
+        return;
+    }
+    GtkWidget *img = g_object_get_data(G_OBJECT(btn), "img");
+    const char *name = g_object_get_data(G_OBJECT(btn), "icon-name");
+    if (!img) {
+        return;
+    }
+    gtk_image_set_pixel_size(GTK_IMAGE(img), px);
+    if (name) {
+        ncs_stock_icon_apply(GTK_IMAGE(img), name, NULL, name);
+    }
 }
 
 static void sidebar_footer_apply(AppState *app) {
@@ -46,18 +68,8 @@ static void sidebar_footer_apply(AppState *app) {
         return;
     }
     int px = app->sidebar_compact ? 28 : 24;
-    if (app->footer_style_btn) {
-        GtkWidget *img = g_object_get_data(G_OBJECT(app->footer_style_btn), "img");
-        if (img) {
-            gtk_image_set_pixel_size(GTK_IMAGE(img), px);
-        }
-    }
-    if (app->footer_keys_btn) {
-        GtkWidget *img = g_object_get_data(G_OBJECT(app->footer_keys_btn), "img");
-        if (img) {
-            gtk_image_set_pixel_size(GTK_IMAGE(img), px);
-        }
-    }
+    footer_btn_set_pixel(app->footer_style_btn, px);
+    footer_btn_set_pixel(app->footer_keys_btn, px);
     if (app->sidebar_compact) {
         gtk_orientable_set_orientation(GTK_ORIENTABLE(app->sidebar_footer),
                                        GTK_ORIENTATION_VERTICAL);
@@ -226,18 +238,55 @@ void app_set_view_mode(AppState *app, NcsViewMode mode) {
     ui_connections_reload(app);
 }
 
+static void update_show_all_btn(AppState *app) {
+    if (!app->show_all_btn) {
+        return;
+    }
+    if (app->show_all_unused) {
+        gtk_widget_add_css_class(app->show_all_btn, "ncs-nav-active");
+        gtk_widget_set_tooltip_text(app->show_all_btn, _("Hide unused connections"));
+    } else {
+        gtk_widget_remove_css_class(app->show_all_btn, "ncs-nav-active");
+        gtk_widget_set_tooltip_text(app->show_all_btn, _("Show unused connections"));
+    }
+}
+
+static void update_grouping_btn(AppState *app) {
+    if (!app->grouping_btn) {
+        return;
+    }
+    if (app->prefs.grouping) {
+        gtk_widget_add_css_class(app->grouping_btn, "ncs-nav-active");
+        gtk_widget_set_tooltip_text(app->grouping_btn,
+                                    _("Grouping on — hide grouped from types"));
+    } else {
+        gtk_widget_remove_css_class(app->grouping_btn, "ncs-nav-active");
+        gtk_widget_set_tooltip_text(app->grouping_btn, _("Grouping off"));
+    }
+}
+
 void app_show_page(AppState *app, const char *page) {
     gtk_stack_set_visible_child_name(app->stack, page);
     gboolean on_conn = strcmp(page, "connections") == 0;
+    gboolean on_scanner = strcmp(page, "scanner") == 0;
+    gboolean on_about = strcmp(page, "about") == 0;
     if (app->view_icons_btn) {
         gtk_widget_set_visible(app->view_icons_btn, on_conn);
         gtk_widget_set_visible(app->view_list_btn, on_conn);
     }
+    if (app->show_all_btn) {
+        gtk_widget_set_visible(app->show_all_btn, on_conn);
+    }
+    if (app->grouping_btn) {
+        gtk_widget_set_visible(app->grouping_btn, on_conn);
+    }
     if (on_conn) {
         app_refresh_connections(app);
-    } else {
+    } else if (on_scanner) {
         app_refresh_scanner(app);
         ui_scanner_sample(app);
+    } else if (on_about) {
+        ui_about_reload(app);
     }
     ui_sidebar_reload(app);
 }
@@ -390,6 +439,23 @@ static void on_view_list(GtkButton *btn, gpointer user_data) {
     app_set_view_mode(user_data, NCS_VIEW_LIST);
 }
 
+static void on_toggle_show_all(GtkButton *btn, gpointer user_data) {
+    (void)btn;
+    AppState *app = user_data;
+    app->show_all_unused = !app->show_all_unused;
+    update_show_all_btn(app);
+    ui_connections_reload(app);
+}
+
+static void on_toggle_grouping(GtkButton *btn, gpointer user_data) {
+    (void)btn;
+    AppState *app = user_data;
+    app->prefs.grouping = !app->prefs.grouping;
+    update_grouping_btn(app);
+    app_persist_all(app);
+    ui_connections_reload(app);
+}
+
 static int sidebar_max_px(GtkWidget *widget) {
     /* Cap expanded sidebar around 12em of the window font. */
     int px = 16;
@@ -523,6 +589,7 @@ static void app_state_clear(AppState *app) {
     g_clear_pointer(&app->selected_group_id, g_free);
     g_clear_pointer(&app->selected_uuid, g_free);
     g_clear_pointer(&app->selected_bssid, g_free);
+    g_clear_pointer(&app->draft_new_group_member_uuid, g_free);
     g_clear_pointer(&app->signal_series, g_hash_table_unref);
     g_clear_object(&app->base_css);
     g_clear_object(&app->theme_css);
@@ -582,12 +649,10 @@ static void on_activate(GtkApplication *gtk_app, gpointer user_data) {
     gtk_widget_set_margin_bottom(app->sidebar_footer, 12);
     /* Adwaita has preferences-desktop-appearance; preferences-color is often missing. */
     /* Breeze/MATE: applications-graphics is widely available; Adwaita "appearance" often missing. */
-    app->footer_style_btn =
-        footer_icon_button("applications-graphics-symbolic", _("Style (Ctrl+,)"), 24);
+    app->footer_style_btn = footer_icon_button("tabler:palette", _("Style (Ctrl+,)"), 24);
     g_signal_connect_swapped(app->footer_style_btn, "clicked", G_CALLBACK(ui_style_settings_open),
                              app);
-    app->footer_keys_btn =
-        footer_icon_button("input-keyboard-symbolic", _("Shortcuts (Ctrl+/)"), 24);
+    app->footer_keys_btn = footer_icon_button("tabler:keyboard", _("Shortcuts (Ctrl+/)"), 24);
     g_signal_connect_swapped(app->footer_keys_btn, "clicked", G_CALLBACK(ui_shortcuts_open), app);
     gtk_box_append(GTK_BOX(app->sidebar_footer), app->footer_style_btn);
     gtk_box_append(GTK_BOX(app->sidebar_footer), app->footer_keys_btn);
@@ -613,19 +678,26 @@ static void on_activate(GtkApplication *gtk_app, gpointer user_data) {
 
     GtkWidget *view_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 2);
     gtk_widget_add_css_class(view_box, "ncs-nav");
-    app->right_pane_btn =
-        icon_only_button("document-properties-symbolic", _("Properties pane (F2)"));
+    app->right_pane_btn = icon_only_button("tabler:list-details", _("Properties pane (F2)"));
     g_signal_connect(app->right_pane_btn, "clicked", G_CALLBACK(on_toggle_right_pane), app);
     gtk_box_append(GTK_BOX(view_box), app->right_pane_btn);
-    app->view_icons_btn = icon_only_button("view-grid-symbolic", _("Icons (Ctrl+1)"));
-    app->view_list_btn = icon_only_button("view-list-symbolic", _("List (Ctrl+2)"));
+    app->show_all_btn = icon_only_button("tabler:eye", _("Show unused connections"));
+    g_signal_connect(app->show_all_btn, "clicked", G_CALLBACK(on_toggle_show_all), app);
+    gtk_box_append(GTK_BOX(view_box), app->show_all_btn);
+    update_show_all_btn(app);
+    app->grouping_btn = icon_only_button("tabler:arrows-split", _("Grouping off"));
+    g_signal_connect(app->grouping_btn, "clicked", G_CALLBACK(on_toggle_grouping), app);
+    gtk_box_append(GTK_BOX(view_box), app->grouping_btn);
+    update_grouping_btn(app);
+    app->view_icons_btn = icon_only_button("tabler:layout-grid", _("Icons (Ctrl+1)"));
+    app->view_list_btn = icon_only_button("tabler:list", _("List (Ctrl+2)"));
     g_signal_connect(app->view_icons_btn, "clicked", G_CALLBACK(on_view_icons), app);
     g_signal_connect(app->view_list_btn, "clicked", G_CALLBACK(on_view_list), app);
     gtk_box_append(GTK_BOX(view_box), app->view_icons_btn);
     gtk_box_append(GTK_BOX(view_box), app->view_list_btn);
     gtk_box_append(GTK_BOX(header), view_box);
 
-    app->refresh_btn = icon_only_button("view-refresh-symbolic", _("Refresh (F5)"));
+    app->refresh_btn = icon_only_button("tabler:refresh", _("Refresh (F5)"));
     g_signal_connect(app->refresh_btn, "clicked", G_CALLBACK(on_refresh), app);
     gtk_box_append(GTK_BOX(header), app->refresh_btn);
     gtk_box_append(GTK_BOX(main_col), header);
@@ -639,6 +711,7 @@ static void on_activate(GtkApplication *gtk_app, gpointer user_data) {
     /* No end margin — vertical scrollbar sits on the window edge. */
     gtk_stack_add_named(app->stack, ui_connections_build(app), "connections");
     gtk_stack_add_named(app->stack, ui_scanner_build(app), "scanner");
+    gtk_stack_add_named(app->stack, ui_about_build(app), "about");
     gtk_box_append(GTK_BOX(main_col), GTK_WIDGET(app->stack));
 
     app->status_bar = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
@@ -749,7 +822,7 @@ int app_run(int argc, char **argv, const AppRunOpts *opts) {
         app.cli_group = ncs_normalize_group_token(opts->group);
         app.selected_group_id = g_strdup(app.cli_group);
     } else {
-        app.selected_group_id = g_strdup("all");
+        app.selected_group_id = g_strdup("wireless");
     }
 
     app.nm = ncs_nm_backend_new(&error);

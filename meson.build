@@ -79,6 +79,9 @@ lib_sources = [
     'src/history.c',
     'src/icons_meta.c',
     'src/conn_util.c',
+    'src/bridge_util.c',
+    'src/stock_icons.c',
+    'src/conn_props.c',
     'src/theme.c',
     'src/qr_util.c',
     'src/label_print.c',
@@ -95,6 +98,12 @@ executable(
     dependencies: [bas_c_dep, gtk_dep, nm_dep, json_dep, qrencode_dep, cups_dep, m_dep],
     c_args: bas_args,
     install: true,
+    install_dir: bindir,
+)
+
+install_symlink(
+    'nmcs',
+    pointing_to: 'nm-connection-screen',
     install_dir: bindir,
 )
 
@@ -181,6 +190,7 @@ run_target(
             pkgdatadir="@4@"
             mkdir -p "$bindir" "$datadir/bash-completion/completions" "$mandir/man1" "$pkgdatadir" "$datadir/applications"
             sudo ln -sfn "@BUILD_ROOT@/nm-connection-screen" "$bindir/nm-connection-screen"
+            sudo ln -sfn "@BUILD_ROOT@/nm-connection-screen" "$bindir/nmcs"
             sudo ln -sfn "@BUILD_ROOT@/nm-connection-screen.1" "$mandir/man1/nm-connection-screen.1"
             sudo ln -sfn "@SOURCE_ROOT@/nm-connection-screen.bash" "$datadir/bash-completion/completions/nm-connection-screen"
             sudo ln -sfn "@SOURCE_ROOT@/data/style.css" "$pkgdatadir/style.css"
@@ -197,6 +207,7 @@ run_target(
         '-euc', '''
             for p in \
                 "@1@/nm-connection-screen" \
+                "@1@/nmcs" \
                 "@3@/man1/nm-connection-screen.1" \
                 "@2@/bash-completion/completions/nm-connection-screen" \
                 "@4@/style.css" \

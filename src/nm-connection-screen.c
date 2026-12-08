@@ -60,7 +60,7 @@ static void usage(FILE *out) {
     fputs("                           ", out);
     fputs(_("GROUP: all, wireless|wifi, wired|ethernet,\n"), out);
     fputs("                           ", out);
-    fputs(_("vpn, bluetooth, other, frequent, ungrouped\n"), out);
+    fputs(_("vpn, bridge, bluetooth, other, favorites, frequent, ungrouped\n"), out);
     fputs("  -v, --verbose            ", out);
     fputs(_("repeat for more verbose loggings\n"), out);
     fputs("  -q, --quiet              ", out);

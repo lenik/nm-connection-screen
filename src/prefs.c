@@ -8,6 +8,7 @@
 #include "commons.h"
 
 #include <json-glib/json-glib.h>
+#include <string.h>
 
 void ncs_prefs_init(NcsPrefs *p) {
     p->frequent_days = 7;
@@ -19,12 +20,50 @@ void ncs_prefs_init(NcsPrefs *p) {
     p->sidebar_width = 220;
     p->right_pane_visible = FALSE;
     p->right_pane_width = 300;
+    p->grouping = FALSE;
+    p->favorites = g_ptr_array_new_with_free_func(g_free);
 }
 
 void ncs_prefs_clear(NcsPrefs *p) {
     g_clear_pointer(&p->default_page, g_free);
     g_clear_pointer(&p->view_mode, g_free);
     g_clear_pointer(&p->theme, g_free);
+    if (p->favorites) {
+        g_ptr_array_free(p->favorites, TRUE);
+        p->favorites = NULL;
+    }
+}
+
+gboolean ncs_prefs_is_favorite(const NcsPrefs *p, const char *uuid) {
+    if (!p || !p->favorites || !uuid || !*uuid) {
+        return FALSE;
+    }
+    for (guint i = 0; i < p->favorites->len; i++) {
+        if (strcmp(g_ptr_array_index(p->favorites, i), uuid) == 0) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+void ncs_prefs_set_favorite(NcsPrefs *p, const char *uuid, gboolean favorite) {
+    if (!p || !uuid || !*uuid) {
+        return;
+    }
+    if (!p->favorites) {
+        p->favorites = g_ptr_array_new_with_free_func(g_free);
+    }
+    for (guint i = 0; i < p->favorites->len; i++) {
+        if (strcmp(g_ptr_array_index(p->favorites, i), uuid) == 0) {
+            if (!favorite) {
+                g_ptr_array_remove_index(p->favorites, i);
+            }
+            return;
+        }
+    }
+    if (favorite) {
+        g_ptr_array_add(p->favorites, g_strdup(uuid));
+    }
 }
 
 gboolean ncs_prefs_load(NcsPrefs *p, GError **error) {
@@ -91,6 +130,26 @@ gboolean ncs_prefs_load(NcsPrefs *p, GError **error) {
             p->right_pane_width = 520;
         }
     }
+    if (json_object_has_member(obj, "grouping")) {
+        p->grouping = json_object_get_boolean_member(obj, "grouping");
+    }
+    if (json_object_has_member(obj, "favorites")) {
+        JsonArray *arr = json_object_get_array_member(obj, "favorites");
+        if (arr) {
+            if (!p->favorites) {
+                p->favorites = g_ptr_array_new_with_free_func(g_free);
+            } else {
+                g_ptr_array_set_size(p->favorites, 0);
+            }
+            guint n = json_array_get_length(arr);
+            for (guint i = 0; i < n; i++) {
+                const char *uuid = json_array_get_string_element(arr, i);
+                if (uuid && *uuid) {
+                    g_ptr_array_add(p->favorites, g_strdup(uuid));
+                }
+            }
+        }
+    }
     ok = TRUE;
 
 out:
@@ -127,6 +186,16 @@ gboolean ncs_prefs_save(const NcsPrefs *p, GError **error) {
     json_builder_add_boolean_value(b, p->right_pane_visible);
     json_builder_set_member_name(b, "right_pane_width");
     json_builder_add_int_value(b, p->right_pane_width > 0 ? p->right_pane_width : 300);
+    json_builder_set_member_name(b, "grouping");
+    json_builder_add_boolean_value(b, p->grouping);
+    json_builder_set_member_name(b, "favorites");
+    json_builder_begin_array(b);
+    if (p->favorites) {
+        for (guint i = 0; i < p->favorites->len; i++) {
+            json_builder_add_string_value(b, g_ptr_array_index(p->favorites, i));
+        }
+    }
+    json_builder_end_array(b);
     json_builder_end_object(b);
 
     JsonGenerator *gen = json_generator_new();

@@ -50,6 +50,63 @@ nm-connection-screen (0.1.0) UNRELEASED; urgency=medium
     that stall the label printer.
   * Fix context-menu actions cleared on close; show recently used Wi-Fi even
     without signal, with Connect anyway.
+  * Sort connections by status, recent time, then name.
+  * Hide never-used profiles by default (lighter when shown); Favorites
+    pin and show-all toolbar toggle.
+  * Sidebar Favorites entry; Frequent icon now view-sort-descending;
+    start in Wireless.
+  * Install nmcs bindir alias symlink.
+  * About in content pane; manage selected group in-pane (dialog
+    removed); modern New group dialog (Esc/Enter, icon buttons).
+  * Group stock/upload icons; Ungrouped below named groups; History
+    excludes never-used profiles.
+  * Bridge filter after VPN with Docker/Linux bridge purpose detection.
+  * Hide connections unused for >1 month; fix show-all for stale
+    profiles.
+  * Robot autoconnect badge; context-menu icon attributes; collapsible
+    GROUPS (collapsed by default).
+  * List/inspector bandwidth; fix connecting status use-after-free
+    encoding.
+  * Scanner: AP legend, smooth signal curves, channel band switcher
+    (2.4 / 5 / 6 / 2.4+5 / All).
+  * About: version history and license as centered dialogs.
+  * Use tabler-icons outline SVGs as stock group icons (Depends:
+    tabler-icons).
+  * Richer connection properties for all types; short bridge labels with
+    full details in the inspector.
+  * Fix group rename segfault; in-place rename (Enter) and click icon to
+    change.
+  * Autoconnect badge: amber sync emblem instead of robot.
+  * New group: inline sidebar draft (Enter/Esc); drop modal dialog.
+  * Docker bridge properties list Container instances by name/id.
+  * Fix GtkPopover left parented on destroyed group icon button.
+  * Stock icon picker: full Tabler catalog with keyword search.
+  * Group color (system color dialog); tint connections by highest-
+    priority group; editable priority; click-to-edit group name.
+  * Wired connections use plug-connected icon; compact consecutive
+    autoconnect badge at icon top-right.
+  * Parent context menus to the window; defer group-name commit to avoid
+    gtk_widget_is_ancestor CRITICAL.
+  * Fix tabler fallback icons (wired plug); Tabler refresh autoconnect
+    badge; stack badges top-right; dim mixed group colors for muted
+    rows.
+  * Wired uses tabler network SVG; sharp IconPaintable loading.
+  * Rounded group color swatch with right-click Clear.
+  * Context menu and Groups submenu use SVG icons.
+  * Grouping toggle (default off) hides grouped connections from type
+    views.
+  * Version history parses changelog and reflows wraps; Esc closes text
+    dialogs.
+  * Group color overrides theme (symbolic SVG tint + accent bar).
+  * Grouping toolbar uses arrows-split icon.
+  * Group color swatch is a round-square; HSV/RGB ColorChooser mixer.
+  * Icon-mode group color via higher-specificity CSS; drop accent bar.
+  * Context menu uses explicit SVG rows; groups sorted by priority then
+    name.
+  * Nearby Wi-Fi icons reflect signal strength (wifi-0..wifi).
+  * Theme menu sorted by name with accent chips; Groups RMB submenu.
+  * Group priority as clickable 0–5 stars.
+  * List view Signal and 802.11 columns for Wi-Fi connections.
 
  -- Lenik (谢继雷) <lenik@bodz.net>  Fri, 04 Dec 2026 19:44:11 +0800
 
