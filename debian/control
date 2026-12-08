@@ -13,7 +13,9 @@ Architecture: any
 Depends:
     ${shlibs:Depends},
     ${misc:Depends},
-    cups-client
+    cups-client,
+    tabler-icons,
+    fonts-adobe-sourcesans3
 Description: Touchscreen NetworkManager connection manager
  nm-connection-screen is a GTK4 front-end for NetworkManager aimed at
  touchscreens. It groups connections, tracks usage history and frequent

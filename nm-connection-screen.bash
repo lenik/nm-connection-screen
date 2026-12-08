@@ -11,7 +11,7 @@ _nm-connection-screen()
 	fi
 	case $prev in
 	-g|--group)
-		COMPREPLY=($(compgen -W 'all wireless wifi wired ethernet vpn bluetooth other frequent history ungrouped' -- "$cur"))
+		COMPREPLY=($(compgen -W 'all wireless wifi wired ethernet vpn bridge bluetooth other favorites frequent history ungrouped' -- "$cur"))
 		return
 		;;
 	esac
