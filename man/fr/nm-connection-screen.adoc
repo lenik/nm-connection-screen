@@ -31,7 +31,19 @@ pas les fichiers de connexion NetworkManager.
 == Options
 
 *-f, --fullscreen*::
-  Démarrer la fenêtre en mode plein écran.
+  Démarrer la fenêtre en mode plein écran. Les grandes icônes sont activées
+  automatiquement en plein écran sauf préférence explicite.
+
+*-c, --compact*::
+  Démarrer avec un panneau de menu icônes seules (comme *F1*).
+
+*-l, --large*::
+  Utiliser de plus grandes icônes pour le menu, la barre d'outils et les
+  boutons. La taille des tuiles de connexion se règle séparément avec le zoom
+  (*Ctrl++* / *Ctrl+-* / *Ctrl+0*).
+
+*-1, --once*::
+  Après une activation de connexion réussie, quitter l'application.
 
 *-g, --group*_=_GROUP_::
   Sélectionner un filtre de connexions au démarrage afin de n'afficher que

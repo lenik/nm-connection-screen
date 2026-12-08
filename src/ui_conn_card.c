@@ -357,16 +357,37 @@ GtkWidget *ui_conn_icon_tile(AppState *app, const NcsConnInfo *info, guint uses)
     if (app->selected_uuid && info->uuid && strcmp(app->selected_uuid, info->uuid) == 0) {
         gtk_widget_add_css_class(tile, "ncs-desktop-selected");
     }
-    gtk_widget_set_size_request(tile, 120, -1);
+    double zoom = app_icon_zoom(app);
+    int cell_w = (int)(120.0 * zoom + 0.5);
+    int glyph_px = (int)(48.0 * zoom + 0.5);
+    int badge_px = (int)(12.0 * zoom + 0.5);
+    int title_chars = (int)(12.0 * zoom + 0.5);
+    int detail_chars = (int)(14.0 * zoom + 0.5);
+    if (cell_w < 72) {
+        cell_w = 72;
+    }
+    if (glyph_px < 24) {
+        glyph_px = 24;
+    }
+    if (badge_px < 8) {
+        badge_px = 8;
+    }
+    if (title_chars < 8) {
+        title_chars = 8;
+    }
+    if (detail_chars < 10) {
+        detail_chars = 10;
+    }
+    gtk_widget_set_size_request(tile, cell_w, -1);
 
     GtkWidget *icon = gtk_image_new();
-    gtk_image_set_pixel_size(GTK_IMAGE(icon), 48);
+    gtk_image_set_pixel_size(GTK_IMAGE(icon), glyph_px);
     gtk_widget_add_css_class(icon, "ncs-desktop-glyph");
     ui_set_card_icon(GTK_IMAGE(icon), app, info);
     gtk_widget_set_halign(icon, GTK_ALIGN_CENTER);
 
     gboolean favorite = ncs_prefs_is_favorite(&app->prefs, info->uuid);
-    GtkWidget *glyph = ui_make_icon_with_badges(icon, info->autoconnect, favorite, 12);
+    GtkWidget *glyph = ui_make_icon_with_badges(icon, info->autoconnect, favorite, badge_px);
     gtk_box_append(GTK_BOX(tile), glyph);
 
     GtkWidget *title = gtk_label_new(info->id);
@@ -374,7 +395,7 @@ GtkWidget *ui_conn_icon_tile(AppState *app, const NcsConnInfo *info, guint uses)
     gtk_label_set_justify(GTK_LABEL(title), GTK_JUSTIFY_CENTER);
     gtk_label_set_wrap(GTK_LABEL(title), TRUE);
     gtk_label_set_wrap_mode(GTK_LABEL(title), PANGO_WRAP_WORD_CHAR);
-    gtk_label_set_max_width_chars(GTK_LABEL(title), 12);
+    gtk_label_set_max_width_chars(GTK_LABEL(title), title_chars);
     gtk_label_set_lines(GTK_LABEL(title), 2);
     gtk_label_set_ellipsize(GTK_LABEL(title), PANGO_ELLIPSIZE_END);
     gtk_box_append(GTK_BOX(tile), title);
@@ -384,7 +405,7 @@ GtkWidget *ui_conn_icon_tile(AppState *app, const NcsConnInfo *info, guint uses)
         gtk_label_set_justify(GTK_LABEL(detail), GTK_JUSTIFY_CENTER);
         gtk_label_set_wrap(GTK_LABEL(detail), TRUE);
         gtk_label_set_wrap_mode(GTK_LABEL(detail), PANGO_WRAP_WORD_CHAR);
-        gtk_label_set_max_width_chars(GTK_LABEL(detail), 14);
+        gtk_label_set_max_width_chars(GTK_LABEL(detail), detail_chars);
         gtk_label_set_lines(GTK_LABEL(detail), 2);
         gtk_label_set_ellipsize(GTK_LABEL(detail), PANGO_ELLIPSIZE_END);
         gtk_box_append(GTK_BOX(tile), detail);

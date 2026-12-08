@@ -137,6 +137,19 @@ void app_refresh_scanner(AppState *app) {
     ui_scanner_reload(app);
 }
 
+static void update_zoom_btn_visibility(AppState *app, gboolean on_conn) {
+    gboolean show = on_conn && app->view_mode == NCS_VIEW_ICONS;
+    if (app->zoom_out_btn) {
+        gtk_widget_set_visible(app->zoom_out_btn, show);
+    }
+    if (app->zoom_reset_btn) {
+        gtk_widget_set_visible(app->zoom_reset_btn, show);
+    }
+    if (app->zoom_in_btn) {
+        gtk_widget_set_visible(app->zoom_in_btn, show);
+    }
+}
+
 void app_set_view_mode(AppState *app, NcsViewMode mode) {
     app->view_mode = mode;
     g_free(app->prefs.view_mode);
@@ -150,6 +163,8 @@ void app_set_view_mode(AppState *app, NcsViewMode mode) {
             gtk_widget_remove_css_class(app->view_icons_btn, "ncs-nav-active");
         }
     }
+    const char *page = app->stack ? gtk_stack_get_visible_child_name(app->stack) : NULL;
+    update_zoom_btn_visibility(app, page && strcmp(page, "connections") == 0);
     app_persist_all(app);
     ui_connections_reload(app);
 }
@@ -169,6 +184,7 @@ void app_show_page(AppState *app, const char *page) {
     if (app->grouping_btn) {
         gtk_widget_set_visible(app->grouping_btn, on_conn);
     }
+    update_zoom_btn_visibility(app, on_conn);
     if (on_conn) {
         ncs_nm_backend_request_wifi_scan(app->nm);
         app_refresh_connections(app);
@@ -200,6 +216,9 @@ static void on_nm_activated(NcsNmBackend *backend, const char *uuid, gpointer us
     app_refresh_connections(app);
     app_show_status(app, _("Connected"));
     app_log_line_for(app, uuid, _("Connected"));
+    if (app->once) {
+        app_quit(app);
+    }
 }
 
 static void on_nm_error(NcsNmBackend *backend, const char *message, gpointer user_data) {
@@ -386,6 +405,22 @@ static gboolean on_key_pressed(GtkEventControllerKey *controller, guint keyval, 
         app_window_refresh(app);
         return TRUE;
     }
+    if (keyval == GDK_KEY_F11) {
+        app_window_toggle_fullscreen(app);
+        return TRUE;
+    }
+    if (ctrl && (keyval == GDK_KEY_plus || keyval == GDK_KEY_equal || keyval == GDK_KEY_KP_Add)) {
+        app_icon_zoom_step(app, 1);
+        return TRUE;
+    }
+    if (ctrl && (keyval == GDK_KEY_minus || keyval == GDK_KEY_KP_Subtract)) {
+        app_icon_zoom_step(app, -1);
+        return TRUE;
+    }
+    if (ctrl && (keyval == GDK_KEY_0 || keyval == GDK_KEY_KP_0)) {
+        app_icon_zoom_step(app, 0);
+        return TRUE;
+    }
     if (mods == 0 && (keyval == GDK_KEY_Return || keyval == GDK_KEY_KP_Enter ||
                       keyval == GDK_KEY_space)) {
         /* Don't steal Space/Enter from focused entries or buttons. */
@@ -439,6 +474,8 @@ static void on_activate(GtkApplication *gtk_app, gpointer user_data) {
     app_apply_theme(app, app->prefs.theme);
 
     app_window_build(app);
+    /* Apply -l/--large chrome+font now that the window exists. */
+    app_set_large_icons(app, app->prefs.large_icons, FALSE);
 
     GtkEventController *keys = gtk_event_controller_key_new();
     g_signal_connect(keys, "key-pressed", G_CALLBACK(on_key_pressed), app);
@@ -471,6 +508,7 @@ static void on_activate(GtkApplication *gtk_app, gpointer user_data) {
 int app_run(int argc, char **argv, const AppRunOpts *opts) {
     AppState app = {0};
     app.fullscreen = opts && opts->fullscreen;
+    app.once = opts && opts->once;
     app.sort_column = NCS_SORT_RECENT;
     app.sort_asc = FALSE; /* newest first */
     app.view_mode = NCS_VIEW_ICONS;
@@ -489,6 +527,26 @@ int app_run(int argc, char **argv, const AppRunOpts *opts) {
     g_clear_error(&error);
     ncs_icons_load(&app.icons, &error);
     g_clear_error(&error);
+
+    /* -l is per-run chrome sizing; do not keep a prior sticky prefs value. */
+    if (opts && opts->large_icons) {
+        app.prefs.large_icons = TRUE;
+        app.prefs.large_icons_user = TRUE;
+    } else {
+        app.prefs.large_icons = FALSE;
+        app.prefs.large_icons_user = FALSE;
+    }
+    if (opts && opts->compact) {
+        app.prefs.sidebar_width = app_compact_sidebar_width(&app);
+    } else if (app.prefs.sidebar_width > 0 && app.prefs.sidebar_width < 120) {
+        /* Without -c/--compact, always open the full icon+label menu. */
+        app.prefs.sidebar_width = app_expanded_sidebar_width(&app);
+    } else if (app.prefs.sidebar_width > 0 &&
+               app.prefs.sidebar_width < app_expanded_sidebar_width(&app) &&
+               app.prefs.sidebar_width >= 120) {
+        /* Lift stale widths capped by the old ~12em sash maximum. */
+        app.prefs.sidebar_width = app_expanded_sidebar_width(&app);
+    }
 
     if (opts && opts->group && *opts->group) {
         app.cli_group = ncs_normalize_group_token(opts->group);

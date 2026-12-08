@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: nm-connection-screen 0.1.0\n"
-"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
-"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 21:16+0800\n"
 "PO-Revision-Date: 2026-12-04 20:40+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/nm-connection-screen.c:27
+#: src/nm-connection-screen.c:52
 msgid ""
 "Usage: nm-connection-screen [OPTION]...\n"
 "Touchscreen-friendly NetworkManager connection manager.\n"
@@ -25,416 +25,1115 @@ msgstr ""
 "Uzado: nm-connection-screen [OPCIO]...\n"
 "Konektmastrumilo por NetworkManager, oportuna por tuŝekranoj.\n"
 
-#: src/nm-connection-screen.c:32
+#: src/nm-connection-screen.c:57
 msgid "start in fullscreen mode\n"
 msgstr "lanĉi en tutekrana reĝimo\n"
 
-#: src/nm-connection-screen.c:34
+#: src/nm-connection-screen.c:59
+msgid "start with icon-only menu pane\n"
+msgstr "starti kun nur-piktograma menuparto\n"
+
+#: src/nm-connection-screen.c:61
+msgid "use larger menu and toolbar icons\n"
+msgstr "uzi pli grandajn menuajn kaj ilbretaajn piktogramojn\n"
+
+#: src/nm-connection-screen.c:63
+msgid "connect once, then exit when connected\n"
+msgstr "konekti unufoje, tiam eliri kiam konektita\n"
+
+#: src/nm-connection-screen.c:65
 msgid "show only GROUP at startup\n"
 msgstr "montri nur la grupon GROUP je lanĉo\n"
 
-#: src/nm-connection-screen.c:36
+#: src/nm-connection-screen.c:67
 msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
 msgstr "GROUP povas esti: all, wireless|wifi, wired|ethernet,\n"
 
-#: src/nm-connection-screen.c:38
-msgid "vpn, bluetooth, other, frequent, ungrouped\n"
-msgstr "vpn, bluetooth, other, frequent aŭ ungrouped\n"
+#: src/nm-connection-screen.c:69
+msgid "vpn, bridge, bluetooth, other, favorites, frequent, ungrouped\n"
+msgstr "vpn, bridge, bluetooth, other, favorites, frequent, ungrouped\n"
 
-#: src/nm-connection-screen.c:40
+#: src/nm-connection-screen.c:71
 msgid "repeat for more verbose loggings\n"
 msgstr "ripetu por pli detala protokolado\n"
 
-#: src/nm-connection-screen.c:42
+#: src/nm-connection-screen.c:73
 msgid "show less logging messages\n"
 msgstr "montri malpli da protokolaj mesaĝoj\n"
 
-#: src/nm-connection-screen.c:44
+#: src/nm-connection-screen.c:75
 msgid "display this help and exit\n"
 msgstr "montri ĉi tiun helpon kaj eliri\n"
 
-#: src/nm-connection-screen.c:46
+#: src/nm-connection-screen.c:77
 msgid "output version information and exit\n"
 msgstr "montri informon pri versio kaj eliri\n"
 
-#: src/nm-connection-screen.c:48
-#, c-format
+#: src/nm-connection-screen.c:79
+#, python-format
 msgid "Report bugs to: <%s>\n"
 msgstr "Raportu cimojn al: <%s>\n"
 
-#: src/nm-connection-screen.c:99
-#, c-format
+#: src/nm-connection-screen.c:144
+#, python-format
 msgid "Copyright (C) %d %s\n"
 msgstr "Kopirajto © %d %s\n"
 
-#: src/nm-connection-screen.c:100
+#: src/nm-connection-screen.c:145
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "Permesilo AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/nm-connection-screen.c:102
+#: src/nm-connection-screen.c:147
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "Ĉi tio estas libera programaro: vi rajtas ŝanĝi kaj redistribui ĝin.\n"
 
-#: src/nm-connection-screen.c:104
+#: src/nm-connection-screen.c:149
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "Ĉi tiu projekto kontraŭas ekspluatadon per AI kaj la hegemonion de AI.\n"
 
-#: src/nm-connection-screen.c:105
+#: src/nm-connection-screen.c:150
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "Ĉi tiu projekto rifuzas senpripensajn permesilojn laŭ MIT-stilo kaj politike naivajn permesilojn laŭ BSD-stilo.\n"
 
-#: src/nm-connection-screen.c:108
+#: src/nm-connection-screen.c:153
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "Estas NENIA GARANTIO, laŭ la mezuro permesata de la leĝo.\n"
 
-#: src/app.c:199 src/conn_util.c:109
+#: src/app.c:113
+msgid "Working..."
+msgstr "Laboras…"
+
+#: src/app.c:217 src/app.c:218 src/conn_util.c:125
 msgid "Connected"
 msgstr "Konektita"
 
-#: src/app.c:223
-msgid "Scanning Wi-Fi…"
-msgstr "Serĉante Wi-Fi-retojn…"
+#: src/app.c:229
+#, python-format
+msgid "Connection failed: %s"
+msgstr "Konekto malsukcesis: %s"
 
-#: src/app.c:228
+#: src/app.c:238 src/app.c:240 src/app.c:242
+msgid "Connection failed"
+msgstr "Konekto malsukcesis"
+
+#: src/app.c:289 src/ui_connections.c:123
+msgid "connection"
+msgstr "konekto"
+
+#: src/app.c:291 src/ui_connections.c:433 src/ui_conn_card.c:90
+#, python-format
+msgid "Disconnecting %s..."
+msgstr "Malkonektas %s…"
+
+#: src/app.c:297 src/ui_connections.c:427 src/ui_conn_card.c:96
+#, python-format
+msgid "Connecting to %s..."
+msgstr "Konektas al %s…"
+
+#: src/app_window.c:185
+msgid "Hide unused connections (Ctrl+U)"
+msgstr "Kaŝi neuzatajn (Ctrl+U)"
+
+#: src/app_window.c:188
+msgid "Show unused connections (Ctrl+U)"
+msgstr "Montri neuzatajn (Ctrl+U)"
+
+#: src/app_window.c:199
+msgid "Grouping on — hide grouped from types (Ctrl+G)"
+msgstr "Grupigo ŝaltita — kaŝi grupigitajn en tipoj (Ctrl+G)"
+
+#: src/app_window.c:202
+msgid "Grouping off (Ctrl+G)"
+msgstr "Grupigo malŝaltita (Ctrl+G)"
+
+#: src/app_window.c:287
+msgid "Scanning Wi-Fi..."
+msgstr "Skanas Wi‑Fi…"
+
+#: src/app_window.c:293
 msgid "Connections refreshed"
 msgstr "Konektoj aktualigitaj"
 
-#: src/app.c:378 src/ui_connections.c:1690
+#: src/app_window.c:383 src/ui_dialogs.c:523
 msgid "NM Connection Screen"
 msgstr "NM-Konekta Ekrano"
 
-#: src/app.c:396
+#: src/app_window.c:425
 msgid "NM Connection"
 msgstr "NM-Konektoj"
 
-#: src/app.c:429 src/ui_connections.c:1495
-msgid "Refresh"
-msgstr "Aktualigi"
+#: src/app_window.c:451
+msgid "Style (Ctrl+,)"
+msgstr "Stilo (Ctrl+,)"
 
-#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
-msgid "Settings"
-msgstr "Agordoj"
+#: src/app_window.c:455
+msgid "Shortcuts (Ctrl+/)"
+msgstr "Ŝparvojoj (Ctrl+/)"
 
-#: src/app.c:436 src/ui_connections.c:1675
-msgid "About"
-msgstr "Pri"
+#: src/app_window.c:458
+msgid "Exit (Ctrl+Q)"
+msgstr "Eliro (Ctrl+Q)"
 
-#: src/app.c:446
-msgid "Menu"
-msgstr "Menuo"
+#: src/app_window.c:486
+msgid "Zoom out (Ctrl+-)"
+msgstr "Malgrandigi (Ctrl+-)"
 
-#: src/app.c:453
-msgid "Icons"
-msgstr "Piktogramoj"
+#: src/app_window.c:487
+msgid "Reset zoom (Ctrl+0)"
+msgstr "Restarigi zomon (Ctrl+0)"
 
-#: src/app.c:454
-msgid "List"
-msgstr "Listo"
+#: src/app_window.c:488
+msgid "Zoom in (Ctrl++)"
+msgstr "Grandigi (Ctrl++)"
 
-#: src/app.c:481
-msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
-msgstr "Ctrl+Q Eliri · F1 Fulmoklavoj · Ctrl+, Agordoj · Ctrl+1 Piktogramoj · Ctrl+2 Listo · Ctrl+S Serĉi · F5 Aktualigi"
+#: src/app_window.c:498
+msgid "Properties pane (F2)"
+msgstr "Atributa panelo (F2)"
 
-#: src/conn_util.c:111
+#: src/app_window.c:501
+msgid "Show unused connections"
+msgstr "Montri neuzatajn konektojn"
+
+#: src/app_window.c:505
+msgid "Grouping off"
+msgstr "Grupigo malŝaltita"
+
+#: src/app_window.c:512
+msgid "Icons (Ctrl+1)"
+msgstr "Piktogramoj (Ctrl+1)"
+
+#: src/app_window.c:513
+msgid "List (Ctrl+2)"
+msgstr "Listo (Ctrl+2)"
+
+#: src/app_window.c:521
+msgid "Refresh (F5)"
+msgstr "Aktualigi (F5)"
+
+#: src/conn_util.c:127
 msgid "Connecting"
 msgstr "Konektante"
 
-#: src/conn_util.c:113
+#: src/conn_util.c:129
 msgid "Disconnecting"
 msgstr "Malkonektante"
 
-#: src/conn_util.c:115
+#: src/conn_util.c:131
 msgid "Disconnected"
 msgstr "Malkonektita"
 
-#: src/conn_util.c:117
+#: src/conn_util.c:133
 msgid "Unknown"
 msgstr "Nekonata"
 
-#: src/ui_connections.c:113
-msgid "Disconnecting…"
-msgstr "Malkonektante…"
-
-#: src/ui_connections.c:116
-msgid "Connecting…"
-msgstr "Konektante…"
-
-#: src/ui_connections.c:214
-msgid "never"
-msgstr "neniam"
-
-#: src/ui_connections.c:217 src/ui_connections.c:221
-msgid "just now"
-msgstr "ĵus nun"
-
-#: src/ui_connections.c:224
-#, c-format
-msgid "%llum ago"
-msgstr "antaŭ %llu min"
-
-#: src/ui_connections.c:227
-#, c-format
-msgid "%lluh ago"
-msgstr "antaŭ %llu h"
-
-#: src/ui_connections.c:229
-#, c-format
-msgid "%llud ago"
-msgstr "antaŭ %llu t"
-
-#: src/ui_connections.c:289
-msgid "Removed from group"
-msgstr "Forigita el la grupo"
-
-#: src/ui_connections.c:292
-msgid "Added to group"
-msgstr "Aldonita al la grupo"
-
-#: src/ui_connections.c:327
-msgid "Group created"
-msgstr "Grupo kreita"
-
-#: src/ui_connections.c:334
-msgid "New group"
-msgstr "Nova grupo"
-
-#: src/ui_connections.c:344
-msgid "Group name"
-msgstr "Nomo de grupo"
-
-#: src/ui_connections.c:348
-msgid "Cancel"
-msgstr "Nuligi"
-
-#: src/ui_connections.c:349
-msgid "Create & add"
-msgstr "Krei kaj aldoni"
-
-#: src/ui_connections.c:411
-msgid "Disconnect"
-msgstr "Malkonekti"
-
-#: src/ui_connections.c:411
-msgid "Connect"
-msgstr "Konekti"
-
-#: src/ui_connections.c:413
-msgid "Details…"
-msgstr "Detaloj…"
-
-#: src/ui_connections.c:420
-msgid "No groups yet"
-msgstr "Ankoraŭ neniu grupo"
-
-#: src/ui_connections.c:435 src/ui_connections.c:1272
-msgid "Groups"
-msgstr "Grupoj"
-
-#: src/ui_connections.c:447
-msgid "Add to new group…"
-msgstr "Aldoni al nova grupo…"
-
-#: src/ui_connections.c:512 src/ui_connections.c:738
-msgid "Autoconnect"
-msgstr "Aŭtomata konekto"
-
-#: src/ui_connections.c:977
-msgid "CONNECTIONS"
-msgstr "KONEKTOJ"
-
-#: src/ui_connections.c:979
-msgid "All"
-msgstr "Ĉiuj"
-
-#: src/ui_connections.c:982
-msgid "Wireless"
-msgstr "Sendrataj"
-
-#: src/ui_connections.c:985
-msgid "Wired"
-msgstr "Drataj"
-
-#: src/ui_connections.c:988
-msgid "VPN"
-msgstr "VPN-konektoj"
-
-#: src/ui_connections.c:991
-msgid "Bluetooth"
-msgstr "Bludento"
-
-#: src/ui_connections.c:994
-msgid "Other system"
-msgstr "Aliaj"
-
-#: src/ui_connections.c:997
-msgid "SMART"
-msgstr "INTELIGENTAJ"
-
-#: src/ui_connections.c:999 src/ui_connections.c:1493
-msgid "Frequent"
-msgstr "Oftaj"
-
-#: src/ui_connections.c:1002 src/ui_connections.c:1494
-msgid "History"
-msgstr "Historio"
-
-#: src/ui_connections.c:1005
-msgid "Ungrouped"
-msgstr "Sengrupaj"
-
-#: src/ui_connections.c:1008
-msgid "GROUPS"
-msgstr "GRUPOJ"
-
-#: src/ui_connections.c:1019 src/ui_connections.c:1024
-msgid "Manage groups…"
-msgstr "Administri grupojn…"
-
-#: src/ui_connections.c:1032 src/ui_scanner.c:310
-msgid "Wi-Fi Scan"
-msgstr "Wi-Fi-serĉo"
-
-#: src/ui_connections.c:1076
-#, c-format
-msgid "%u connections"
-msgstr "%u konektoj"
-
-#: src/ui_connections.c:1120
-msgid "Name"
-msgstr "Nomo"
-
-#: src/ui_connections.c:1121
-msgid "Type"
-msgstr "Tipo"
-
-#: src/ui_connections.c:1122
-msgid "State"
-msgstr "Stato"
-
-#: src/ui_connections.c:1123
-msgid "Recent"
-msgstr "Lastatempe"
-
-#: src/ui_connections.c:1124
-msgid "Uses"
-msgstr "Uzoj"
-
-#: src/ui_connections.c:1189
-msgid "Icon updated"
-msgstr "Piktogramo ĝisdatigita"
-
-#: src/ui_connections.c:1207
-msgid "Icon reset"
-msgstr "Piktogramo restarigita"
-
-#: src/ui_connections.c:1264
-msgid "Custom icon…"
-msgstr "Propra piktogramo…"
-
-#: src/ui_connections.c:1265
-msgid "Reset icon"
-msgstr "Restarigi piktogramon"
-
-#: src/ui_connections.c:1287
-msgid "No groups yet — use Manage groups."
-msgstr "Ankoraŭ neniu grupo — uzu “Administri grupojn”."
-
-#: src/ui_connections.c:1291 src/ui_connections.c:1457
-#: src/ui_connections.c:1512 src/ui_connections.c:1556
-#: src/ui_connections.c:1618 src/ui_connections.c:1730
-msgid "Close"
-msgstr "Fermi"
-
-#: src/ui_connections.c:1363
-msgid "Theme updated"
-msgstr "Etoso ĝisdatigita"
-
-#: src/ui_connections.c:1373 src/ui_connections.c:1603
-msgid "Appearance / Style"
-msgstr "Aspekto / Stilo"
-
-#: src/ui_connections.c:1384
-msgid "Choose a color style"
-msgstr "Elektu kolorstilon"
-
-#: src/ui_connections.c:1391
-msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
-msgstr "La etosoj kongruas kun tiuj de observer: light, dark, innocent, maiden, girl, morandi…"
-
-#: src/ui_connections.c:1469 src/ui_connections.c:1612
-msgid "Keyboard shortcuts"
-msgstr "Klavkombinoj"
-
-#: src/ui_connections.c:1480
-msgid "Shortcuts"
-msgstr "Fulmoklavoj"
-
-#: src/ui_connections.c:1486
-msgid "Quit"
-msgstr "Eliri"
-
-#: src/ui_connections.c:1487
-msgid "This shortcuts window"
-msgstr "Ĉi tiu fenestro de fulmoklavoj"
-
-#: src/ui_connections.c:1488
-msgid "Style / appearance"
-msgstr "Stilo / aspekto"
-
-#: src/ui_connections.c:1489
-msgid "Icons view"
-msgstr "Piktograma vido"
-
-#: src/ui_connections.c:1490
-msgid "List view"
-msgstr "Lista vido"
-
-#: src/ui_connections.c:1491
-msgid "Wi-Fi scanner"
-msgstr "Wi-Fi-skanilo"
-
-#: src/ui_connections.c:1492
-msgid "Wireless filter"
-msgstr "Sendrata filtrilo"
-
-#: src/ui_connections.c:1527
-msgid "Manage groups"
-msgstr "Administri grupojn"
-
-#: src/ui_connections.c:1545
-msgid "New group name"
-msgstr "Nomo de nova grupo"
-
-#: src/ui_connections.c:1547
-msgid "Add"
-msgstr "Aldoni"
-
-#: src/ui_connections.c:1548
-msgid "Delete last"
-msgstr "Forigi la lastan"
-
-#: src/ui_connections.c:1695
-#, c-format
-msgid "Version %s"
-msgstr "Versio %s"
-
-#: src/ui_connections.c:1702
-#, c-format
-msgid "Author: %s <%s>"
-msgstr "Aŭtoro: %s <%s>"
-
-#: src/ui_connections.c:1708
-msgid "License: AGPL-3.0-or-later"
-msgstr "Permesilo: AGPL-3.0-or-later"
-
-#: src/ui_connections.c:1713
-msgid "Version history"
-msgstr "Historio de versioj"
-
-#: src/ui_scanner.c:324
+#: src/conn_props.c:71
+#, python-format
+msgid "%s address"
+msgstr "%s-adreso"
+
+#: src/conn_props.c:77 src/conn_props.c:124
+#, python-format
+msgid "%s gateway"
+msgstr "%s-kluzo"
+
+#: src/conn_props.c:84 src/conn_props.c:137
+#, python-format
+msgid "%s DNS"
+msgstr "%s DNS"
+
+#: src/conn_props.c:91
+#, python-format
+msgid "%s domains"
+msgstr "%s-domajnoj"
+
+#: src/conn_props.c:103
+#, python-format
+msgid "%s method"
+msgstr "%s-metodo"
+
+#: src/conn_props.c:118
+#, python-format
+msgid "%s static"
+msgstr "%s statika"
+
+#: src/conn_props.c:204
+msgid "Firewall zone"
+msgstr "Fajroŝirma zono"
+
+#: src/conn_props.c:208 src/conn_props.c:210
+msgid "Metered"
+msgstr "Mezurita"
+
+#: src/conn_props.c:208 src/conn_props.c:301 src/ui_inspector.c:248
+msgid "Yes"
+msgstr "Jes"
+
+#: src/conn_props.c:210 src/conn_props.c:301 src/ui_inspector.c:248
+msgid "No"
+msgstr "Ne"
+
+#: src/conn_props.c:214
+msgid "Controller"
+msgstr "Stirilo"
+
+#: src/conn_props.c:218
+msgid "Port type"
+msgstr "Pordotipo"
+
+#: src/conn_props.c:226 src/conn_props.c:254
+msgid "MAC"
+msgstr "MAC"
+
+#: src/conn_props.c:230 src/conn_props.c:250
+msgid "MTU"
+msgstr "MTU"
+
+#: src/conn_props.c:238
+msgid "Wi-Fi mode"
+msgstr "Wi‑Fi-reĝimo"
+
+#: src/conn_props.c:242
+#, fuzzy
+msgid "BSSID"
+msgstr "SSID"
+
+#: src/conn_props.c:246
+msgid "Band"
+msgstr "Oftecbendo"
+
+#: src/conn_props.c:262
+msgid "Security"
+msgstr "Sekureco"
+
+#: src/conn_props.c:270
+msgid "VPN service"
+msgstr "VPN-servo"
+
+#: src/conn_props.c:274
+msgid "VPN user"
+msgstr "VPN-uzanto"
+
+#: src/conn_props.c:286
+msgid "Tunnel mode"
+msgstr "Tunela reĝimo"
+
+#: src/conn_props.c:290
+msgid "Tunnel local"
+msgstr "Loka tunelo"
+
+#: src/conn_props.c:294
+msgid "Tunnel remote"
+msgstr "Fora tunelo"
+
+#: src/conn_props.c:301
+msgid "STP"
+msgstr "STP"
+
+#: src/conn_props.c:302 src/bridge_util.c:393
+msgid "Forward delay"
+msgstr "Plusenda prokrasto"
+
+#: src/conn_props.c:304 src/bridge_util.c:398
+msgid "Hello time"
+msgstr "Hello-tempo"
+
+#: src/conn_props.c:306 src/bridge_util.c:403
+msgid "Max age"
+msgstr "Maks. aĝo"
+
+#: src/conn_props.c:308 src/ui_group_editor.c:462
+msgid "Priority"
+msgstr "Prioritato"
+
+#: src/conn_props.c:316
+msgid "Bond mode"
+msgstr "Kunliga reĝimo"
+
+#: src/conn_props.c:322
+msgid "VLAN id"
+msgstr "VLAN-ID"
+
+#: src/conn_props.c:325
+msgid "VLAN parent"
+msgstr "VLAN-gepatro"
+
+#: src/conn_props.c:332
+msgid "WireGuard peers"
+msgstr "WireGuard-samuloj"
+
+#: src/conn_props.c:336
+msgid "Listen port"
+msgstr "Aŭskulta pordo"
+
+#: src/conn_props.c:346
+msgid "Driver"
+msgstr "Pelilo"
+
+#: src/conn_props.c:350
+msgid "Hardware"
+msgstr "Aparatara adreso"
+
+#: src/conn_props.c:354
+msgid "Device MTU"
+msgstr "Aparata MTU"
+
+#: src/conn_props.c:360
+msgid "Active BSSID"
+msgstr "Aktiva BSSID"
+
+#: src/conn_props.c:363
+msgid "Frequency"
+msgstr "Ofteco"
+
+#: src/conn_props.c:365 src/ui_conn_list.c:502 src/ui_scanner.c:224
 msgid "Signal"
 msgstr "Signalo"
 
-#: src/ui_scanner.c:331
+#: src/conn_props.c:372
+msgid "Link speed"
+msgstr "Liga-rapideco"
+
+#: src/bridge_util.c:182 src/bridge_util.c:303
+msgid "Docker default"
+msgstr "Docker-defaŭlto"
+
+#: src/bridge_util.c:185
+#, python-format
+msgid "Docker · %s"
+msgstr "Docker · %s"
+
+#: src/bridge_util.c:188
+msgid "Container bridge"
+msgstr "Ujujponto"
+
+#: src/bridge_util.c:191 src/bridge_util.c:244 src/bridge_util.c:307
+msgid "Linux bridge"
+msgstr "Linux-ponto"
+
+#: src/bridge_util.c:238
+msgid "Docker default bridge"
+msgstr "Docker-defaŭlta ponto"
+
+#: src/bridge_util.c:240
+#, python-format
+msgid "Docker network “%s”"
+msgstr "Docker-reto “%s”"
+
+#: src/bridge_util.c:242
+msgid "Container / Docker bridge"
+msgstr "Ujujo / Docker-ponto"
+
+#: src/bridge_util.c:254
+#, python-format
+msgid "%s · %u port: %s"
+msgid_plural "%s · %u ports: %s"
+msgstr[0] "%s · %u pordo: %s"
+msgstr[1] "%s · %u pordoj: %s"
+
+#: src/bridge_util.c:260
+#, python-format
+msgid "%s · no ports"
+msgstr "%s · neniuj pordetoj"
+
+#: src/bridge_util.c:297 src/ui_conn_list.c:497 src/ui_inspector.c:237
+msgid "Scope"
+msgstr "Amplekso"
+
+#: src/bridge_util.c:303 src/bridge_util.c:305 src/bridge_util.c:307
+msgid "Bridge kind"
+msgstr "Pontospeco"
+
+#: src/bridge_util.c:305 src/bridge_util.c:312
+msgid "Docker network"
+msgstr "Docker-reto"
+
+#: src/bridge_util.c:315
+msgid "Network ID"
+msgstr "Reta ID"
+
+#: src/bridge_util.c:354
+#, python-format
+msgid "Container “%s”"
+msgstr "Ujo “%s”"
+
+#: src/bridge_util.c:358
+#, python-format
+msgid "Container %s"
+msgstr "Ujo %s"
+
+#: src/bridge_util.c:361
+msgid "Docker instance"
+msgstr "Docker-ekzemplo"
+
+#: src/bridge_util.c:376 src/bridge_util.c:379
+msgid "Ports"
+msgstr "Pordetoj"
+
+#: src/bridge_util.c:376
+msgid "none attached"
+msgstr "neniu alligita"
+
+#: src/bridge_util.c:387
+msgid "STP (sys)"
+msgstr "STP (sis)"
+
+#: src/bridge_util.c:388
+msgid "enabled"
+msgstr "ŝaltita"
+
+#: src/bridge_util.c:388
+msgid "disabled"
+msgstr "malŝaltita"
+
+#: src/label_print.c:343
+#, python-format
+msgid "SSID: %s"
+msgstr "Reta nomo (SSID): %s"
+
+#: src/label_print.c:350
+#, python-format
+msgid "Password: %s"
+msgstr "Pasvorto: %s"
+
+#: src/ui_connections.c:114
+msgid "No signal — Connect anyway uses the saved profile"
+msgstr "Neniu signalo — Konekti tamen uzas konservitan profilon"
+
+#: src/ui_connections.c:130
+msgid "never"
+msgstr "neniam"
+
+#: src/ui_connections.c:133 src/ui_connections.c:137
+msgid "moment ago"
+msgstr "ĵus"
+
+#: src/ui_connections.c:140
+msgid "%llu min ago"
+msgstr "antaŭ %llu min"
+
+#: src/ui_connections.c:143
+msgid "%llu h ago"
+msgstr "antaŭ %llu h"
+
+#: src/ui_connections.c:145
+msgid "%llu d ago"
+msgstr "antaŭ %llu t"
+
+#: src/ui_connections.c:438
+#, python-format
+msgid "%u connections"
+msgstr "%u konektoj"
+
+#: src/ui_conn_card.c:157
+#, python-format
+msgid "Selected: %s"
+msgstr "Elektita: %s"
+
+#: src/ui_conn_card.c:281 src/ui_inspector.c:247
+msgid "Autoconnect"
+msgstr "Aŭtomata konekto"
+
+#: src/ui_conn_card.c:290
+msgid "Favorite"
+msgstr "Favorato"
+
+#: src/ui_conn_list.c:253
+msgid "Drag to resize column"
+msgstr "Trenu por ŝanĝi kolumnlarĝon"
+
+#: src/ui_conn_list.c:492
+msgid "Name"
+msgstr "Nomo"
+
+#: src/ui_conn_list.c:494 src/ui_inspector.c:235
+msgid "Type"
+msgstr "Tipo"
+
+#: src/ui_conn_list.c:500 src/ui_inspector.c:239
+msgid "State"
+msgstr "Stato"
+
+#: src/ui_conn_list.c:506
+msgid "802.11"
+msgstr "802.11"
+
+#: src/ui_conn_list.c:510 src/ui_inspector.c:251
+msgid "Bandwidth"
+msgstr "Bendolarĝo"
+
+#: src/ui_conn_list.c:513 src/ui_inspector.c:263
+msgid "Recent"
+msgstr "Lastatempe"
+
+#: src/ui_conn_list.c:516 src/ui_inspector.c:259
+msgid "Uses"
+msgstr "Uzoj"
+
+#: src/ui_conn_menu.c:136
+msgid "Removed from group"
+msgstr "Forigita el la grupo"
+
+#: src/ui_conn_menu.c:139
+msgid "Added to group"
+msgstr "Aldonita al la grupo"
+
+#: src/ui_conn_menu.c:167 src/ui_inspector.c:90
+msgid "Icon reset"
+msgstr "Piktogramo restarigita"
+
+#: src/ui_conn_menu.c:181
+msgid "Added to favorites"
+msgstr "Aldonita al favoratoj"
+
+#: src/ui_conn_menu.c:181
+msgid "Removed from favorites"
+msgstr "Forigita el favoratoj"
+
+#: src/ui_conn_menu.c:247
+msgid "Connect"
+msgstr "Konekti"
+
+#: src/ui_conn_menu.c:249
+msgid "Disconnect"
+msgstr "Malkonekti"
+
+#: src/ui_conn_menu.c:251
+msgid "Connect anyway"
+msgstr "Konekti tamen"
+
+#: src/ui_conn_menu.c:263
+msgid "Details…"
+msgstr "Detaloj…"
+
+#: src/ui_conn_menu.c:268
+msgid "Show QR code"
+msgstr "Montri QR-kodon"
+
+#: src/ui_conn_menu.c:271
+msgid "Remove from favorites"
+msgstr "Forigi el favoratoj"
+
+#: src/ui_conn_menu.c:271
+msgid "Add to favorites"
+msgstr "Aldoni al favoratoj"
+
+#: src/ui_conn_menu.c:275
+msgid "Set icon…"
+msgstr "Agordi piktogramon…"
+
+#: src/ui_conn_menu.c:277 src/ui_inspector.c:149
+msgid "Reset icon"
+msgstr "Restarigi piktogramon"
+
+#: src/ui_conn_menu.c:290 src/ui_inspector.c:156 src/ui_sidebar.c:269
+msgid "Groups"
+msgstr "Grupoj"
+
+#: src/ui_conn_menu.c:303
+msgid "No groups yet"
+msgstr "Ankoraŭ neniu grupo"
+
+#: src/ui_conn_menu.c:332
+msgid "Add to new group…"
+msgstr "Aldoni al nova grupo…"
+
+#: src/ui_dialogs.c:54 src/ui_dialogs.c:191
+msgid "Keyboard shortcuts"
+msgstr "Klavkombinoj"
+
+#: src/ui_dialogs.c:65
+msgid "Shortcuts"
+msgstr "Fulmoklavoj"
+
+#: src/ui_dialogs.c:71
+msgid "Quit"
+msgstr "Eliri"
+
+#: src/ui_dialogs.c:72
+msgid "Refresh"
+msgstr "Aktualigi"
+
+#: src/ui_dialogs.c:73
+msgid "Toggle fullscreen"
+msgstr "Baskuli plenekranon"
+
+#: src/ui_dialogs.c:74
+msgid "Zoom icon view in"
+msgstr "Grandigi piktogramvidon"
+
+#: src/ui_dialogs.c:75
+msgid "Zoom icon view out"
+msgstr "Malgrandigi piktogramvidon"
+
+#: src/ui_dialogs.c:76
+msgid "Reset icon zoom"
+msgstr "Restarigi piktogramzomon"
+
+#: src/ui_dialogs.c:77
+msgid "This shortcuts window"
+msgstr "Ĉi tiu fenestro de fulmoklavoj"
+
+#: src/ui_dialogs.c:78
+msgid "Style list"
+msgstr "Stila listo"
+
+#: src/ui_dialogs.c:79
+msgid "Toggle menu labels"
+msgstr "Baskuli menuetikedojn"
+
+#: src/ui_dialogs.c:80
+msgid "Toggle properties pane"
+msgstr "Baskuli atributan panelon"
+
+#: src/ui_dialogs.c:81 src/ui_dialogs.c:499 src/ui_sidebar.c:406
+msgid "About"
+msgstr "Pri"
+
+#: src/ui_dialogs.c:82
+msgid "Icons view"
+msgstr "Piktograma vido"
+
+#: src/ui_dialogs.c:83
+msgid "List view"
+msgstr "Lista vido"
+
+#: src/ui_dialogs.c:84
+msgid "Wi-Fi scanner"
+msgstr "Wi-Fi-skanilo"
+
+#: src/ui_dialogs.c:85 src/ui_sidebar.c:310
+msgid "Wireless"
+msgstr "Sendrataj"
+
+#: src/ui_dialogs.c:86 src/ui_sidebar.c:313
+msgid "Wired"
+msgstr "Drataj"
+
+#: src/ui_dialogs.c:87 src/ui_sidebar.c:316
+msgid "VPN"
+msgstr "VPN-konektoj"
+
+#: src/ui_dialogs.c:88 src/ui_sidebar.c:319
+msgid "Bridge"
+msgstr "Ponto"
+
+#: src/ui_dialogs.c:89 src/ui_sidebar.c:322
+msgid "Bluetooth"
+msgstr "Bludento"
+
+#: src/ui_dialogs.c:90 src/ui_sidebar.c:325
+msgid "Other system"
+msgstr "Aliaj"
+
+#: src/ui_dialogs.c:91
+msgid "All connections"
+msgstr "Ĉiuj konektoj"
+
+#: src/ui_dialogs.c:92 src/ui_sidebar.c:330
+msgid "Favorites"
+msgstr "Favoratoj"
+
+#: src/ui_dialogs.c:93 src/ui_sidebar.c:333
+msgid "Frequent"
+msgstr "Oftaj"
+
+#: src/ui_dialogs.c:94 src/ui_sidebar.c:336
+msgid "History"
+msgstr "Historio"
+
+#: src/ui_dialogs.c:95
+msgid "Toggle show unused"
+msgstr "Baskuli montron de neuzataj"
+
+#: src/ui_dialogs.c:96
+msgid "Toggle grouping"
+msgstr "Baskuli grupigon"
+
+#: src/ui_dialogs.c:97
+msgid "Connect / disconnect selected"
+msgstr "Konekti / malkonekti elektiton"
+
+#: src/ui_dialogs.c:98
+msgid "Clear selection"
+msgstr "Viŝi elekton"
+
+#: src/ui_dialogs.c:129 src/ui_dialogs.c:197 src/ui_dialogs.c:462
+#: src/ui_inspector.c:175 src/ui_wifi_qr.c:214 src/ui_wifi_qr.c:252
+msgid "Close"
+msgstr "Fermi"
+
+#: src/ui_dialogs.c:164 src/ui_dialogs.c:174
+msgid "Settings"
+msgstr "Agordoj"
+
+#: src/ui_dialogs.c:182
+msgid "Appearance / Style"
+msgstr "Aspekto / Stilo"
+
+#: src/ui_dialogs.c:372
+msgid "AGPL-3.0-or-later — see LICENSE in the package documentation."
+msgstr "AGPL-3.0-or-later — vidu LICENSE en la pakaĵa dokumentaro."
+
+#: src/ui_dialogs.c:483
+msgid "Version history"
+msgstr "Historio de versioj"
+
+#: src/ui_dialogs.c:491
+msgid "License"
+msgstr "Permesilo"
+
+#: src/ui_dialogs.c:528
+#, python-format
+msgid "Version %s"
+msgstr "Versio %s"
+
+#: src/ui_dialogs.c:535
+#, python-format
+msgid "Author: %s <%s>"
+msgstr "Aŭtoro: %s <%s>"
+
+#: src/ui_dialogs.c:541
+msgid "Command alias: nmcs"
+msgstr "Komanda-alinomo: nmcs"
+
+#: src/ui_dialogs.c:549
+msgid "Version history…"
+msgstr "Versia historio…"
+
+#: src/ui_dialogs.c:550
+msgid "License…"
+msgstr "Permesilo…"
+
+#: src/ui_group_editor.c:72
+msgid "Group renamed"
+msgstr "Grupo alinomita"
+
+#: src/ui_group_editor.c:161
+msgid "Priority (more stars = higher; click to change)"
+msgstr "Prioritato (pli da steloj = pli alta; klaku por ŝanĝi)"
+
+#: src/ui_group_editor.c:210
+msgid "Group color updated"
+msgstr "Grupo-koloro ĝisdatigita"
+
+#: src/ui_group_editor.c:235
+msgid "Group color"
+msgstr "Grupo-koloro"
+
+#: src/ui_group_editor.c:322
+msgid "Clear"
+msgstr "Viŝi"
+
+#: src/ui_group_editor.c:366
+msgid "Group deleted"
+msgstr "Grupo forigita"
+
+#: src/ui_group_editor.c:405
+msgid "Change icon"
+msgstr "Ŝanĝi piktogramon"
+
+#: src/ui_group_editor.c:423
+msgid "Group color (right-click to clear)"
+msgstr "Grupo-koloro (dekstra klako por viŝi)"
+
+#: src/ui_group_editor.c:447
+msgid "Click to rename"
+msgstr "Klaku por alinomigi"
+
+#: src/ui_group_editor.c:454
+#, python-format
+msgid "%u member"
+msgid_plural "%u members"
+msgstr[0] "%u membro"
+msgstr[1] "%u membroj"
+
+#: src/ui_group_editor.c:472
+msgid "Delete group"
+msgstr "Forigi grupon"
+
+#: src/ui_group_icons.c:42 src/ui_group_icons.c:70
+msgid "Group icon updated"
+msgstr "Grupo-piktogramo ĝisdatigita"
+
+#: src/ui_group_icons.c:83
+msgid "Choose group icon"
+msgstr "Elekti grupo-piktogramon"
+
+#: src/ui_group_icons.c:147
+#, python-format
+msgid "Showing %u of %u — type to filter"
+msgstr "Montras %u el %u — tajpu por filtri"
+
+#: src/ui_group_icons.c:210
+msgid "Search icons (wifi, server, …)"
+msgstr "Serĉi piktogramojn (wifi, server, …)"
+
+#: src/ui_group_icons.c:233
+msgid "Upload…"
+msgstr "Alŝuti…"
+
+#: src/ui_group_icons.c:234
+msgid "Reset"
+msgstr "Restarigi"
+
+#: src/ui_inspector.c:46
+msgid "Icon updated"
+msgstr "Piktogramo ĝisdatigita"
+
+#: src/ui_inspector.c:56
+msgid "Choose connection icon"
+msgstr "Elekti konektan piktogramon"
+
+#: src/ui_inspector.c:148
+msgid "Custom icon…"
+msgstr "Propra piktogramo…"
+
+#: src/ui_inspector.c:171
+msgid "No groups yet — use New group… in the sidebar."
+msgstr "Ankoraŭ neniuj grupoj — uzu \"Nova grupo…\" en la flanka breto."
+
+#: src/ui_inspector.c:220
+msgid "Select a connection"
+msgstr "Elektu konekton"
+
+#: src/ui_inspector.c:229
+msgid "Connection"
+msgstr "Konekto"
+
+#: src/ui_inspector.c:240
+msgid "UUID"
+msgstr "UUID"
+
+#: src/ui_inspector.c:242
+msgid "Interface"
+msgstr "Interfaco"
+
+#: src/ui_inspector.c:245
+msgid "SSID"
+msgstr "SSID"
+
+#: src/ui_inspector.c:258
+#, python-format
+msgid "%u in last %u days"
+msgstr "%u en lastaj %u tagoj"
+
+#: src/ui_inspector.c:270 src/ui_inspector.c:274
+msgid "Purpose"
+msgstr "Celo"
+
+#: src/ui_inspector.c:331
+msgid "Properties"
+msgstr "Atributoj"
+
+#: src/ui_inspector.c:361
+msgid "Log"
+msgstr "Protokolo"
+
+#: src/ui_inspector.c:373
+msgid "Time"
+msgstr "Tempo"
+
+#: src/ui_inspector.c:376
+msgid "Event"
+msgstr "Evento"
+
+#: src/ui_sidebar.c:46
+msgid "Group created"
+msgstr "Grupo kreita"
+
+#: src/ui_sidebar.c:279
+msgid "GROUPS"
+msgstr "GRUPOJ"
+
+#: src/ui_sidebar.c:286
+msgid "Collapse groups"
+msgstr "Maletendi grupojn"
+
+#: src/ui_sidebar.c:287
+msgid "Expand groups"
+msgstr "Etendi grupojn"
+
+#: src/ui_sidebar.c:305
+msgid "CONNECTIONS"
+msgstr "KONEKTOJ"
+
+#: src/ui_sidebar.c:307 src/ui_scanner.c:258
+msgid "All"
+msgstr "Ĉiuj"
+
+#: src/ui_sidebar.c:328
+msgid "SMART"
+msgstr "INTELIGENTAJ"
+
+#: src/ui_sidebar.c:350
+msgid "Ungrouped"
+msgstr "Sengrupaj"
+
+#: src/ui_sidebar.c:362
+msgid "Group name"
+msgstr "Nomo de grupo"
+
+#: src/ui_sidebar.c:365
+msgid "Enter to create · Esc to cancel"
+msgstr "Enigu por krei · Eskapo por nuligi"
+
+#: src/ui_sidebar.c:382 src/ui_sidebar.c:387
+msgid "New group…"
+msgstr "Nova grupo…"
+
+#: src/ui_sidebar.c:401 src/ui_scanner.c:209
+msgid "Wi-Fi Scan"
+msgstr "Wi-Fi-serĉo"
+
+#: src/ui_style_menu.c:240
+msgid "Theme updated"
+msgstr "Etoso ĝisdatigita"
+
+#: src/ui_style_menu.c:392
+msgid "Minor (light)"
+msgstr "Minor (hela)"
+
+#: src/ui_style_menu.c:394
+msgid "Minor (dark)"
+msgstr "Minor (malhela)"
+
+#: src/ui_style_menu.c:397
+msgid "Vibe (light)"
+msgstr "Vibe (hela)"
+
+#: src/ui_style_menu.c:400
+msgid "Vibe (dark)"
+msgstr "Vibe (malhela)"
+
+#: src/ui_style_menu.c:402
+msgid "Country (light)"
+msgstr "Country (hela)"
+
+#: src/ui_style_menu.c:404
+msgid "Country (dark)"
+msgstr "Country (malhela)"
+
+#: src/ui_wifi_qr.c:59 src/ui_wifi_qr.c:71
+msgid "Printing unavailable"
+msgstr "Presado nedisponebla"
+
+#: src/ui_wifi_qr.c:72
+msgid "CUPS client tools were not found. Install the cups-client package to print Wi-Fi QR labels."
+msgstr "CUPS-klientaj iloj ne trovitaj. Instalu cups-client por presi Wi‑Fi-QR-etikedojn."
+
+#: src/ui_wifi_qr.c:79
+msgid "No label printer"
+msgstr "Neniu etikedpresilo"
+
+#: src/ui_wifi_qr.c:80
+msgid "No ACLAS label printer is configured in CUPS (expected a queue named like ACLAS_LPBCCFN)."
+msgstr "Neniu ACLAS-etikedpresilo en CUPS (atendata vico kiel ACLAS_LPBCCFN)."
+
+#: src/ui_wifi_qr.c:92
+#, python-format
+msgid "Print failed: %s"
+msgstr "Presado malsukcesis: %s"
+
+#: src/ui_wifi_qr.c:93 src/ui_wifi_qr.c:114
+msgid "unknown error"
+msgstr "nekonata eraro"
+
+#: src/ui_wifi_qr.c:94
+msgid "Print failed"
+msgstr "Presado malsukcesis"
+
+#: src/ui_wifi_qr.c:102 src/ui_wifi_qr.c:104
+msgid "Printed large Wi-Fi QR label"
+msgstr "Granda Wi‑Fi-QR-etikedo presiĝis"
+
+#: src/ui_wifi_qr.c:103 src/ui_wifi_qr.c:105
+msgid "Printed small Wi-Fi QR label"
+msgstr "Malgranda Wi‑Fi-QR-etikedo presiĝis"
+
+#: src/ui_wifi_qr.c:113
+#, python-format
+msgid "Could not create QR code: %s"
+msgstr "Ne eblis krei QR-kodon: %s"
+
+#: src/ui_wifi_qr.c:126 src/ui_wifi_qr.c:232
+msgid "Wi-Fi QR code"
+msgstr "Wi‑Fi-QR-kodo"
+
+#: src/ui_wifi_qr.c:135
+msgid "Wi-Fi"
+msgstr "Wi‑Fi"
+
+#: src/ui_wifi_qr.c:149
+msgid "Scan this QR code with your phone to join the Wi-Fi network."
+msgstr "Skanu ĉi tiun QR-kodon per via telefono por aliĝi al la Wi‑Fi."
+
+#: src/ui_wifi_qr.c:156
+#, python-format
+msgid "Network: %s"
+msgstr "Reto: %s"
+
+#: src/ui_wifi_qr.c:164
+#, python-format
+msgid "Security: %s"
+msgstr "Sekureco: %s"
+
+#: src/ui_wifi_qr.c:171
+msgid "Password is embedded in the QR code and not shown here."
+msgstr "Pasvorto estas en la QR-kodo kaj ne montriĝas ĉi tie."
+
+#: src/ui_wifi_qr.c:185
+msgid "Large QR"
+msgstr "Granda QR"
+
+#: src/ui_wifi_qr.c:188
+msgid "Checked: large QR with bigger text. Unchecked: small QR."
+msgstr "Markita: granda QR kun pli granda teksto. Nemarkita: malgranda QR."
+
+#: src/ui_wifi_qr.c:197
+msgid "Print label"
+msgstr "Presi etikedon"
+
+#: src/ui_wifi_qr.c:199
+msgid "Requires cups-client (not installed)"
+msgstr "Bezonas cups-client (ne instalita)"
+
+#: src/ui_wifi_qr.c:204
+msgid "Print QR sticker on the barcode label printer"
+msgstr "Presi QR-glumarkon sur la streckoda etikedpresilo"
+
+#: src/ui_wifi_qr.c:208
+msgid "No ACLAS label printer configured in CUPS"
+msgstr "Neniu ACLAS-etikedpresilo en CUPS"
+
+#: src/ui_wifi_qr.c:306
+msgid "Preparing Wi-Fi QR code…"
+msgstr "Serĉante Wi-Fi-retojn…"
+
+#: src/ui_scanner.c:102
+msgid "No Wi-Fi device detected."
+msgstr "Neniu Wi‑Fi-aparato trovita."
+
+#: src/ui_scanner.c:116
+#, python-format
+msgid "%u access points"
+msgstr "%u alirpunktoj"
+
+#: src/ui_scanner.c:233
 msgid "Channel"
 msgstr "Kanalo"
+
+#: src/ui_scanner.c:244
+msgid "Auto-rescan"
+msgstr "Aŭtomata reskanado"
+
+#: src/ui_scanner.c:255
+msgid "Band:"
+msgstr "Oftecbendo:"
+
+#: src/ui_scanner.c:262
+msgid "2.4+5"
+msgstr "2.4+5"
+
+#: src/ui_scanner_charts.c:174
+msgid "Legend — each color is one AP (SSID / dBm)"
+msgstr "Legendo — ĉiu koloro estas unu AP (SSID / dBm)"

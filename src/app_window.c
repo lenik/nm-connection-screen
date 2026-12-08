@@ -11,98 +11,59 @@
 
 #include <string.h>
 
-static GtkWidget *icon_only_button(const char *icon_name, const char *tooltip) {
+#include "window_geom.h"
+#include "app_sidebar.h"
+
+static GtkWidget *icon_only_button(AppState *app, const char *icon_name, const char *tooltip) {
     /* Resolve tabler:… via stock SVG; theme names still work as fallback. */
     GtkWidget *img = gtk_image_new();
-    gtk_image_set_pixel_size(GTK_IMAGE(img), 16);
+    gtk_image_set_pixel_size(GTK_IMAGE(img), app_chrome_icon_size(app, 16));
     ncs_stock_icon_apply(GTK_IMAGE(img), icon_name, NULL, "image-missing-symbolic");
     GtkWidget *btn = gtk_button_new();
     gtk_button_set_child(GTK_BUTTON(btn), img);
     gtk_widget_add_css_class(btn, "ncs-view-btn");
     gtk_widget_add_css_class(btn, "flat");
-    if (tooltip && *tooltip) {
-        gtk_widget_set_tooltip_text(btn, tooltip);
-    }
-    return btn;
-}
-
-static GtkWidget *footer_icon_button(const char *icon_name, const char *tooltip, int pixel) {
-    GtkWidget *img = gtk_image_new();
-    gtk_image_set_pixel_size(GTK_IMAGE(img), pixel);
-    ncs_stock_icon_apply(GTK_IMAGE(img), icon_name, NULL, "image-missing-symbolic");
-    GtkWidget *btn = gtk_button_new();
-    gtk_button_set_child(GTK_BUTTON(btn), img);
-    gtk_widget_add_css_class(btn, "ncs-footer-btn");
-    gtk_widget_add_css_class(btn, "flat");
     g_object_set_data(G_OBJECT(btn), "img", img);
+    g_object_set_data_full(G_OBJECT(btn), "icon-name", g_strdup(icon_name), g_free);
     if (tooltip && *tooltip) {
         gtk_widget_set_tooltip_text(btn, tooltip);
     }
     return btn;
 }
 
-static void footer_btn_set_pixel(GtkWidget *btn, int px) {
-    if (!btn) {
-        return;
-    }
-    GtkWidget *img = g_object_get_data(G_OBJECT(btn), "img");
-    if (!img) {
-        return;
-    }
-    gtk_image_set_pixel_size(GTK_IMAGE(img), px);
+static GtkWidget *toolbar_separator(void) {
+    GtkWidget *sep = gtk_separator_new(GTK_ORIENTATION_VERTICAL);
+    gtk_widget_add_css_class(sep, "ncs-tool-sep");
+    gtk_widget_set_valign(sep, GTK_ALIGN_CENTER);
+    gtk_widget_set_size_request(sep, 1, 18);
+    return sep;
 }
 
-static void sidebar_footer_apply(AppState *app) {
-    if (!app->sidebar_footer) {
+
+void app_window_toggle_fullscreen(AppState *app) {
+    if (!app || !app->window) {
         return;
     }
-    int px = app->sidebar_compact ? 28 : 24;
-    footer_btn_set_pixel(app->footer_style_btn, px);
-    footer_btn_set_pixel(app->footer_keys_btn, px);
-    if (app->sidebar_compact) {
-        gtk_orientable_set_orientation(GTK_ORIENTABLE(app->sidebar_footer),
-                                       GTK_ORIENTATION_VERTICAL);
-        gtk_widget_set_halign(app->sidebar_footer, GTK_ALIGN_CENTER);
-        gtk_widget_set_valign(app->sidebar_footer, GTK_ALIGN_END);
+    if (gtk_window_is_fullscreen(app->window)) {
+        gtk_window_unfullscreen(app->window);
     } else {
-        gtk_orientable_set_orientation(GTK_ORIENTABLE(app->sidebar_footer),
-                                       GTK_ORIENTATION_HORIZONTAL);
-        gtk_widget_set_halign(app->sidebar_footer, GTK_ALIGN_START);
-        gtk_widget_set_valign(app->sidebar_footer, GTK_ALIGN_CENTER);
+        gtk_window_fullscreen(app->window);
     }
 }
 
-void app_toggle_menu_labels(AppState *app) {
-    if (!app || !app->paned) {
-        return;
-    }
-    gboolean want_compact = !app->sidebar_compact;
-    int pos = want_compact ? 72 : 220;
-    app->prefs.sidebar_width = pos;
-    gtk_paned_set_position(GTK_PANED(app->paned), pos);
-    app_sidebar_apply_mode(app);
-    app_persist_all(app);
+static void on_zoom_out(GtkButton *btn, gpointer user_data) {
+    (void)btn;
+    app_icon_zoom_step(user_data, -1);
 }
 
-void app_sidebar_apply_mode(AppState *app) {
-    if (!app || !app->sidebar) {
-        return;
-    }
-    /* Compact when sash is narrow enough; enable shrink so this is reachable. */
-    gboolean compact = app->prefs.sidebar_width > 0 && app->prefs.sidebar_width < 120;
-    app->sidebar_compact = compact;
-    if (compact) {
-        gtk_widget_add_css_class(app->sidebar, "ncs-sidebar-compact");
-        gtk_widget_remove_css_class(app->sidebar, "ncs-sidebar-expanded");
-    } else {
-        gtk_widget_add_css_class(app->sidebar, "ncs-sidebar-expanded");
-        gtk_widget_remove_css_class(app->sidebar, "ncs-sidebar-compact");
-    }
-    if (app->sidebar_brand_label) {
-        gtk_widget_set_visible(app->sidebar_brand_label, !compact);
-    }
-    sidebar_footer_apply(app);
-    ui_sidebar_reload(app);
+static void on_zoom_reset(GtkButton *btn, gpointer user_data) {
+    (void)btn;
+    app_icon_zoom_step(user_data, 0);
+}
+
+static void on_zoom_in(GtkButton *btn, gpointer user_data) {
+    (void)btn;
+    app_icon_zoom_step(user_data, 1);
 }
 
 static void update_show_all_btn(AppState *app) {
@@ -269,11 +230,6 @@ static int font_em_px(GtkWidget *widget) {
     return px;
 }
 
-static int sidebar_max_px(GtkWidget *widget) {
-    /* Cap expanded sidebar around 12em of the window font. */
-    return 12 * font_em_px(widget);
-}
-
 static int main_col_min_px(GtkWidget *widget) {
     /* Icon/list view floor — ~20em so the properties sash can travel farther. */
     return 20 * font_em_px(widget);
@@ -283,7 +239,7 @@ static void on_paned_position(GObject *obj, GParamSpec *pspec, gpointer user_dat
     (void)pspec;
     AppState *app = user_data;
     gint pos = gtk_paned_get_position(GTK_PANED(obj));
-    gint max_w = sidebar_max_px(app->window ? GTK_WIDGET(app->window) : GTK_WIDGET(obj));
+    gint max_w = app_sidebar_max_width(app);
     gboolean clamped = FALSE;
     if (pos < 56) {
         pos = 56;
@@ -302,6 +258,8 @@ static void on_paned_position(GObject *obj, GParamSpec *pspec, gpointer user_dat
     gboolean compact = pos < 120;
     if (compact != was_compact) {
         app_sidebar_apply_mode(app);
+    } else {
+        app_sidebar_clip_lock_hadj(app);
     }
     app_persist_all(app);
 }
@@ -310,59 +268,24 @@ void app_window_build(AppState *app) {
     GtkWidget *window = gtk_application_window_new(app->gtk_app);
     app->window = GTK_WINDOW(window);
     gtk_window_set_title(app->window, _("NM Connection Screen"));
-    gtk_window_set_default_size(app->window, 1220, 780);
+    {
+        int dw = app->prefs.window_width > 0 ? app->prefs.window_width : 1220;
+        int dh = app->prefs.window_height > 0 ? app->prefs.window_height : 780;
+        if (dw < 640) {
+            dw = 640;
+        }
+        if (dh < 480) {
+            dh = 480;
+        }
+        gtk_window_set_default_size(app->window, dw, dh);
+    }
     gtk_widget_add_css_class(window, "ncs-window");
+    ncs_window_geom_connect(app);
     if (app->fullscreen) {
         gtk_window_fullscreen(app->window);
     }
 
-    /* Left hierarchical menu */
-    GtkWidget *sidebar = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
-    gtk_widget_add_css_class(sidebar, "ncs-sidebar");
-    GtkWidget *side_brand_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
-    gtk_widget_set_margin_start(side_brand_box, 14);
-    gtk_widget_set_margin_end(side_brand_box, 14);
-    gtk_widget_set_margin_top(side_brand_box, 18);
-    gtk_widget_set_margin_bottom(side_brand_box, 8);
-    GtkWidget *brand_icon = gtk_image_new_from_icon_name("network-workgroup-symbolic");
-    gtk_image_set_pixel_size(GTK_IMAGE(brand_icon), 26);
-    gtk_box_append(GTK_BOX(side_brand_box), brand_icon);
-    app->sidebar_brand_label = gtk_label_new(_("NM Connection"));
-    gtk_widget_add_css_class(app->sidebar_brand_label, "ncs-brand");
-    gtk_label_set_xalign(GTK_LABEL(app->sidebar_brand_label), 0);
-    gtk_box_append(GTK_BOX(side_brand_box), app->sidebar_brand_label);
-    gtk_box_append(GTK_BOX(sidebar), side_brand_box);
-
-    GtkWidget *side_scroll = gtk_scrolled_window_new();
-    gtk_widget_set_vexpand(side_scroll, TRUE);
-    gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(side_scroll), GTK_POLICY_NEVER,
-                                   GTK_POLICY_AUTOMATIC);
-    app->sidebar_box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);
-    gtk_widget_add_css_class(app->sidebar_box, "ncs-sidebar-inner");
-    gtk_widget_set_margin_start(app->sidebar_box, 10);
-    gtk_widget_set_margin_end(app->sidebar_box, 10);
-    gtk_widget_set_margin_bottom(app->sidebar_box, 8);
-    gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(side_scroll), app->sidebar_box);
-    gtk_box_append(GTK_BOX(sidebar), side_scroll);
-
-    app->sidebar_footer = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
-    gtk_widget_add_css_class(app->sidebar_footer, "ncs-sidebar-footer");
-    gtk_widget_set_halign(app->sidebar_footer, GTK_ALIGN_START);
-    gtk_widget_set_margin_start(app->sidebar_footer, 10);
-    gtk_widget_set_margin_end(app->sidebar_footer, 10);
-    gtk_widget_set_margin_top(app->sidebar_footer, 4);
-    gtk_widget_set_margin_bottom(app->sidebar_footer, 12);
-    /* Adwaita has preferences-desktop-appearance; preferences-color is often missing. */
-    /* Breeze/MATE: applications-graphics is widely available; Adwaita "appearance" often missing. */
-    app->footer_style_btn = footer_icon_button("tabler:palette", _("Style (Ctrl+,)"), 24);
-    g_signal_connect_swapped(app->footer_style_btn, "clicked", G_CALLBACK(ui_style_settings_open),
-                             app);
-    app->footer_keys_btn = footer_icon_button("tabler:keyboard", _("Shortcuts (Ctrl+/)"), 24);
-    g_signal_connect_swapped(app->footer_keys_btn, "clicked", G_CALLBACK(ui_shortcuts_open), app);
-    gtk_box_append(GTK_BOX(app->sidebar_footer), app->footer_style_btn);
-    gtk_box_append(GTK_BOX(app->sidebar_footer), app->footer_keys_btn);
-    gtk_box_append(GTK_BOX(sidebar), app->sidebar_footer);
-    app->sidebar = sidebar;
+    app_sidebar_build(app);
 
     /* Main column */
     GtkWidget *main_col = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
@@ -383,28 +306,46 @@ void app_window_build(AppState *app) {
 
     GtkWidget *view_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 2);
     gtk_widget_add_css_class(view_box, "ncs-nav");
-    app->right_pane_btn = icon_only_button("tabler:list-details", _("Properties pane (F2)"));
+
+    app->zoom_out_btn = icon_only_button(app, "tabler:zoom-out", _("Zoom out (Ctrl+-)"));
+    app->zoom_reset_btn = icon_only_button(app, "tabler:zoom-reset", _("Reset zoom (Ctrl+0)"));
+    app->zoom_in_btn = icon_only_button(app, "tabler:zoom-in", _("Zoom in (Ctrl++)"));
+    g_signal_connect(app->zoom_out_btn, "clicked", G_CALLBACK(on_zoom_out), app);
+    g_signal_connect(app->zoom_reset_btn, "clicked", G_CALLBACK(on_zoom_reset), app);
+    g_signal_connect(app->zoom_in_btn, "clicked", G_CALLBACK(on_zoom_in), app);
+    gtk_box_append(GTK_BOX(view_box), app->zoom_out_btn);
+    gtk_box_append(GTK_BOX(view_box), app->zoom_reset_btn);
+    gtk_box_append(GTK_BOX(view_box), app->zoom_in_btn);
+
+    gtk_box_append(GTK_BOX(view_box), toolbar_separator());
+
+    app->right_pane_btn = icon_only_button(app, "tabler:list-details", _("Properties pane (F2)"));
     g_signal_connect(app->right_pane_btn, "clicked", G_CALLBACK(on_toggle_right_pane), app);
     gtk_box_append(GTK_BOX(view_box), app->right_pane_btn);
-    app->show_all_btn = icon_only_button("tabler:eye", _("Show unused connections"));
+    app->show_all_btn = icon_only_button(app, "tabler:eye", _("Show unused connections"));
     g_signal_connect_swapped(app->show_all_btn, "clicked", G_CALLBACK(app_window_toggle_unused), app);
     gtk_box_append(GTK_BOX(view_box), app->show_all_btn);
     update_show_all_btn(app);
-    app->grouping_btn = icon_only_button("tabler:arrows-split", _("Grouping off"));
+    app->grouping_btn = icon_only_button(app, "tabler:arrows-split", _("Grouping off"));
     g_signal_connect_swapped(app->grouping_btn, "clicked", G_CALLBACK(app_window_toggle_grouping), app);
     gtk_box_append(GTK_BOX(view_box), app->grouping_btn);
     update_grouping_btn(app);
-    app->view_icons_btn = icon_only_button("tabler:layout-grid", _("Icons (Ctrl+1)"));
-    app->view_list_btn = icon_only_button("tabler:list", _("List (Ctrl+2)"));
+
+    gtk_box_append(GTK_BOX(view_box), toolbar_separator());
+
+    app->view_icons_btn = icon_only_button(app, "tabler:layout-grid", _("Icons (Ctrl+1)"));
+    app->view_list_btn = icon_only_button(app, "tabler:list", _("List (Ctrl+2)"));
     g_signal_connect(app->view_icons_btn, "clicked", G_CALLBACK(on_view_icons), app);
     g_signal_connect(app->view_list_btn, "clicked", G_CALLBACK(on_view_list), app);
     gtk_box_append(GTK_BOX(view_box), app->view_icons_btn);
     gtk_box_append(GTK_BOX(view_box), app->view_list_btn);
-    gtk_box_append(GTK_BOX(header), view_box);
 
-    app->refresh_btn = icon_only_button("tabler:refresh", _("Refresh (F5)"));
+    gtk_box_append(GTK_BOX(view_box), toolbar_separator());
+
+    app->refresh_btn = icon_only_button(app, "tabler:refresh", _("Refresh (F5)"));
     g_signal_connect_swapped(app->refresh_btn, "clicked", G_CALLBACK(app_window_refresh), app);
-    gtk_box_append(GTK_BOX(header), app->refresh_btn);
+    gtk_box_append(GTK_BOX(view_box), app->refresh_btn);
+    gtk_box_append(GTK_BOX(header), view_box);
     gtk_box_append(GTK_BOX(main_col), header);
 
     app->menu_btn = NULL;
@@ -458,7 +399,7 @@ void app_window_build(AppState *app) {
     g_signal_connect(app->content_paned, "map", G_CALLBACK(on_content_paned_map), app);
 
     app->paned = gtk_paned_new(GTK_ORIENTATION_HORIZONTAL);
-    gtk_paned_set_start_child(GTK_PANED(app->paned), sidebar);
+    gtk_paned_set_start_child(GTK_PANED(app->paned), app->sidebar);
     gtk_paned_set_end_child(GTK_PANED(app->paned), app->content_paned);
     gtk_paned_set_resize_start_child(GTK_PANED(app->paned), FALSE);
     /* Allow dragging below the sidebar's natural text width so compact mode can engage. */
@@ -466,7 +407,11 @@ void app_window_build(AppState *app) {
     gtk_paned_set_resize_end_child(GTK_PANED(app->paned), TRUE);
     gtk_paned_set_shrink_end_child(GTK_PANED(app->paned), TRUE);
     gtk_paned_set_wide_handle(GTK_PANED(app->paned), TRUE);
-    gint side_w = app->prefs.sidebar_width > 0 ? app->prefs.sidebar_width : 220;
+    gint side_w = app->prefs.sidebar_width > 0 ? app->prefs.sidebar_width
+                                               : app_expanded_sidebar_width(app);
+    if (side_w >= 120 && side_w < app_expanded_sidebar_width(app)) {
+        side_w = app_expanded_sidebar_width(app);
+    }
     gtk_paned_set_position(GTK_PANED(app->paned), side_w);
     gtk_window_set_child(app->window, app->paned);
 

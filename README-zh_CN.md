@@ -25,6 +25,9 @@ nm-connection-screen [OPTION]...
 选项：
 
 - `-f`, `--fullscreen` — 全屏启动（广告机 / 工控屏）
+- `-c`, `--compact` — 以仅图标菜单栏启动
+- `-l`, `--large` — 更大界面字体与工具栏/菜单图标
+- `-1`, `--once` — 只连接一次，成功后自动退出
 - `-g`, `--group=GROUP` — 启动时只显示该筛选
   （`wireless`/`wifi`、`wired`/`ethernet`、`vpn`、`bluetooth`、`other`、
   `frequent`、`ungrouped`、`all`）

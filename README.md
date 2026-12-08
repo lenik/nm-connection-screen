@@ -27,6 +27,9 @@ nm-connection-screen [OPTION]...
 Options:
 
 - `-f`, `--fullscreen` — start fullscreen (kiosk / panel PCs)
+- `-c`, `--compact` — start with icon-only menu pane
+- `-l`, `--large` — larger UI font and chrome icons
+- `-1`, `--once` — connect once, then exit when connected
 - `-g`, `--group=GROUP` — open showing only that filter
   (`wireless`/`wifi`, `wired`/`ethernet`, `vpn`, `bluetooth`, `other`,
   `frequent`, `ungrouped`, `all`)

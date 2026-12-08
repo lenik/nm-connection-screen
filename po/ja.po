@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: nm-connection-screen 0.1.0\n"
-"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
-"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 21:16+0800\n"
 "PO-Revision-Date: 2026-12-04 20:40+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/nm-connection-screen.c:27
+#: src/nm-connection-screen.c:52
 msgid ""
 "Usage: nm-connection-screen [OPTION]...\n"
 "Touchscreen-friendly NetworkManager connection manager.\n"
@@ -25,416 +25,1115 @@ msgstr ""
 "使い方: nm-connection-screen [オプション]...\n"
 "タッチスクリーンで操作しやすい NetworkManager 接続マネージャーです。\n"
 
-#: src/nm-connection-screen.c:32
+#: src/nm-connection-screen.c:57
 msgid "start in fullscreen mode\n"
 msgstr "全画面モードで起動する\n"
 
-#: src/nm-connection-screen.c:34
+#: src/nm-connection-screen.c:59
+msgid "start with icon-only menu pane\n"
+msgstr "アイコンのみのメニューペインで起動\n"
+
+#: src/nm-connection-screen.c:61
+msgid "use larger menu and toolbar icons\n"
+msgstr "メニューとツールバーで大きいアイコンを使う\n"
+
+#: src/nm-connection-screen.c:63
+msgid "connect once, then exit when connected\n"
+msgstr "一度だけ接続し、接続後に終了\n"
+
+#: src/nm-connection-screen.c:65
 msgid "show only GROUP at startup\n"
 msgstr "起動時にグループ GROUP のみを表示する\n"
 
-#: src/nm-connection-screen.c:36
+#: src/nm-connection-screen.c:67
 msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
 msgstr "GROUP に指定できる値: all、wireless|wifi、wired|ethernet、\n"
 
-#: src/nm-connection-screen.c:38
-msgid "vpn, bluetooth, other, frequent, ungrouped\n"
-msgstr "vpn、bluetooth、other、frequent、ungrouped のいずれか\n"
+#: src/nm-connection-screen.c:69
+msgid "vpn, bridge, bluetooth, other, favorites, frequent, ungrouped\n"
+msgstr "vpn, bridge, bluetooth, other, favorites, frequent, ungrouped\n"
 
-#: src/nm-connection-screen.c:40
+#: src/nm-connection-screen.c:71
 msgid "repeat for more verbose loggings\n"
 msgstr "繰り返し指定するとより詳細なログを出力する\n"
 
-#: src/nm-connection-screen.c:42
+#: src/nm-connection-screen.c:73
 msgid "show less logging messages\n"
 msgstr "ログメッセージを減らす\n"
 
-#: src/nm-connection-screen.c:44
+#: src/nm-connection-screen.c:75
 msgid "display this help and exit\n"
 msgstr "このヘルプを表示して終了する\n"
 
-#: src/nm-connection-screen.c:46
+#: src/nm-connection-screen.c:77
 msgid "output version information and exit\n"
 msgstr "バージョン情報を表示して終了する\n"
 
-#: src/nm-connection-screen.c:48
-#, c-format
+#: src/nm-connection-screen.c:79
+#, python-format
 msgid "Report bugs to: <%s>\n"
 msgstr "バグの報告先: <%s>\n"
 
-#: src/nm-connection-screen.c:99
-#, c-format
+#: src/nm-connection-screen.c:144
+#, python-format
 msgid "Copyright (C) %d %s\n"
 msgstr "著作権 © %d %s\n"
 
-#: src/nm-connection-screen.c:100
+#: src/nm-connection-screen.c:145
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "ライセンス AGPL-3.0 以降: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/nm-connection-screen.c:102
+#: src/nm-connection-screen.c:147
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "これはフリーソフトウェアです: 自由に変更および再配布できます。\n"
 
-#: src/nm-connection-screen.c:104
+#: src/nm-connection-screen.c:149
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "このプロジェクトは AI による搾取と AI の覇権に反対します。\n"
 
-#: src/nm-connection-screen.c:105
+#: src/nm-connection-screen.c:150
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "このプロジェクトは、無思慮な MIT 型ライセンスと政治的に素朴な BSD 型ライセンスを拒否します。\n"
 
-#: src/nm-connection-screen.c:108
+#: src/nm-connection-screen.c:153
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "法律で認められる範囲において、一切の保証はありません。\n"
 
-#: src/app.c:199 src/conn_util.c:109
+#: src/app.c:113
+msgid "Working..."
+msgstr "処理中…"
+
+#: src/app.c:217 src/app.c:218 src/conn_util.c:125
 msgid "Connected"
 msgstr "接続済み"
 
-#: src/app.c:223
-msgid "Scanning Wi-Fi…"
+#: src/app.c:229
+#, python-format
+msgid "Connection failed: %s"
+msgstr "接続に失敗しました: %s"
+
+#: src/app.c:238 src/app.c:240 src/app.c:242
+msgid "Connection failed"
+msgstr "接続に失敗しました"
+
+#: src/app.c:289 src/ui_connections.c:123
+msgid "connection"
+msgstr "接続"
+
+#: src/app.c:291 src/ui_connections.c:433 src/ui_conn_card.c:90
+#, python-format
+msgid "Disconnecting %s..."
+msgstr "%s を切断中…"
+
+#: src/app.c:297 src/ui_connections.c:427 src/ui_conn_card.c:96
+#, python-format
+msgid "Connecting to %s..."
+msgstr "%s に接続中…"
+
+#: src/app_window.c:185
+msgid "Hide unused connections (Ctrl+U)"
+msgstr "未使用の接続を隠す (Ctrl+U)"
+
+#: src/app_window.c:188
+msgid "Show unused connections (Ctrl+U)"
+msgstr "未使用の接続を表示 (Ctrl+U)"
+
+#: src/app_window.c:199
+msgid "Grouping on — hide grouped from types (Ctrl+G)"
+msgstr "グループ化オン — 種類ビューでグループ済みを隠す (Ctrl+G)"
+
+#: src/app_window.c:202
+msgid "Grouping off (Ctrl+G)"
+msgstr "グループ化オフ (Ctrl+G)"
+
+#: src/app_window.c:287
+msgid "Scanning Wi-Fi..."
 msgstr "Wi-Fi をスキャン中…"
 
-#: src/app.c:228
+#: src/app_window.c:293
 msgid "Connections refreshed"
 msgstr "接続一覧を更新しました"
 
-#: src/app.c:378 src/ui_connections.c:1690
+#: src/app_window.c:383 src/ui_dialogs.c:523
 msgid "NM Connection Screen"
 msgstr "NM 接続スクリーン"
 
-#: src/app.c:396
+#: src/app_window.c:425
 msgid "NM Connection"
 msgstr "NM 接続"
 
-#: src/app.c:429 src/ui_connections.c:1495
-msgid "Refresh"
-msgstr "更新"
+#: src/app_window.c:451
+msgid "Style (Ctrl+,)"
+msgstr "スタイル (Ctrl+,)"
 
-#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
-msgid "Settings"
-msgstr "設定"
+#: src/app_window.c:455
+msgid "Shortcuts (Ctrl+/)"
+msgstr "ショートカット (Ctrl+/)"
 
-#: src/app.c:436 src/ui_connections.c:1675
-msgid "About"
-msgstr "このアプリについて"
+#: src/app_window.c:458
+msgid "Exit (Ctrl+Q)"
+msgstr "終了 (Ctrl+Q)"
 
-#: src/app.c:446
-msgid "Menu"
-msgstr "メニュー"
+#: src/app_window.c:486
+msgid "Zoom out (Ctrl+-)"
+msgstr "縮小 (Ctrl+-)"
 
-#: src/app.c:453
-msgid "Icons"
-msgstr "アイコン"
+#: src/app_window.c:487
+msgid "Reset zoom (Ctrl+0)"
+msgstr "ズームをリセット (Ctrl+0)"
 
-#: src/app.c:454
-msgid "List"
-msgstr "リスト"
+#: src/app_window.c:488
+msgid "Zoom in (Ctrl++)"
+msgstr "拡大 (Ctrl++)"
 
-#: src/app.c:481
-msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
-msgstr "Ctrl+Q 終了 · F1 ショートカット · Ctrl+, 設定 · Ctrl+1 アイコン · Ctrl+2 リスト · Ctrl+S スキャン · F5 更新"
+#: src/app_window.c:498
+msgid "Properties pane (F2)"
+msgstr "プロパティペイン (F2)"
 
-#: src/conn_util.c:111
+#: src/app_window.c:501
+msgid "Show unused connections"
+msgstr "未使用の接続を表示"
+
+#: src/app_window.c:505
+msgid "Grouping off"
+msgstr "グループ化オフ"
+
+#: src/app_window.c:512
+msgid "Icons (Ctrl+1)"
+msgstr "アイコン (Ctrl+1)"
+
+#: src/app_window.c:513
+msgid "List (Ctrl+2)"
+msgstr "リスト (Ctrl+2)"
+
+#: src/app_window.c:521
+msgid "Refresh (F5)"
+msgstr "更新 (F5)"
+
+#: src/conn_util.c:127
 msgid "Connecting"
 msgstr "接続中"
 
-#: src/conn_util.c:113
+#: src/conn_util.c:129
 msgid "Disconnecting"
 msgstr "切断中"
 
-#: src/conn_util.c:115
+#: src/conn_util.c:131
 msgid "Disconnected"
 msgstr "切断済み"
 
-#: src/conn_util.c:117
+#: src/conn_util.c:133
 msgid "Unknown"
 msgstr "不明"
 
-#: src/ui_connections.c:113
-msgid "Disconnecting…"
-msgstr "切断しています…"
-
-#: src/ui_connections.c:116
-msgid "Connecting…"
-msgstr "接続しています…"
-
-#: src/ui_connections.c:214
-msgid "never"
-msgstr "なし"
-
-#: src/ui_connections.c:217 src/ui_connections.c:221
-msgid "just now"
-msgstr "たった今"
-
-#: src/ui_connections.c:224
-#, c-format
-msgid "%llum ago"
-msgstr "%llu分前"
-
-#: src/ui_connections.c:227
-#, c-format
-msgid "%lluh ago"
-msgstr "%llu時間前"
-
-#: src/ui_connections.c:229
-#, c-format
-msgid "%llud ago"
-msgstr "%llu日前"
-
-#: src/ui_connections.c:289
-msgid "Removed from group"
-msgstr "グループから削除しました"
-
-#: src/ui_connections.c:292
-msgid "Added to group"
-msgstr "グループに追加しました"
-
-#: src/ui_connections.c:327
-msgid "Group created"
-msgstr "グループを作成しました"
-
-#: src/ui_connections.c:334
-msgid "New group"
-msgstr "新しいグループ"
-
-#: src/ui_connections.c:344
-msgid "Group name"
-msgstr "グループ名"
-
-#: src/ui_connections.c:348
-msgid "Cancel"
-msgstr "キャンセル"
-
-#: src/ui_connections.c:349
-msgid "Create & add"
-msgstr "作成して追加"
-
-#: src/ui_connections.c:411
-msgid "Disconnect"
-msgstr "切断"
-
-#: src/ui_connections.c:411
-msgid "Connect"
-msgstr "接続"
-
-#: src/ui_connections.c:413
-msgid "Details…"
-msgstr "詳細…"
-
-#: src/ui_connections.c:420
-msgid "No groups yet"
-msgstr "グループはまだありません"
-
-#: src/ui_connections.c:435 src/ui_connections.c:1272
-msgid "Groups"
-msgstr "グループ"
-
-#: src/ui_connections.c:447
-msgid "Add to new group…"
-msgstr "新しいグループに追加…"
-
-#: src/ui_connections.c:512 src/ui_connections.c:738
-msgid "Autoconnect"
-msgstr "自動接続"
-
-#: src/ui_connections.c:977
-msgid "CONNECTIONS"
-msgstr "接続"
-
-#: src/ui_connections.c:979
-msgid "All"
-msgstr "すべて"
-
-#: src/ui_connections.c:982
-msgid "Wireless"
-msgstr "無線"
-
-#: src/ui_connections.c:985
-msgid "Wired"
-msgstr "有線"
-
-#: src/ui_connections.c:988
-msgid "VPN"
-msgstr "VPN 接続"
-
-#: src/ui_connections.c:991
-msgid "Bluetooth"
-msgstr "Bluetooth 接続"
-
-#: src/ui_connections.c:994
-msgid "Other system"
-msgstr "その他"
-
-#: src/ui_connections.c:997
-msgid "SMART"
-msgstr "スマート"
-
-#: src/ui_connections.c:999 src/ui_connections.c:1493
-msgid "Frequent"
-msgstr "よく使う"
-
-#: src/ui_connections.c:1002 src/ui_connections.c:1494
-msgid "History"
-msgstr "履歴"
-
-#: src/ui_connections.c:1005
-msgid "Ungrouped"
-msgstr "未分類"
-
-#: src/ui_connections.c:1008
-msgid "GROUPS"
-msgstr "グループ"
-
-#: src/ui_connections.c:1019 src/ui_connections.c:1024
-msgid "Manage groups…"
-msgstr "グループを管理…"
-
-#: src/ui_connections.c:1032 src/ui_scanner.c:310
-msgid "Wi-Fi Scan"
-msgstr "Wi-Fi スキャン"
-
-#: src/ui_connections.c:1076
-#, c-format
-msgid "%u connections"
-msgstr "%u 件の接続"
-
-#: src/ui_connections.c:1120
-msgid "Name"
-msgstr "名前"
-
-#: src/ui_connections.c:1121
-msgid "Type"
-msgstr "種類"
-
-#: src/ui_connections.c:1122
-msgid "State"
-msgstr "状態"
-
-#: src/ui_connections.c:1123
-msgid "Recent"
-msgstr "最終使用"
-
-#: src/ui_connections.c:1124
-msgid "Uses"
-msgstr "使用回数"
-
-#: src/ui_connections.c:1189
-msgid "Icon updated"
-msgstr "アイコンを更新しました"
-
-#: src/ui_connections.c:1207
-msgid "Icon reset"
-msgstr "アイコンをリセットしました"
-
-#: src/ui_connections.c:1264
-msgid "Custom icon…"
-msgstr "カスタムアイコン…"
-
-#: src/ui_connections.c:1265
-msgid "Reset icon"
-msgstr "アイコンをリセット"
-
-#: src/ui_connections.c:1287
-msgid "No groups yet — use Manage groups."
-msgstr "グループはまだありません — 「グループを管理」を使ってください。"
-
-#: src/ui_connections.c:1291 src/ui_connections.c:1457
-#: src/ui_connections.c:1512 src/ui_connections.c:1556
-#: src/ui_connections.c:1618 src/ui_connections.c:1730
-msgid "Close"
-msgstr "閉じる"
-
-#: src/ui_connections.c:1363
-msgid "Theme updated"
-msgstr "テーマを更新しました"
-
-#: src/ui_connections.c:1373 src/ui_connections.c:1603
-msgid "Appearance / Style"
-msgstr "外観 / スタイル"
-
-#: src/ui_connections.c:1384
-msgid "Choose a color style"
-msgstr "配色スタイルを選択"
-
-#: src/ui_connections.c:1391
-msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
-msgstr "テーマは observer と共通です: light、dark、innocent、maiden、girl、morandi…"
-
-#: src/ui_connections.c:1469 src/ui_connections.c:1612
-msgid "Keyboard shortcuts"
-msgstr "キーボードショートカット"
-
-#: src/ui_connections.c:1480
-msgid "Shortcuts"
-msgstr "ショートカット"
-
-#: src/ui_connections.c:1486
-msgid "Quit"
-msgstr "終了"
-
-#: src/ui_connections.c:1487
-msgid "This shortcuts window"
-msgstr "このショートカット一覧"
-
-#: src/ui_connections.c:1488
-msgid "Style / appearance"
-msgstr "スタイル / 外観"
-
-#: src/ui_connections.c:1489
-msgid "Icons view"
-msgstr "アイコン表示"
-
-#: src/ui_connections.c:1490
-msgid "List view"
-msgstr "リスト表示"
-
-#: src/ui_connections.c:1491
-msgid "Wi-Fi scanner"
-msgstr "Wi-Fi スキャナー"
-
-#: src/ui_connections.c:1492
-msgid "Wireless filter"
-msgstr "無線で絞り込み"
-
-#: src/ui_connections.c:1527
-msgid "Manage groups"
-msgstr "グループの管理"
-
-#: src/ui_connections.c:1545
-msgid "New group name"
-msgstr "新しいグループの名前"
-
-#: src/ui_connections.c:1547
-msgid "Add"
-msgstr "追加"
-
-#: src/ui_connections.c:1548
-msgid "Delete last"
-msgstr "最後のグループを削除"
-
-#: src/ui_connections.c:1695
-#, c-format
-msgid "Version %s"
-msgstr "バージョン %s"
-
-#: src/ui_connections.c:1702
-#, c-format
-msgid "Author: %s <%s>"
-msgstr "作者: %s <%s>"
-
-#: src/ui_connections.c:1708
-msgid "License: AGPL-3.0-or-later"
-msgstr "ライセンス: AGPL-3.0 以降"
-
-#: src/ui_connections.c:1713
-msgid "Version history"
-msgstr "バージョン履歴"
-
-#: src/ui_scanner.c:324
+#: src/conn_props.c:71
+#, python-format
+msgid "%s address"
+msgstr "%s アドレス"
+
+#: src/conn_props.c:77 src/conn_props.c:124
+#, python-format
+msgid "%s gateway"
+msgstr "%s ゲートウェイ"
+
+#: src/conn_props.c:84 src/conn_props.c:137
+#, python-format
+msgid "%s DNS"
+msgstr "%s DNS"
+
+#: src/conn_props.c:91
+#, python-format
+msgid "%s domains"
+msgstr "%s ドメイン"
+
+#: src/conn_props.c:103
+#, python-format
+msgid "%s method"
+msgstr "%s 方式"
+
+#: src/conn_props.c:118
+#, python-format
+msgid "%s static"
+msgstr "%s 静的"
+
+#: src/conn_props.c:204
+msgid "Firewall zone"
+msgstr "ファイアウォールゾーン"
+
+#: src/conn_props.c:208 src/conn_props.c:210
+msgid "Metered"
+msgstr "従量制"
+
+#: src/conn_props.c:208 src/conn_props.c:301 src/ui_inspector.c:248
+msgid "Yes"
+msgstr "はい"
+
+#: src/conn_props.c:210 src/conn_props.c:301 src/ui_inspector.c:248
+msgid "No"
+msgstr "いいえ"
+
+#: src/conn_props.c:214
+msgid "Controller"
+msgstr "コントローラ"
+
+#: src/conn_props.c:218
+msgid "Port type"
+msgstr "ポート種別"
+
+#: src/conn_props.c:226 src/conn_props.c:254
+msgid "MAC"
+msgstr "MAC"
+
+#: src/conn_props.c:230 src/conn_props.c:250
+msgid "MTU"
+msgstr "MTU"
+
+#: src/conn_props.c:238
+msgid "Wi-Fi mode"
+msgstr "Wi-Fi モード"
+
+#: src/conn_props.c:242
+#, fuzzy
+msgid "BSSID"
+msgstr "SSID"
+
+#: src/conn_props.c:246
+msgid "Band"
+msgstr "帯域"
+
+#: src/conn_props.c:262
+msgid "Security"
+msgstr "セキュリティ"
+
+#: src/conn_props.c:270
+msgid "VPN service"
+msgstr "VPN サービス"
+
+#: src/conn_props.c:274
+msgid "VPN user"
+msgstr "VPN ユーザー"
+
+#: src/conn_props.c:286
+msgid "Tunnel mode"
+msgstr "トンネルモード"
+
+#: src/conn_props.c:290
+msgid "Tunnel local"
+msgstr "トンネルローカル"
+
+#: src/conn_props.c:294
+msgid "Tunnel remote"
+msgstr "トンネルリモート"
+
+#: src/conn_props.c:301
+msgid "STP"
+msgstr "STP"
+
+#: src/conn_props.c:302 src/bridge_util.c:393
+msgid "Forward delay"
+msgstr "転送遅延"
+
+#: src/conn_props.c:304 src/bridge_util.c:398
+msgid "Hello time"
+msgstr "Hello 時間"
+
+#: src/conn_props.c:306 src/bridge_util.c:403
+msgid "Max age"
+msgstr "最大老化"
+
+#: src/conn_props.c:308 src/ui_group_editor.c:462
+msgid "Priority"
+msgstr "優先度"
+
+#: src/conn_props.c:316
+msgid "Bond mode"
+msgstr "ボンドモード"
+
+#: src/conn_props.c:322
+msgid "VLAN id"
+msgstr "VLAN ID"
+
+#: src/conn_props.c:325
+msgid "VLAN parent"
+msgstr "VLAN 親"
+
+#: src/conn_props.c:332
+msgid "WireGuard peers"
+msgstr "WireGuard ピア"
+
+#: src/conn_props.c:336
+msgid "Listen port"
+msgstr "待ち受けポート"
+
+#: src/conn_props.c:346
+msgid "Driver"
+msgstr "ドライバ"
+
+#: src/conn_props.c:350
+msgid "Hardware"
+msgstr "ハードウェアアドレス"
+
+#: src/conn_props.c:354
+msgid "Device MTU"
+msgstr "デバイス MTU"
+
+#: src/conn_props.c:360
+msgid "Active BSSID"
+msgstr "アクティブ BSSID"
+
+#: src/conn_props.c:363
+msgid "Frequency"
+msgstr "周波数"
+
+#: src/conn_props.c:365 src/ui_conn_list.c:502 src/ui_scanner.c:224
 msgid "Signal"
 msgstr "信号強度"
 
-#: src/ui_scanner.c:331
+#: src/conn_props.c:372
+msgid "Link speed"
+msgstr "リンク速度"
+
+#: src/bridge_util.c:182 src/bridge_util.c:303
+msgid "Docker default"
+msgstr "Docker デフォルト"
+
+#: src/bridge_util.c:185
+#, python-format
+msgid "Docker · %s"
+msgstr "Docker · %s"
+
+#: src/bridge_util.c:188
+msgid "Container bridge"
+msgstr "コンテナブリッジ"
+
+#: src/bridge_util.c:191 src/bridge_util.c:244 src/bridge_util.c:307
+msgid "Linux bridge"
+msgstr "Linux ブリッジ"
+
+#: src/bridge_util.c:238
+msgid "Docker default bridge"
+msgstr "Docker デフォルトブリッジ"
+
+#: src/bridge_util.c:240
+#, python-format
+msgid "Docker network “%s”"
+msgstr "Docker ネットワーク「%s」"
+
+#: src/bridge_util.c:242
+msgid "Container / Docker bridge"
+msgstr "コンテナ / Docker ブリッジ"
+
+#: src/bridge_util.c:254
+#, python-format
+msgid "%s · %u port: %s"
+msgid_plural "%s · %u ports: %s"
+msgstr[0] "%s · ポート %u: %s"
+msgstr[1] "%s · ポート %u: %s"
+
+#: src/bridge_util.c:260
+#, python-format
+msgid "%s · no ports"
+msgstr "%s · ポートなし"
+
+#: src/bridge_util.c:297 src/ui_conn_list.c:497 src/ui_inspector.c:237
+msgid "Scope"
+msgstr "スコープ"
+
+#: src/bridge_util.c:303 src/bridge_util.c:305 src/bridge_util.c:307
+msgid "Bridge kind"
+msgstr "ブリッジ種別"
+
+#: src/bridge_util.c:305 src/bridge_util.c:312
+msgid "Docker network"
+msgstr "Docker ネットワーク"
+
+#: src/bridge_util.c:315
+msgid "Network ID"
+msgstr "ネットワーク ID"
+
+#: src/bridge_util.c:354
+#, python-format
+msgid "Container “%s”"
+msgstr "コンテナ「%s」"
+
+#: src/bridge_util.c:358
+#, python-format
+msgid "Container %s"
+msgstr "コンテナ %s"
+
+#: src/bridge_util.c:361
+msgid "Docker instance"
+msgstr "Docker インスタンス"
+
+#: src/bridge_util.c:376 src/bridge_util.c:379
+msgid "Ports"
+msgstr "ポート"
+
+#: src/bridge_util.c:376
+msgid "none attached"
+msgstr "接続なし"
+
+#: src/bridge_util.c:387
+msgid "STP (sys)"
+msgstr "STP（システム）"
+
+#: src/bridge_util.c:388
+msgid "enabled"
+msgstr "有効"
+
+#: src/bridge_util.c:388
+msgid "disabled"
+msgstr "無効"
+
+#: src/label_print.c:343
+#, python-format
+msgid "SSID: %s"
+msgstr "ネットワーク名 (SSID): %s"
+
+#: src/label_print.c:350
+#, python-format
+msgid "Password: %s"
+msgstr "パスワード: %s"
+
+#: src/ui_connections.c:114
+msgid "No signal — Connect anyway uses the saved profile"
+msgstr "電波なし — 強制接続は保存済みプロファイルを使います"
+
+#: src/ui_connections.c:130
+msgid "never"
+msgstr "なし"
+
+#: src/ui_connections.c:133 src/ui_connections.c:137
+msgid "moment ago"
+msgstr "たった今"
+
+#: src/ui_connections.c:140
+msgid "%llu min ago"
+msgstr "%llu 分前"
+
+#: src/ui_connections.c:143
+msgid "%llu h ago"
+msgstr "%llu 時間前"
+
+#: src/ui_connections.c:145
+msgid "%llu d ago"
+msgstr "%llu 日前"
+
+#: src/ui_connections.c:438
+#, python-format
+msgid "%u connections"
+msgstr "%u 件の接続"
+
+#: src/ui_conn_card.c:157
+#, python-format
+msgid "Selected: %s"
+msgstr "選択中: %s"
+
+#: src/ui_conn_card.c:281 src/ui_inspector.c:247
+msgid "Autoconnect"
+msgstr "自動接続"
+
+#: src/ui_conn_card.c:290
+msgid "Favorite"
+msgstr "お気に入り"
+
+#: src/ui_conn_list.c:253
+msgid "Drag to resize column"
+msgstr "ドラッグして列幅を変更"
+
+#: src/ui_conn_list.c:492
+msgid "Name"
+msgstr "名前"
+
+#: src/ui_conn_list.c:494 src/ui_inspector.c:235
+msgid "Type"
+msgstr "種類"
+
+#: src/ui_conn_list.c:500 src/ui_inspector.c:239
+msgid "State"
+msgstr "状態"
+
+#: src/ui_conn_list.c:506
+msgid "802.11"
+msgstr "802.11"
+
+#: src/ui_conn_list.c:510 src/ui_inspector.c:251
+msgid "Bandwidth"
+msgstr "帯域幅"
+
+#: src/ui_conn_list.c:513 src/ui_inspector.c:263
+msgid "Recent"
+msgstr "最終使用"
+
+#: src/ui_conn_list.c:516 src/ui_inspector.c:259
+msgid "Uses"
+msgstr "使用回数"
+
+#: src/ui_conn_menu.c:136
+msgid "Removed from group"
+msgstr "グループから削除しました"
+
+#: src/ui_conn_menu.c:139
+msgid "Added to group"
+msgstr "グループに追加しました"
+
+#: src/ui_conn_menu.c:167 src/ui_inspector.c:90
+msgid "Icon reset"
+msgstr "アイコンをリセットしました"
+
+#: src/ui_conn_menu.c:181
+msgid "Added to favorites"
+msgstr "お気に入りに追加しました"
+
+#: src/ui_conn_menu.c:181
+msgid "Removed from favorites"
+msgstr "お気に入りから削除しました"
+
+#: src/ui_conn_menu.c:247
+msgid "Connect"
+msgstr "接続"
+
+#: src/ui_conn_menu.c:249
+msgid "Disconnect"
+msgstr "切断"
+
+#: src/ui_conn_menu.c:251
+msgid "Connect anyway"
+msgstr "強制接続"
+
+#: src/ui_conn_menu.c:263
+msgid "Details…"
+msgstr "詳細…"
+
+#: src/ui_conn_menu.c:268
+msgid "Show QR code"
+msgstr "QRコードを表示"
+
+#: src/ui_conn_menu.c:271
+msgid "Remove from favorites"
+msgstr "お気に入りから削除"
+
+#: src/ui_conn_menu.c:271
+msgid "Add to favorites"
+msgstr "お気に入りに追加"
+
+#: src/ui_conn_menu.c:275
+msgid "Set icon…"
+msgstr "アイコンを設定…"
+
+#: src/ui_conn_menu.c:277 src/ui_inspector.c:149
+msgid "Reset icon"
+msgstr "アイコンをリセット"
+
+#: src/ui_conn_menu.c:290 src/ui_inspector.c:156 src/ui_sidebar.c:269
+msgid "Groups"
+msgstr "グループ"
+
+#: src/ui_conn_menu.c:303
+msgid "No groups yet"
+msgstr "グループはまだありません"
+
+#: src/ui_conn_menu.c:332
+msgid "Add to new group…"
+msgstr "新しいグループに追加…"
+
+#: src/ui_dialogs.c:54 src/ui_dialogs.c:191
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+#: src/ui_dialogs.c:65
+msgid "Shortcuts"
+msgstr "ショートカット"
+
+#: src/ui_dialogs.c:71
+msgid "Quit"
+msgstr "終了"
+
+#: src/ui_dialogs.c:72
+msgid "Refresh"
+msgstr "更新"
+
+#: src/ui_dialogs.c:73
+msgid "Toggle fullscreen"
+msgstr "フルスクリーン切替"
+
+#: src/ui_dialogs.c:74
+msgid "Zoom icon view in"
+msgstr "アイコン表示を拡大"
+
+#: src/ui_dialogs.c:75
+msgid "Zoom icon view out"
+msgstr "アイコン表示を縮小"
+
+#: src/ui_dialogs.c:76
+msgid "Reset icon zoom"
+msgstr "アイコンズームをリセット"
+
+#: src/ui_dialogs.c:77
+msgid "This shortcuts window"
+msgstr "このショートカット一覧"
+
+#: src/ui_dialogs.c:78
+msgid "Style list"
+msgstr "スタイル一覧"
+
+#: src/ui_dialogs.c:79
+msgid "Toggle menu labels"
+msgstr "メニューラベル切替"
+
+#: src/ui_dialogs.c:80
+msgid "Toggle properties pane"
+msgstr "プロパティペイン切替"
+
+#: src/ui_dialogs.c:81 src/ui_dialogs.c:499 src/ui_sidebar.c:406
+msgid "About"
+msgstr "このアプリについて"
+
+#: src/ui_dialogs.c:82
+msgid "Icons view"
+msgstr "アイコン表示"
+
+#: src/ui_dialogs.c:83
+msgid "List view"
+msgstr "リスト表示"
+
+#: src/ui_dialogs.c:84
+msgid "Wi-Fi scanner"
+msgstr "Wi-Fi スキャナー"
+
+#: src/ui_dialogs.c:85 src/ui_sidebar.c:310
+msgid "Wireless"
+msgstr "無線"
+
+#: src/ui_dialogs.c:86 src/ui_sidebar.c:313
+msgid "Wired"
+msgstr "有線"
+
+#: src/ui_dialogs.c:87 src/ui_sidebar.c:316
+msgid "VPN"
+msgstr "VPN 接続"
+
+#: src/ui_dialogs.c:88 src/ui_sidebar.c:319
+msgid "Bridge"
+msgstr "ブリッジ"
+
+#: src/ui_dialogs.c:89 src/ui_sidebar.c:322
+msgid "Bluetooth"
+msgstr "Bluetooth 接続"
+
+#: src/ui_dialogs.c:90 src/ui_sidebar.c:325
+msgid "Other system"
+msgstr "その他"
+
+#: src/ui_dialogs.c:91
+msgid "All connections"
+msgstr "すべての接続"
+
+#: src/ui_dialogs.c:92 src/ui_sidebar.c:330
+msgid "Favorites"
+msgstr "お気に入り"
+
+#: src/ui_dialogs.c:93 src/ui_sidebar.c:333
+msgid "Frequent"
+msgstr "よく使う"
+
+#: src/ui_dialogs.c:94 src/ui_sidebar.c:336
+msgid "History"
+msgstr "履歴"
+
+#: src/ui_dialogs.c:95
+msgid "Toggle show unused"
+msgstr "未使用の表示切替"
+
+#: src/ui_dialogs.c:96
+msgid "Toggle grouping"
+msgstr "グループ化切替"
+
+#: src/ui_dialogs.c:97
+msgid "Connect / disconnect selected"
+msgstr "選択を接続/切断"
+
+#: src/ui_dialogs.c:98
+msgid "Clear selection"
+msgstr "選択を解除"
+
+#: src/ui_dialogs.c:129 src/ui_dialogs.c:197 src/ui_dialogs.c:462
+#: src/ui_inspector.c:175 src/ui_wifi_qr.c:214 src/ui_wifi_qr.c:252
+msgid "Close"
+msgstr "閉じる"
+
+#: src/ui_dialogs.c:164 src/ui_dialogs.c:174
+msgid "Settings"
+msgstr "設定"
+
+#: src/ui_dialogs.c:182
+msgid "Appearance / Style"
+msgstr "外観 / スタイル"
+
+#: src/ui_dialogs.c:372
+msgid "AGPL-3.0-or-later — see LICENSE in the package documentation."
+msgstr "AGPL-3.0-or-later — パッケージ文書の LICENSE を参照。"
+
+#: src/ui_dialogs.c:483
+msgid "Version history"
+msgstr "バージョン履歴"
+
+#: src/ui_dialogs.c:491
+msgid "License"
+msgstr "ライセンス"
+
+#: src/ui_dialogs.c:528
+#, python-format
+msgid "Version %s"
+msgstr "バージョン %s"
+
+#: src/ui_dialogs.c:535
+#, python-format
+msgid "Author: %s <%s>"
+msgstr "作者: %s <%s>"
+
+#: src/ui_dialogs.c:541
+msgid "Command alias: nmcs"
+msgstr "コマンド別名: nmcs"
+
+#: src/ui_dialogs.c:549
+msgid "Version history…"
+msgstr "バージョン履歴…"
+
+#: src/ui_dialogs.c:550
+msgid "License…"
+msgstr "ライセンス…"
+
+#: src/ui_group_editor.c:72
+msgid "Group renamed"
+msgstr "グループ名を変更しました"
+
+#: src/ui_group_editor.c:161
+msgid "Priority (more stars = higher; click to change)"
+msgstr "優先度（星が多いほど高い；クリックで変更）"
+
+#: src/ui_group_editor.c:210
+msgid "Group color updated"
+msgstr "グループの色を更新しました"
+
+#: src/ui_group_editor.c:235
+msgid "Group color"
+msgstr "グループの色"
+
+#: src/ui_group_editor.c:322
+msgid "Clear"
+msgstr "クリア"
+
+#: src/ui_group_editor.c:366
+msgid "Group deleted"
+msgstr "グループを削除しました"
+
+#: src/ui_group_editor.c:405
+msgid "Change icon"
+msgstr "アイコンを変更"
+
+#: src/ui_group_editor.c:423
+msgid "Group color (right-click to clear)"
+msgstr "グループの色（右クリックでクリア）"
+
+#: src/ui_group_editor.c:447
+msgid "Click to rename"
+msgstr "クリックして名前変更"
+
+#: src/ui_group_editor.c:454
+#, python-format
+msgid "%u member"
+msgid_plural "%u members"
+msgstr[0] "%u メンバー"
+msgstr[1] "%u メンバー"
+
+#: src/ui_group_editor.c:472
+msgid "Delete group"
+msgstr "グループを削除"
+
+#: src/ui_group_icons.c:42 src/ui_group_icons.c:70
+msgid "Group icon updated"
+msgstr "グループアイコンを更新しました"
+
+#: src/ui_group_icons.c:83
+msgid "Choose group icon"
+msgstr "グループアイコンを選択"
+
+#: src/ui_group_icons.c:147
+#, python-format
+msgid "Showing %u of %u — type to filter"
+msgstr "%u / %u を表示 — 入力して絞り込み"
+
+#: src/ui_group_icons.c:210
+msgid "Search icons (wifi, server, …)"
+msgstr "アイコンを検索 (wifi, server, …)"
+
+#: src/ui_group_icons.c:233
+msgid "Upload…"
+msgstr "アップロード…"
+
+#: src/ui_group_icons.c:234
+msgid "Reset"
+msgstr "リセット"
+
+#: src/ui_inspector.c:46
+msgid "Icon updated"
+msgstr "アイコンを更新しました"
+
+#: src/ui_inspector.c:56
+msgid "Choose connection icon"
+msgstr "接続アイコンを選択"
+
+#: src/ui_inspector.c:148
+msgid "Custom icon…"
+msgstr "カスタムアイコン…"
+
+#: src/ui_inspector.c:171
+msgid "No groups yet — use New group… in the sidebar."
+msgstr "グループがありません — サイドバーの「新しいグループ…」を使ってください。"
+
+#: src/ui_inspector.c:220
+msgid "Select a connection"
+msgstr "接続を選択"
+
+#: src/ui_inspector.c:229
+msgid "Connection"
+msgstr "接続"
+
+#: src/ui_inspector.c:240
+msgid "UUID"
+msgstr "UUID"
+
+#: src/ui_inspector.c:242
+msgid "Interface"
+msgstr "インターフェース"
+
+#: src/ui_inspector.c:245
+msgid "SSID"
+msgstr "SSID"
+
+#: src/ui_inspector.c:258
+#, python-format
+msgid "%u in last %u days"
+msgstr "%u 回（過去 %u 日）"
+
+#: src/ui_inspector.c:270 src/ui_inspector.c:274
+msgid "Purpose"
+msgstr "用途"
+
+#: src/ui_inspector.c:331
+msgid "Properties"
+msgstr "プロパティ"
+
+#: src/ui_inspector.c:361
+msgid "Log"
+msgstr "ログ"
+
+#: src/ui_inspector.c:373
+msgid "Time"
+msgstr "時刻"
+
+#: src/ui_inspector.c:376
+msgid "Event"
+msgstr "イベント"
+
+#: src/ui_sidebar.c:46
+msgid "Group created"
+msgstr "グループを作成しました"
+
+#: src/ui_sidebar.c:279
+msgid "GROUPS"
+msgstr "グループ"
+
+#: src/ui_sidebar.c:286
+msgid "Collapse groups"
+msgstr "グループを折りたたむ"
+
+#: src/ui_sidebar.c:287
+msgid "Expand groups"
+msgstr "グループを展開"
+
+#: src/ui_sidebar.c:305
+msgid "CONNECTIONS"
+msgstr "接続"
+
+#: src/ui_sidebar.c:307 src/ui_scanner.c:258
+msgid "All"
+msgstr "すべて"
+
+#: src/ui_sidebar.c:328
+msgid "SMART"
+msgstr "スマート"
+
+#: src/ui_sidebar.c:350
+msgid "Ungrouped"
+msgstr "未分類"
+
+#: src/ui_sidebar.c:362
+msgid "Group name"
+msgstr "グループ名"
+
+#: src/ui_sidebar.c:365
+msgid "Enter to create · Esc to cancel"
+msgstr "Enter で作成 · Esc でキャンセル"
+
+#: src/ui_sidebar.c:382 src/ui_sidebar.c:387
+msgid "New group…"
+msgstr "新しいグループ…"
+
+#: src/ui_sidebar.c:401 src/ui_scanner.c:209
+msgid "Wi-Fi Scan"
+msgstr "Wi-Fi スキャン"
+
+#: src/ui_style_menu.c:240
+msgid "Theme updated"
+msgstr "テーマを更新しました"
+
+#: src/ui_style_menu.c:392
+msgid "Minor (light)"
+msgstr "Minor（ライト）"
+
+#: src/ui_style_menu.c:394
+msgid "Minor (dark)"
+msgstr "Minor（ダーク）"
+
+#: src/ui_style_menu.c:397
+msgid "Vibe (light)"
+msgstr "Vibe（ライト）"
+
+#: src/ui_style_menu.c:400
+msgid "Vibe (dark)"
+msgstr "Vibe（ダーク）"
+
+#: src/ui_style_menu.c:402
+msgid "Country (light)"
+msgstr "Country（ライト）"
+
+#: src/ui_style_menu.c:404
+msgid "Country (dark)"
+msgstr "Country（ダーク）"
+
+#: src/ui_wifi_qr.c:59 src/ui_wifi_qr.c:71
+msgid "Printing unavailable"
+msgstr "印刷できません"
+
+#: src/ui_wifi_qr.c:72
+msgid "CUPS client tools were not found. Install the cups-client package to print Wi-Fi QR labels."
+msgstr "CUPS クライアントツールが見つかりません。Wi-Fi QR ラベル印刷には cups-client をインストールしてください。"
+
+#: src/ui_wifi_qr.c:79
+msgid "No label printer"
+msgstr "ラベルプリンタがありません"
+
+#: src/ui_wifi_qr.c:80
+msgid "No ACLAS label printer is configured in CUPS (expected a queue named like ACLAS_LPBCCFN)."
+msgstr "CUPS に ACLAS ラベルプリンタが設定されていません（ACLAS_LPBCCFN のようなキューを想定）。"
+
+#: src/ui_wifi_qr.c:92
+#, python-format
+msgid "Print failed: %s"
+msgstr "印刷に失敗しました: %s"
+
+#: src/ui_wifi_qr.c:93 src/ui_wifi_qr.c:114
+msgid "unknown error"
+msgstr "不明なエラー"
+
+#: src/ui_wifi_qr.c:94
+msgid "Print failed"
+msgstr "印刷に失敗しました"
+
+#: src/ui_wifi_qr.c:102 src/ui_wifi_qr.c:104
+msgid "Printed large Wi-Fi QR label"
+msgstr "大きな Wi-Fi QR ラベルを印刷しました"
+
+#: src/ui_wifi_qr.c:103 src/ui_wifi_qr.c:105
+msgid "Printed small Wi-Fi QR label"
+msgstr "小さな Wi-Fi QR ラベルを印刷しました"
+
+#: src/ui_wifi_qr.c:113
+#, python-format
+msgid "Could not create QR code: %s"
+msgstr "QRコードを作成できませんでした: %s"
+
+#: src/ui_wifi_qr.c:126 src/ui_wifi_qr.c:232
+msgid "Wi-Fi QR code"
+msgstr "Wi-Fi QRコード"
+
+#: src/ui_wifi_qr.c:135
+msgid "Wi-Fi"
+msgstr "Wi‑Fi"
+
+#: src/ui_wifi_qr.c:149
+msgid "Scan this QR code with your phone to join the Wi-Fi network."
+msgstr "この QR コードをスマホで読み取って Wi-Fi に参加してください。"
+
+#: src/ui_wifi_qr.c:156
+#, python-format
+msgid "Network: %s"
+msgstr "ネットワーク: %s"
+
+#: src/ui_wifi_qr.c:164
+#, python-format
+msgid "Security: %s"
+msgstr "セキュリティ: %s"
+
+#: src/ui_wifi_qr.c:171
+msgid "Password is embedded in the QR code and not shown here."
+msgstr "パスワードは QR コードに埋め込まれており、ここには表示されません。"
+
+#: src/ui_wifi_qr.c:185
+msgid "Large QR"
+msgstr "大きな QR"
+
+#: src/ui_wifi_qr.c:188
+msgid "Checked: large QR with bigger text. Unchecked: small QR."
+msgstr "オン: 大きな文字の大きい QR。オフ: 小さい QR。"
+
+#: src/ui_wifi_qr.c:197
+msgid "Print label"
+msgstr "ラベルを印刷"
+
+#: src/ui_wifi_qr.c:199
+msgid "Requires cups-client (not installed)"
+msgstr "cups-client が必要（未インストール）"
+
+#: src/ui_wifi_qr.c:204
+msgid "Print QR sticker on the barcode label printer"
+msgstr "バーコードラベルプリンタで QR シールを印刷"
+
+#: src/ui_wifi_qr.c:208
+msgid "No ACLAS label printer configured in CUPS"
+msgstr "CUPS に ACLAS ラベルプリンタがありません"
+
+#: src/ui_wifi_qr.c:306
+msgid "Preparing Wi-Fi QR code…"
+msgstr "Wi-Fi をスキャン中…"
+
+#: src/ui_scanner.c:102
+msgid "No Wi-Fi device detected."
+msgstr "Wi-Fi デバイスが検出されません。"
+
+#: src/ui_scanner.c:116
+#, python-format
+msgid "%u access points"
+msgstr "%u アクセスポイント"
+
+#: src/ui_scanner.c:233
 msgid "Channel"
 msgstr "チャンネル"
+
+#: src/ui_scanner.c:244
+msgid "Auto-rescan"
+msgstr "自動再スキャン"
+
+#: src/ui_scanner.c:255
+msgid "Band:"
+msgstr "バンド:"
+
+#: src/ui_scanner.c:262
+msgid "2.4+5"
+msgstr "2.4+5"
+
+#: src/ui_scanner_charts.c:174
+msgid "Legend — each color is one AP (SSID / dBm)"
+msgstr "凡例 — 各色は 1 つの AP（SSID / dBm）"

@@ -121,12 +121,18 @@ char *ncs_theme_css(const NcsTheme *theme) {
         "}\n"
         ".ncs-pane-caption-label,\n"
         "window.ncs-window:backdrop .ncs-pane-caption-label { color: %s; opacity: 1; }\n"
-        "textview.ncs-log-view, textview.ncs-log-view text,\n"
-        "window.ncs-window:backdrop textview.ncs-log-view,\n"
-        "window.ncs-window:backdrop textview.ncs-log-view text {\n"
+        ".ncs-log-list, .ncs-log-row, .ncs-log-header,\n"
+        "window.ncs-window:backdrop .ncs-log-list,\n"
+        "window.ncs-window:backdrop .ncs-log-row,\n"
+        "window.ncs-window:backdrop .ncs-log-header {\n"
         "  background-color: %s;\n"
         "  color: %s;\n"
-        "  caret-color: %s;\n"
+        "}\n"
+        ".ncs-log-time, .ncs-log-event, .ncs-log-header label,\n"
+        "window.ncs-window:backdrop .ncs-log-time,\n"
+        "window.ncs-window:backdrop .ncs-log-event,\n"
+        "window.ncs-window:backdrop .ncs-log-header label {\n"
+        "  color: %s;\n"
         "}\n"
         "window.ncs-window paned > separator,\n"
         "window.ncs-window:backdrop paned > separator {\n"
@@ -163,6 +169,14 @@ char *ncs_theme_css(const NcsTheme *theme) {
         ".ncs-header {\n"
         "  background: transparent;\n"
         "  border: none;\n"
+        "}\n"
+        ".ncs-header .ncs-tool-sep,\n"
+        "window.ncs-window:backdrop .ncs-header .ncs-tool-sep {\n"
+        "  background: alpha(%s, 0.35);\n"
+        "  min-width: 1px;\n"
+        "  margin-left: 6px;\n"
+        "  margin-right: 6px;\n"
+        "  opacity: 1;\n"
         "}\n"
         "button.ncs-view-btn, button.ncs-toolbar-btn,\n"
         "button.ncs-view-btn image, button.ncs-toolbar-btn image,\n"
@@ -493,7 +507,8 @@ char *ncs_theme_css(const NcsTheme *theme) {
         /* sash */ theme->border, theme->border,
         /* brand / section */ theme->accent, theme->muted,
         /* nav */ theme->ink, theme->accent, theme->accent, on_accent,
-        /* view/toolbar btn */ theme->ink, theme->accent, theme->accent, theme->accent,
+        /* tool sep + view/toolbar btn */ theme->ink, theme->ink, theme->accent, theme->accent,
+        theme->accent,
         /* stars / badges */ theme->accent,
         /* star btn hover */ theme->accent,
         /* group icon btn */ theme->surface2, theme->border, theme->ink, theme->accent,

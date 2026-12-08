@@ -55,6 +55,9 @@ struct AppState {
     GtkWindow *window;
     GtkStack *stack;
     GtkWidget *refresh_btn;
+    GtkWidget *zoom_out_btn;
+    GtkWidget *zoom_reset_btn;
+    GtkWidget *zoom_in_btn;
     GtkWidget *right_pane_btn;
     GtkWidget *show_all_btn;
     GtkWidget *grouping_btn;
@@ -68,15 +71,24 @@ struct AppState {
     GtkWidget *content_paned;  /* main | right inspector */
     GtkWidget *right_pane;
     GtkWidget *right_props_box;
-    GtkWidget *right_log_view;
+    GtkWidget *inspector_split; /* properties | log, vertical */
+    gboolean inspector_split_ratio_set;
+    GtkWidget *right_log_list; /* GtkListBox of Time | Event rows */
+    GtkSizeGroup *right_log_time_sg;
     GHashTable *conn_logs; /* uuid -> GString* of log text */
-    GtkWidget *sidebar;
+    GtkWidget *sidebar;        /* paned start: scrolled clip host (min-width ≈ 0) */
+    GtkWidget *sidebar_rail;   /* full-width menu column inside the clip host */
+    GtkWidget *sidebar_scroll; /* same as sidebar (scrolled clip host) */
     GtkWidget *sidebar_box;
+    GtkWidget *sidebar_brand_box;
     GtkWidget *sidebar_brand_label;
-    GtkWidget *sidebar_footer;
+    GtkWidget *sidebar_footer;     /* vertical: tools row + Exit entry */
+    GtkWidget *footer_tools;       /* Style + Shortcuts icon row */
     GtkWidget *footer_style_btn;
     GtkWidget *footer_keys_btn;
+    GtkWidget *footer_exit_btn; /* nav-style Exit (icon+label) */
     gboolean sidebar_compact;
+    gboolean sidebar_skip_leading_sep; /* compact: hide sep under logo */
     GtkCssProvider *base_css;
     GtkCssProvider *theme_css;
 
@@ -87,6 +99,7 @@ struct AppState {
     NcsPrefs prefs;
 
     gboolean fullscreen;
+    gboolean once;           /* -1/--once: quit after successful connect */
     char *cli_group;         /* from -g/--group, normalized */
     char *selected_group_id; /* all|wireless|…|favorites|frequent|ungrouped|uuid */
     char *selected_uuid;     /* currently selected connection (mouse click) */
@@ -117,6 +130,9 @@ typedef struct {
 
 typedef struct {
     gboolean fullscreen;
+    gboolean compact;     /* -c: start with icon-only menu pane */
+    gboolean large_icons; /* -l/--large: larger UI font + chrome icons */
+    gboolean once;        /* -1/--once: quit after one successful connect */
     char *group; /* owned by caller until app_run copies */
 } AppRunOpts;
 
@@ -137,6 +153,15 @@ void app_load_css(AppState *app);
 void app_apply_theme(AppState *app, const char *theme_id);
 void app_show_page(AppState *app, const char *page);
 void app_set_view_mode(AppState *app, NcsViewMode mode);
+double app_icon_zoom(const AppState *app);
+void app_set_icon_zoom(AppState *app, double zoom, gboolean user);
+void app_icon_zoom_step(AppState *app, int dir); /* -1 out, 0 reset, +1 in */
+void app_set_large_icons(AppState *app, gboolean large, gboolean user);
+int app_compact_sidebar_width(const AppState *app);
+int app_expanded_sidebar_width(const AppState *app); /* full icon+label menu */
+int app_sidebar_max_width(const AppState *app);      /* sash upper clamp */
+int app_chrome_icon_size(const AppState *app, int base_px);
+void app_window_toggle_fullscreen(AppState *app);
 void app_quit(AppState *app);
 void ui_style_settings_open(AppState *app);
 void ui_shortcuts_open(AppState *app);

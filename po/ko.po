@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: nm-connection-screen 0.1.0\n"
-"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
-"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 21:16+0800\n"
 "PO-Revision-Date: 2026-12-04 20:40+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/nm-connection-screen.c:27
+#: src/nm-connection-screen.c:52
 msgid ""
 "Usage: nm-connection-screen [OPTION]...\n"
 "Touchscreen-friendly NetworkManager connection manager.\n"
@@ -25,416 +25,1115 @@ msgstr ""
 "사용법: nm-connection-screen [옵션]...\n"
 "터치스크린에 적합한 NetworkManager 연결 관리자입니다.\n"
 
-#: src/nm-connection-screen.c:32
+#: src/nm-connection-screen.c:57
 msgid "start in fullscreen mode\n"
 msgstr "전체 화면 모드로 시작\n"
 
-#: src/nm-connection-screen.c:34
+#: src/nm-connection-screen.c:59
+msgid "start with icon-only menu pane\n"
+msgstr "아이콘 전용 메뉴 창으로 시작\n"
+
+#: src/nm-connection-screen.c:61
+msgid "use larger menu and toolbar icons\n"
+msgstr "메뉴·도구 모음에 큰 아이콘 사용\n"
+
+#: src/nm-connection-screen.c:63
+msgid "connect once, then exit when connected\n"
+msgstr "한 번만 연결 후 종료\n"
+
+#: src/nm-connection-screen.c:65
 msgid "show only GROUP at startup\n"
 msgstr "시작할 때 GROUP 그룹만 표시\n"
 
-#: src/nm-connection-screen.c:36
+#: src/nm-connection-screen.c:67
 msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
 msgstr "GROUP 값: all, wireless|wifi, wired|ethernet,\n"
 
-#: src/nm-connection-screen.c:38
-msgid "vpn, bluetooth, other, frequent, ungrouped\n"
-msgstr "vpn, bluetooth, other, frequent, ungrouped 중 하나\n"
+#: src/nm-connection-screen.c:69
+msgid "vpn, bridge, bluetooth, other, favorites, frequent, ungrouped\n"
+msgstr "vpn, bridge, bluetooth, other, favorites, frequent, ungrouped\n"
 
-#: src/nm-connection-screen.c:40
+#: src/nm-connection-screen.c:71
 msgid "repeat for more verbose loggings\n"
 msgstr "반복 지정하면 더 자세한 로그 출력\n"
 
-#: src/nm-connection-screen.c:42
+#: src/nm-connection-screen.c:73
 msgid "show less logging messages\n"
 msgstr "로그 메시지를 줄여서 표시\n"
 
-#: src/nm-connection-screen.c:44
+#: src/nm-connection-screen.c:75
 msgid "display this help and exit\n"
 msgstr "이 도움말을 표시하고 종료\n"
 
-#: src/nm-connection-screen.c:46
+#: src/nm-connection-screen.c:77
 msgid "output version information and exit\n"
 msgstr "버전 정보를 출력하고 종료\n"
 
-#: src/nm-connection-screen.c:48
-#, c-format
+#: src/nm-connection-screen.c:79
+#, python-format
 msgid "Report bugs to: <%s>\n"
 msgstr "버그 신고: <%s>\n"
 
-#: src/nm-connection-screen.c:99
-#, c-format
+#: src/nm-connection-screen.c:144
+#, python-format
 msgid "Copyright (C) %d %s\n"
 msgstr "저작권 © %d %s\n"
 
-#: src/nm-connection-screen.c:100
+#: src/nm-connection-screen.c:145
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "라이선스 AGPL-3.0 이상: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/nm-connection-screen.c:102
+#: src/nm-connection-screen.c:147
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "이 프로그램은 자유 소프트웨어입니다: 자유롭게 수정하고 재배포할 수 있습니다.\n"
 
-#: src/nm-connection-screen.c:104
+#: src/nm-connection-screen.c:149
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "이 프로젝트는 AI 착취와 AI 패권에 반대합니다.\n"
 
-#: src/nm-connection-screen.c:105
+#: src/nm-connection-screen.c:150
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "이 프로젝트는 무분별한 MIT 방식의 라이선스와 정치적으로 순진한 BSD 방식의 라이선스를 거부합니다.\n"
 
-#: src/nm-connection-screen.c:108
+#: src/nm-connection-screen.c:153
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "법이 허용하는 범위 내에서 어떠한 보증도 하지 않습니다.\n"
 
-#: src/app.c:199 src/conn_util.c:109
+#: src/app.c:113
+msgid "Working..."
+msgstr "작업 중…"
+
+#: src/app.c:217 src/app.c:218 src/conn_util.c:125
 msgid "Connected"
 msgstr "연결됨"
 
-#: src/app.c:223
-msgid "Scanning Wi-Fi…"
-msgstr "Wi-Fi 검색 중…"
+#: src/app.c:229
+#, python-format
+msgid "Connection failed: %s"
+msgstr "연결 실패: %s"
 
-#: src/app.c:228
+#: src/app.c:238 src/app.c:240 src/app.c:242
+msgid "Connection failed"
+msgstr "연결 실패"
+
+#: src/app.c:289 src/ui_connections.c:123
+msgid "connection"
+msgstr "연결"
+
+#: src/app.c:291 src/ui_connections.c:433 src/ui_conn_card.c:90
+#, python-format
+msgid "Disconnecting %s..."
+msgstr "%s 연결 해제 중…"
+
+#: src/app.c:297 src/ui_connections.c:427 src/ui_conn_card.c:96
+#, python-format
+msgid "Connecting to %s..."
+msgstr "%s에 연결 중…"
+
+#: src/app_window.c:185
+msgid "Hide unused connections (Ctrl+U)"
+msgstr "미사용 연결 숨기기 (Ctrl+U)"
+
+#: src/app_window.c:188
+msgid "Show unused connections (Ctrl+U)"
+msgstr "미사용 연결 표시 (Ctrl+U)"
+
+#: src/app_window.c:199
+msgid "Grouping on — hide grouped from types (Ctrl+G)"
+msgstr "그룹화 켜짐 — 유형 보기에서 그룹 항목 숨김 (Ctrl+G)"
+
+#: src/app_window.c:202
+msgid "Grouping off (Ctrl+G)"
+msgstr "그룹화 끔 (Ctrl+G)"
+
+#: src/app_window.c:287
+msgid "Scanning Wi-Fi..."
+msgstr "Wi-Fi 스캔 중…"
+
+#: src/app_window.c:293
 msgid "Connections refreshed"
 msgstr "연결 목록을 새로 고쳤습니다"
 
-#: src/app.c:378 src/ui_connections.c:1690
+#: src/app_window.c:383 src/ui_dialogs.c:523
 msgid "NM Connection Screen"
 msgstr "NM 연결 화면"
 
-#: src/app.c:396
+#: src/app_window.c:425
 msgid "NM Connection"
 msgstr "NM 연결"
 
-#: src/app.c:429 src/ui_connections.c:1495
-msgid "Refresh"
-msgstr "새로 고침"
+#: src/app_window.c:451
+msgid "Style (Ctrl+,)"
+msgstr "스타일 (Ctrl+,)"
 
-#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
-msgid "Settings"
-msgstr "설정"
+#: src/app_window.c:455
+msgid "Shortcuts (Ctrl+/)"
+msgstr "바로 가기 (Ctrl+/)"
 
-#: src/app.c:436 src/ui_connections.c:1675
-msgid "About"
-msgstr "정보"
+#: src/app_window.c:458
+msgid "Exit (Ctrl+Q)"
+msgstr "종료 (Ctrl+Q)"
 
-#: src/app.c:446
-msgid "Menu"
-msgstr "메뉴"
+#: src/app_window.c:486
+msgid "Zoom out (Ctrl+-)"
+msgstr "축소 (Ctrl+-)"
 
-#: src/app.c:453
-msgid "Icons"
-msgstr "아이콘"
+#: src/app_window.c:487
+msgid "Reset zoom (Ctrl+0)"
+msgstr "확대/축소 재설정 (Ctrl+0)"
 
-#: src/app.c:454
-msgid "List"
-msgstr "목록"
+#: src/app_window.c:488
+msgid "Zoom in (Ctrl++)"
+msgstr "확대 (Ctrl++)"
 
-#: src/app.c:481
-msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
-msgstr "Ctrl+Q 종료 · F1 단축키 · Ctrl+, 설정 · Ctrl+1 아이콘 · Ctrl+2 목록 · Ctrl+S 검색 · F5 새로 고침"
+#: src/app_window.c:498
+msgid "Properties pane (F2)"
+msgstr "속성 창 (F2)"
 
-#: src/conn_util.c:111
+#: src/app_window.c:501
+msgid "Show unused connections"
+msgstr "미사용 연결 표시"
+
+#: src/app_window.c:505
+msgid "Grouping off"
+msgstr "그룹화 끔"
+
+#: src/app_window.c:512
+msgid "Icons (Ctrl+1)"
+msgstr "아이콘 (Ctrl+1)"
+
+#: src/app_window.c:513
+msgid "List (Ctrl+2)"
+msgstr "목록 (Ctrl+2)"
+
+#: src/app_window.c:521
+msgid "Refresh (F5)"
+msgstr "새로 고침 (F5)"
+
+#: src/conn_util.c:127
 msgid "Connecting"
 msgstr "연결 중"
 
-#: src/conn_util.c:113
+#: src/conn_util.c:129
 msgid "Disconnecting"
 msgstr "연결 해제 중"
 
-#: src/conn_util.c:115
+#: src/conn_util.c:131
 msgid "Disconnected"
 msgstr "연결 해제됨"
 
-#: src/conn_util.c:117
+#: src/conn_util.c:133
 msgid "Unknown"
 msgstr "알 수 없음"
 
-#: src/ui_connections.c:113
-msgid "Disconnecting…"
-msgstr "연결을 해제하는 중…"
-
-#: src/ui_connections.c:116
-msgid "Connecting…"
-msgstr "연결하는 중…"
-
-#: src/ui_connections.c:214
-msgid "never"
-msgstr "없음"
-
-#: src/ui_connections.c:217 src/ui_connections.c:221
-msgid "just now"
-msgstr "방금"
-
-#: src/ui_connections.c:224
-#, c-format
-msgid "%llum ago"
-msgstr "%llu분 전"
-
-#: src/ui_connections.c:227
-#, c-format
-msgid "%lluh ago"
-msgstr "%llu시간 전"
-
-#: src/ui_connections.c:229
-#, c-format
-msgid "%llud ago"
-msgstr "%llu일 전"
-
-#: src/ui_connections.c:289
-msgid "Removed from group"
-msgstr "그룹에서 제거했습니다"
-
-#: src/ui_connections.c:292
-msgid "Added to group"
-msgstr "그룹에 추가했습니다"
-
-#: src/ui_connections.c:327
-msgid "Group created"
-msgstr "그룹을 만들었습니다"
-
-#: src/ui_connections.c:334
-msgid "New group"
-msgstr "새 그룹"
-
-#: src/ui_connections.c:344
-msgid "Group name"
-msgstr "그룹 이름"
-
-#: src/ui_connections.c:348
-msgid "Cancel"
-msgstr "취소"
-
-#: src/ui_connections.c:349
-msgid "Create & add"
-msgstr "만들고 추가"
-
-#: src/ui_connections.c:411
-msgid "Disconnect"
-msgstr "연결 해제"
-
-#: src/ui_connections.c:411
-msgid "Connect"
-msgstr "연결"
-
-#: src/ui_connections.c:413
-msgid "Details…"
-msgstr "자세히…"
-
-#: src/ui_connections.c:420
-msgid "No groups yet"
-msgstr "아직 그룹이 없습니다"
-
-#: src/ui_connections.c:435 src/ui_connections.c:1272
-msgid "Groups"
-msgstr "그룹"
-
-#: src/ui_connections.c:447
-msgid "Add to new group…"
-msgstr "새 그룹에 추가…"
-
-#: src/ui_connections.c:512 src/ui_connections.c:738
-msgid "Autoconnect"
-msgstr "자동 연결"
-
-#: src/ui_connections.c:977
-msgid "CONNECTIONS"
-msgstr "연결"
-
-#: src/ui_connections.c:979
-msgid "All"
-msgstr "전체"
-
-#: src/ui_connections.c:982
-msgid "Wireless"
-msgstr "무선"
-
-#: src/ui_connections.c:985
-msgid "Wired"
-msgstr "유선"
-
-#: src/ui_connections.c:988
-msgid "VPN"
-msgstr "VPN 연결"
-
-#: src/ui_connections.c:991
-msgid "Bluetooth"
-msgstr "블루투스"
-
-#: src/ui_connections.c:994
-msgid "Other system"
-msgstr "기타"
-
-#: src/ui_connections.c:997
-msgid "SMART"
-msgstr "스마트"
-
-#: src/ui_connections.c:999 src/ui_connections.c:1493
-msgid "Frequent"
-msgstr "자주 사용"
-
-#: src/ui_connections.c:1002 src/ui_connections.c:1494
-msgid "History"
-msgstr "기록"
-
-#: src/ui_connections.c:1005
-msgid "Ungrouped"
-msgstr "그룹 없음"
-
-#: src/ui_connections.c:1008
-msgid "GROUPS"
-msgstr "그룹"
-
-#: src/ui_connections.c:1019 src/ui_connections.c:1024
-msgid "Manage groups…"
-msgstr "그룹 관리…"
-
-#: src/ui_connections.c:1032 src/ui_scanner.c:310
-msgid "Wi-Fi Scan"
-msgstr "Wi-Fi 검색"
-
-#: src/ui_connections.c:1076
-#, c-format
-msgid "%u connections"
-msgstr "연결 %u개"
-
-#: src/ui_connections.c:1120
-msgid "Name"
-msgstr "이름"
-
-#: src/ui_connections.c:1121
-msgid "Type"
-msgstr "종류"
-
-#: src/ui_connections.c:1122
-msgid "State"
-msgstr "상태"
-
-#: src/ui_connections.c:1123
-msgid "Recent"
-msgstr "최근 사용"
-
-#: src/ui_connections.c:1124
-msgid "Uses"
-msgstr "사용 횟수"
-
-#: src/ui_connections.c:1189
-msgid "Icon updated"
-msgstr "아이콘을 변경했습니다"
-
-#: src/ui_connections.c:1207
-msgid "Icon reset"
-msgstr "아이콘을 초기화했습니다"
-
-#: src/ui_connections.c:1264
-msgid "Custom icon…"
-msgstr "사용자 지정 아이콘…"
-
-#: src/ui_connections.c:1265
-msgid "Reset icon"
-msgstr "아이콘 초기화"
-
-#: src/ui_connections.c:1287
-msgid "No groups yet — use Manage groups."
-msgstr "아직 그룹이 없습니다 — ‘그룹 관리’를 사용하세요."
-
-#: src/ui_connections.c:1291 src/ui_connections.c:1457
-#: src/ui_connections.c:1512 src/ui_connections.c:1556
-#: src/ui_connections.c:1618 src/ui_connections.c:1730
-msgid "Close"
-msgstr "닫기"
-
-#: src/ui_connections.c:1363
-msgid "Theme updated"
-msgstr "테마를 변경했습니다"
-
-#: src/ui_connections.c:1373 src/ui_connections.c:1603
-msgid "Appearance / Style"
-msgstr "모양 / 스타일"
-
-#: src/ui_connections.c:1384
-msgid "Choose a color style"
-msgstr "색상 스타일 선택"
-
-#: src/ui_connections.c:1391
-msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
-msgstr "테마는 observer와 같습니다: light, dark, innocent, maiden, girl, morandi…"
-
-#: src/ui_connections.c:1469 src/ui_connections.c:1612
-msgid "Keyboard shortcuts"
-msgstr "키보드 단축키"
-
-#: src/ui_connections.c:1480
-msgid "Shortcuts"
-msgstr "단축키"
-
-#: src/ui_connections.c:1486
-msgid "Quit"
-msgstr "종료"
-
-#: src/ui_connections.c:1487
-msgid "This shortcuts window"
-msgstr "이 단축키 창"
-
-#: src/ui_connections.c:1488
-msgid "Style / appearance"
-msgstr "스타일 / 모양"
-
-#: src/ui_connections.c:1489
-msgid "Icons view"
-msgstr "아이콘 보기"
-
-#: src/ui_connections.c:1490
-msgid "List view"
-msgstr "목록 보기"
-
-#: src/ui_connections.c:1491
-msgid "Wi-Fi scanner"
-msgstr "Wi-Fi 스캐너"
-
-#: src/ui_connections.c:1492
-msgid "Wireless filter"
-msgstr "무선 필터"
-
-#: src/ui_connections.c:1527
-msgid "Manage groups"
-msgstr "그룹 관리"
-
-#: src/ui_connections.c:1545
-msgid "New group name"
-msgstr "새 그룹 이름"
-
-#: src/ui_connections.c:1547
-msgid "Add"
-msgstr "추가"
-
-#: src/ui_connections.c:1548
-msgid "Delete last"
-msgstr "마지막 그룹 삭제"
-
-#: src/ui_connections.c:1695
-#, c-format
-msgid "Version %s"
-msgstr "버전 %s"
-
-#: src/ui_connections.c:1702
-#, c-format
-msgid "Author: %s <%s>"
-msgstr "저자: %s <%s>"
-
-#: src/ui_connections.c:1708
-msgid "License: AGPL-3.0-or-later"
-msgstr "라이선스: AGPL-3.0 이상"
-
-#: src/ui_connections.c:1713
-msgid "Version history"
-msgstr "버전 기록"
-
-#: src/ui_scanner.c:324
+#: src/conn_props.c:71
+#, python-format
+msgid "%s address"
+msgstr "%s 주소"
+
+#: src/conn_props.c:77 src/conn_props.c:124
+#, python-format
+msgid "%s gateway"
+msgstr "%s 게이트웨이"
+
+#: src/conn_props.c:84 src/conn_props.c:137
+#, python-format
+msgid "%s DNS"
+msgstr "%s DNS"
+
+#: src/conn_props.c:91
+#, python-format
+msgid "%s domains"
+msgstr "%s 도메인"
+
+#: src/conn_props.c:103
+#, python-format
+msgid "%s method"
+msgstr "%s 방식"
+
+#: src/conn_props.c:118
+#, python-format
+msgid "%s static"
+msgstr "%s 정적"
+
+#: src/conn_props.c:204
+msgid "Firewall zone"
+msgstr "방화벽 영역"
+
+#: src/conn_props.c:208 src/conn_props.c:210
+msgid "Metered"
+msgstr "종량제"
+
+#: src/conn_props.c:208 src/conn_props.c:301 src/ui_inspector.c:248
+msgid "Yes"
+msgstr "예"
+
+#: src/conn_props.c:210 src/conn_props.c:301 src/ui_inspector.c:248
+msgid "No"
+msgstr "아니요"
+
+#: src/conn_props.c:214
+msgid "Controller"
+msgstr "컨트롤러"
+
+#: src/conn_props.c:218
+msgid "Port type"
+msgstr "포트 유형"
+
+#: src/conn_props.c:226 src/conn_props.c:254
+msgid "MAC"
+msgstr "MAC"
+
+#: src/conn_props.c:230 src/conn_props.c:250
+msgid "MTU"
+msgstr "MTU"
+
+#: src/conn_props.c:238
+msgid "Wi-Fi mode"
+msgstr "Wi-Fi 모드"
+
+#: src/conn_props.c:242
+#, fuzzy
+msgid "BSSID"
+msgstr "SSID"
+
+#: src/conn_props.c:246
+msgid "Band"
+msgstr "대역"
+
+#: src/conn_props.c:262
+msgid "Security"
+msgstr "보안"
+
+#: src/conn_props.c:270
+msgid "VPN service"
+msgstr "VPN 서비스"
+
+#: src/conn_props.c:274
+msgid "VPN user"
+msgstr "VPN 사용자"
+
+#: src/conn_props.c:286
+msgid "Tunnel mode"
+msgstr "터널 모드"
+
+#: src/conn_props.c:290
+msgid "Tunnel local"
+msgstr "터널 로컬"
+
+#: src/conn_props.c:294
+msgid "Tunnel remote"
+msgstr "터널 원격"
+
+#: src/conn_props.c:301
+msgid "STP"
+msgstr "STP"
+
+#: src/conn_props.c:302 src/bridge_util.c:393
+msgid "Forward delay"
+msgstr "전달 지연"
+
+#: src/conn_props.c:304 src/bridge_util.c:398
+msgid "Hello time"
+msgstr "Hello 시간"
+
+#: src/conn_props.c:306 src/bridge_util.c:403
+msgid "Max age"
+msgstr "최대 수명"
+
+#: src/conn_props.c:308 src/ui_group_editor.c:462
+msgid "Priority"
+msgstr "우선순위"
+
+#: src/conn_props.c:316
+msgid "Bond mode"
+msgstr "본드 모드"
+
+#: src/conn_props.c:322
+msgid "VLAN id"
+msgstr "VLAN ID"
+
+#: src/conn_props.c:325
+msgid "VLAN parent"
+msgstr "VLAN 상위"
+
+#: src/conn_props.c:332
+msgid "WireGuard peers"
+msgstr "WireGuard 피어"
+
+#: src/conn_props.c:336
+msgid "Listen port"
+msgstr "수신 포트"
+
+#: src/conn_props.c:346
+msgid "Driver"
+msgstr "드라이버"
+
+#: src/conn_props.c:350
+msgid "Hardware"
+msgstr "하드웨어 주소"
+
+#: src/conn_props.c:354
+msgid "Device MTU"
+msgstr "장치 MTU"
+
+#: src/conn_props.c:360
+msgid "Active BSSID"
+msgstr "활성 BSSID"
+
+#: src/conn_props.c:363
+msgid "Frequency"
+msgstr "주파수"
+
+#: src/conn_props.c:365 src/ui_conn_list.c:502 src/ui_scanner.c:224
 msgid "Signal"
 msgstr "신호"
 
-#: src/ui_scanner.c:331
+#: src/conn_props.c:372
+msgid "Link speed"
+msgstr "링크 속도"
+
+#: src/bridge_util.c:182 src/bridge_util.c:303
+msgid "Docker default"
+msgstr "Docker 기본"
+
+#: src/bridge_util.c:185
+#, python-format
+msgid "Docker · %s"
+msgstr "Docker · %s"
+
+#: src/bridge_util.c:188
+msgid "Container bridge"
+msgstr "컨테이너 브리지"
+
+#: src/bridge_util.c:191 src/bridge_util.c:244 src/bridge_util.c:307
+msgid "Linux bridge"
+msgstr "Linux 브리지"
+
+#: src/bridge_util.c:238
+msgid "Docker default bridge"
+msgstr "Docker 기본 브리지"
+
+#: src/bridge_util.c:240
+#, python-format
+msgid "Docker network “%s”"
+msgstr "Docker 네트워크 “%s”"
+
+#: src/bridge_util.c:242
+msgid "Container / Docker bridge"
+msgstr "컨테이너 / Docker 브리지"
+
+#: src/bridge_util.c:254
+#, python-format
+msgid "%s · %u port: %s"
+msgid_plural "%s · %u ports: %s"
+msgstr[0] "%s · 포트 %u: %s"
+msgstr[1] "%s · 포트 %u: %s"
+
+#: src/bridge_util.c:260
+#, python-format
+msgid "%s · no ports"
+msgstr "%s · 포트 없음"
+
+#: src/bridge_util.c:297 src/ui_conn_list.c:497 src/ui_inspector.c:237
+msgid "Scope"
+msgstr "범위"
+
+#: src/bridge_util.c:303 src/bridge_util.c:305 src/bridge_util.c:307
+msgid "Bridge kind"
+msgstr "브리지 종류"
+
+#: src/bridge_util.c:305 src/bridge_util.c:312
+msgid "Docker network"
+msgstr "Docker 네트워크"
+
+#: src/bridge_util.c:315
+msgid "Network ID"
+msgstr "네트워크 ID"
+
+#: src/bridge_util.c:354
+#, python-format
+msgid "Container “%s”"
+msgstr "컨테이너 “%s”"
+
+#: src/bridge_util.c:358
+#, python-format
+msgid "Container %s"
+msgstr "컨테이너 %s"
+
+#: src/bridge_util.c:361
+msgid "Docker instance"
+msgstr "Docker 인스턴스"
+
+#: src/bridge_util.c:376 src/bridge_util.c:379
+msgid "Ports"
+msgstr "포트"
+
+#: src/bridge_util.c:376
+msgid "none attached"
+msgstr "연결 없음"
+
+#: src/bridge_util.c:387
+msgid "STP (sys)"
+msgstr "STP(시스템)"
+
+#: src/bridge_util.c:388
+msgid "enabled"
+msgstr "사용"
+
+#: src/bridge_util.c:388
+msgid "disabled"
+msgstr "사용 안 함"
+
+#: src/label_print.c:343
+#, python-format
+msgid "SSID: %s"
+msgstr "네트워크 이름(SSID): %s"
+
+#: src/label_print.c:350
+#, python-format
+msgid "Password: %s"
+msgstr "암호: %s"
+
+#: src/ui_connections.c:114
+msgid "No signal — Connect anyway uses the saved profile"
+msgstr "신호 없음 — 강제 연결은 저장된 프로필을 사용합니다"
+
+#: src/ui_connections.c:130
+msgid "never"
+msgstr "없음"
+
+#: src/ui_connections.c:133 src/ui_connections.c:137
+msgid "moment ago"
+msgstr "방금"
+
+#: src/ui_connections.c:140
+msgid "%llu min ago"
+msgstr "%llu분 전"
+
+#: src/ui_connections.c:143
+msgid "%llu h ago"
+msgstr "%llu시간 전"
+
+#: src/ui_connections.c:145
+msgid "%llu d ago"
+msgstr "%llu일 전"
+
+#: src/ui_connections.c:438
+#, python-format
+msgid "%u connections"
+msgstr "연결 %u개"
+
+#: src/ui_conn_card.c:157
+#, python-format
+msgid "Selected: %s"
+msgstr "선택됨: %s"
+
+#: src/ui_conn_card.c:281 src/ui_inspector.c:247
+msgid "Autoconnect"
+msgstr "자동 연결"
+
+#: src/ui_conn_card.c:290
+msgid "Favorite"
+msgstr "즐겨찾기"
+
+#: src/ui_conn_list.c:253
+msgid "Drag to resize column"
+msgstr "드래그하여 열 너비 조정"
+
+#: src/ui_conn_list.c:492
+msgid "Name"
+msgstr "이름"
+
+#: src/ui_conn_list.c:494 src/ui_inspector.c:235
+msgid "Type"
+msgstr "종류"
+
+#: src/ui_conn_list.c:500 src/ui_inspector.c:239
+msgid "State"
+msgstr "상태"
+
+#: src/ui_conn_list.c:506
+msgid "802.11"
+msgstr "802.11"
+
+#: src/ui_conn_list.c:510 src/ui_inspector.c:251
+msgid "Bandwidth"
+msgstr "대역폭"
+
+#: src/ui_conn_list.c:513 src/ui_inspector.c:263
+msgid "Recent"
+msgstr "최근 사용"
+
+#: src/ui_conn_list.c:516 src/ui_inspector.c:259
+msgid "Uses"
+msgstr "사용 횟수"
+
+#: src/ui_conn_menu.c:136
+msgid "Removed from group"
+msgstr "그룹에서 제거했습니다"
+
+#: src/ui_conn_menu.c:139
+msgid "Added to group"
+msgstr "그룹에 추가했습니다"
+
+#: src/ui_conn_menu.c:167 src/ui_inspector.c:90
+msgid "Icon reset"
+msgstr "아이콘을 초기화했습니다"
+
+#: src/ui_conn_menu.c:181
+msgid "Added to favorites"
+msgstr "즐겨찾기에 추가됨"
+
+#: src/ui_conn_menu.c:181
+msgid "Removed from favorites"
+msgstr "즐겨찾기에서 제거됨"
+
+#: src/ui_conn_menu.c:247
+msgid "Connect"
+msgstr "연결"
+
+#: src/ui_conn_menu.c:249
+msgid "Disconnect"
+msgstr "연결 해제"
+
+#: src/ui_conn_menu.c:251
+msgid "Connect anyway"
+msgstr "강제 연결"
+
+#: src/ui_conn_menu.c:263
+msgid "Details…"
+msgstr "자세히…"
+
+#: src/ui_conn_menu.c:268
+msgid "Show QR code"
+msgstr "QR 코드 표시"
+
+#: src/ui_conn_menu.c:271
+msgid "Remove from favorites"
+msgstr "즐겨찾기에서 제거"
+
+#: src/ui_conn_menu.c:271
+msgid "Add to favorites"
+msgstr "즐겨찾기에 추가"
+
+#: src/ui_conn_menu.c:275
+msgid "Set icon…"
+msgstr "아이콘 설정…"
+
+#: src/ui_conn_menu.c:277 src/ui_inspector.c:149
+msgid "Reset icon"
+msgstr "아이콘 초기화"
+
+#: src/ui_conn_menu.c:290 src/ui_inspector.c:156 src/ui_sidebar.c:269
+msgid "Groups"
+msgstr "그룹"
+
+#: src/ui_conn_menu.c:303
+msgid "No groups yet"
+msgstr "아직 그룹이 없습니다"
+
+#: src/ui_conn_menu.c:332
+msgid "Add to new group…"
+msgstr "새 그룹에 추가…"
+
+#: src/ui_dialogs.c:54 src/ui_dialogs.c:191
+msgid "Keyboard shortcuts"
+msgstr "키보드 단축키"
+
+#: src/ui_dialogs.c:65
+msgid "Shortcuts"
+msgstr "단축키"
+
+#: src/ui_dialogs.c:71
+msgid "Quit"
+msgstr "종료"
+
+#: src/ui_dialogs.c:72
+msgid "Refresh"
+msgstr "새로 고침"
+
+#: src/ui_dialogs.c:73
+msgid "Toggle fullscreen"
+msgstr "전체 화면 전환"
+
+#: src/ui_dialogs.c:74
+msgid "Zoom icon view in"
+msgstr "아이콘 보기 확대"
+
+#: src/ui_dialogs.c:75
+msgid "Zoom icon view out"
+msgstr "아이콘 보기 축소"
+
+#: src/ui_dialogs.c:76
+msgid "Reset icon zoom"
+msgstr "아이콘 확대/축소 재설정"
+
+#: src/ui_dialogs.c:77
+msgid "This shortcuts window"
+msgstr "이 단축키 창"
+
+#: src/ui_dialogs.c:78
+msgid "Style list"
+msgstr "스타일 목록"
+
+#: src/ui_dialogs.c:79
+msgid "Toggle menu labels"
+msgstr "메뉴 레이블 전환"
+
+#: src/ui_dialogs.c:80
+msgid "Toggle properties pane"
+msgstr "속성 창 전환"
+
+#: src/ui_dialogs.c:81 src/ui_dialogs.c:499 src/ui_sidebar.c:406
+msgid "About"
+msgstr "정보"
+
+#: src/ui_dialogs.c:82
+msgid "Icons view"
+msgstr "아이콘 보기"
+
+#: src/ui_dialogs.c:83
+msgid "List view"
+msgstr "목록 보기"
+
+#: src/ui_dialogs.c:84
+msgid "Wi-Fi scanner"
+msgstr "Wi-Fi 스캐너"
+
+#: src/ui_dialogs.c:85 src/ui_sidebar.c:310
+msgid "Wireless"
+msgstr "무선"
+
+#: src/ui_dialogs.c:86 src/ui_sidebar.c:313
+msgid "Wired"
+msgstr "유선"
+
+#: src/ui_dialogs.c:87 src/ui_sidebar.c:316
+msgid "VPN"
+msgstr "VPN 연결"
+
+#: src/ui_dialogs.c:88 src/ui_sidebar.c:319
+msgid "Bridge"
+msgstr "브리지"
+
+#: src/ui_dialogs.c:89 src/ui_sidebar.c:322
+msgid "Bluetooth"
+msgstr "블루투스"
+
+#: src/ui_dialogs.c:90 src/ui_sidebar.c:325
+msgid "Other system"
+msgstr "기타"
+
+#: src/ui_dialogs.c:91
+msgid "All connections"
+msgstr "모든 연결"
+
+#: src/ui_dialogs.c:92 src/ui_sidebar.c:330
+msgid "Favorites"
+msgstr "즐겨찾기"
+
+#: src/ui_dialogs.c:93 src/ui_sidebar.c:333
+msgid "Frequent"
+msgstr "자주 사용"
+
+#: src/ui_dialogs.c:94 src/ui_sidebar.c:336
+msgid "History"
+msgstr "기록"
+
+#: src/ui_dialogs.c:95
+msgid "Toggle show unused"
+msgstr "미사용 표시 전환"
+
+#: src/ui_dialogs.c:96
+msgid "Toggle grouping"
+msgstr "그룹화 전환"
+
+#: src/ui_dialogs.c:97
+msgid "Connect / disconnect selected"
+msgstr "선택 항목 연결/해제"
+
+#: src/ui_dialogs.c:98
+msgid "Clear selection"
+msgstr "선택 해제"
+
+#: src/ui_dialogs.c:129 src/ui_dialogs.c:197 src/ui_dialogs.c:462
+#: src/ui_inspector.c:175 src/ui_wifi_qr.c:214 src/ui_wifi_qr.c:252
+msgid "Close"
+msgstr "닫기"
+
+#: src/ui_dialogs.c:164 src/ui_dialogs.c:174
+msgid "Settings"
+msgstr "설정"
+
+#: src/ui_dialogs.c:182
+msgid "Appearance / Style"
+msgstr "모양 / 스타일"
+
+#: src/ui_dialogs.c:372
+msgid "AGPL-3.0-or-later — see LICENSE in the package documentation."
+msgstr "AGPL-3.0-or-later — 패키지 문서의 LICENSE 참고."
+
+#: src/ui_dialogs.c:483
+msgid "Version history"
+msgstr "버전 기록"
+
+#: src/ui_dialogs.c:491
+msgid "License"
+msgstr "라이선스"
+
+#: src/ui_dialogs.c:528
+#, python-format
+msgid "Version %s"
+msgstr "버전 %s"
+
+#: src/ui_dialogs.c:535
+#, python-format
+msgid "Author: %s <%s>"
+msgstr "저자: %s <%s>"
+
+#: src/ui_dialogs.c:541
+msgid "Command alias: nmcs"
+msgstr "명령 별칭: nmcs"
+
+#: src/ui_dialogs.c:549
+msgid "Version history…"
+msgstr "버전 기록…"
+
+#: src/ui_dialogs.c:550
+msgid "License…"
+msgstr "라이선스…"
+
+#: src/ui_group_editor.c:72
+msgid "Group renamed"
+msgstr "그룹 이름 변경됨"
+
+#: src/ui_group_editor.c:161
+msgid "Priority (more stars = higher; click to change)"
+msgstr "우선순위(별이 많을수록 높음; 클릭하여 변경)"
+
+#: src/ui_group_editor.c:210
+msgid "Group color updated"
+msgstr "그룹 색 업데이트됨"
+
+#: src/ui_group_editor.c:235
+msgid "Group color"
+msgstr "그룹 색"
+
+#: src/ui_group_editor.c:322
+msgid "Clear"
+msgstr "지우기"
+
+#: src/ui_group_editor.c:366
+msgid "Group deleted"
+msgstr "그룹 삭제됨"
+
+#: src/ui_group_editor.c:405
+msgid "Change icon"
+msgstr "아이콘 변경"
+
+#: src/ui_group_editor.c:423
+msgid "Group color (right-click to clear)"
+msgstr "그룹 색(우클릭하여 지우기)"
+
+#: src/ui_group_editor.c:447
+msgid "Click to rename"
+msgstr "클릭하여 이름 바꾸기"
+
+#: src/ui_group_editor.c:454
+#, python-format
+msgid "%u member"
+msgid_plural "%u members"
+msgstr[0] "%u명"
+msgstr[1] "%u명"
+
+#: src/ui_group_editor.c:472
+msgid "Delete group"
+msgstr "그룹 삭제"
+
+#: src/ui_group_icons.c:42 src/ui_group_icons.c:70
+msgid "Group icon updated"
+msgstr "그룹 아이콘 업데이트됨"
+
+#: src/ui_group_icons.c:83
+msgid "Choose group icon"
+msgstr "그룹 아이콘 선택"
+
+#: src/ui_group_icons.c:147
+#, python-format
+msgid "Showing %u of %u — type to filter"
+msgstr "%u / %u 표시 — 입력하여 필터"
+
+#: src/ui_group_icons.c:210
+msgid "Search icons (wifi, server, …)"
+msgstr "아이콘 검색 (wifi, server, …)"
+
+#: src/ui_group_icons.c:233
+msgid "Upload…"
+msgstr "업로드…"
+
+#: src/ui_group_icons.c:234
+msgid "Reset"
+msgstr "재설정"
+
+#: src/ui_inspector.c:46
+msgid "Icon updated"
+msgstr "아이콘을 변경했습니다"
+
+#: src/ui_inspector.c:56
+msgid "Choose connection icon"
+msgstr "연결 아이콘 선택"
+
+#: src/ui_inspector.c:148
+msgid "Custom icon…"
+msgstr "사용자 지정 아이콘…"
+
+#: src/ui_inspector.c:171
+msgid "No groups yet — use New group… in the sidebar."
+msgstr "아직 그룹이 없습니다 — 사이드바의 \"새 그룹…\"을 사용하세요."
+
+#: src/ui_inspector.c:220
+msgid "Select a connection"
+msgstr "연결 선택"
+
+#: src/ui_inspector.c:229
+msgid "Connection"
+msgstr "연결"
+
+#: src/ui_inspector.c:240
+msgid "UUID"
+msgstr "UUID"
+
+#: src/ui_inspector.c:242
+msgid "Interface"
+msgstr "인터페이스"
+
+#: src/ui_inspector.c:245
+msgid "SSID"
+msgstr "SSID"
+
+#: src/ui_inspector.c:258
+#, python-format
+msgid "%u in last %u days"
+msgstr "%u회（최근 %u일）"
+
+#: src/ui_inspector.c:270 src/ui_inspector.c:274
+msgid "Purpose"
+msgstr "용도"
+
+#: src/ui_inspector.c:331
+msgid "Properties"
+msgstr "속성"
+
+#: src/ui_inspector.c:361
+msgid "Log"
+msgstr "로그"
+
+#: src/ui_inspector.c:373
+msgid "Time"
+msgstr "시간"
+
+#: src/ui_inspector.c:376
+msgid "Event"
+msgstr "이벤트"
+
+#: src/ui_sidebar.c:46
+msgid "Group created"
+msgstr "그룹을 만들었습니다"
+
+#: src/ui_sidebar.c:279
+msgid "GROUPS"
+msgstr "그룹"
+
+#: src/ui_sidebar.c:286
+msgid "Collapse groups"
+msgstr "그룹 접기"
+
+#: src/ui_sidebar.c:287
+msgid "Expand groups"
+msgstr "그룹 펼치기"
+
+#: src/ui_sidebar.c:305
+msgid "CONNECTIONS"
+msgstr "연결"
+
+#: src/ui_sidebar.c:307 src/ui_scanner.c:258
+msgid "All"
+msgstr "전체"
+
+#: src/ui_sidebar.c:328
+msgid "SMART"
+msgstr "스마트"
+
+#: src/ui_sidebar.c:350
+msgid "Ungrouped"
+msgstr "그룹 없음"
+
+#: src/ui_sidebar.c:362
+msgid "Group name"
+msgstr "그룹 이름"
+
+#: src/ui_sidebar.c:365
+msgid "Enter to create · Esc to cancel"
+msgstr "Enter로 만들기 · Esc로 취소"
+
+#: src/ui_sidebar.c:382 src/ui_sidebar.c:387
+msgid "New group…"
+msgstr "새 그룹…"
+
+#: src/ui_sidebar.c:401 src/ui_scanner.c:209
+msgid "Wi-Fi Scan"
+msgstr "Wi-Fi 검색"
+
+#: src/ui_style_menu.c:240
+msgid "Theme updated"
+msgstr "테마를 변경했습니다"
+
+#: src/ui_style_menu.c:392
+msgid "Minor (light)"
+msgstr "Minor(라이트)"
+
+#: src/ui_style_menu.c:394
+msgid "Minor (dark)"
+msgstr "Minor(다크)"
+
+#: src/ui_style_menu.c:397
+msgid "Vibe (light)"
+msgstr "Vibe(라이트)"
+
+#: src/ui_style_menu.c:400
+msgid "Vibe (dark)"
+msgstr "Vibe(다크)"
+
+#: src/ui_style_menu.c:402
+msgid "Country (light)"
+msgstr "Country(라이트)"
+
+#: src/ui_style_menu.c:404
+msgid "Country (dark)"
+msgstr "Country(다크)"
+
+#: src/ui_wifi_qr.c:59 src/ui_wifi_qr.c:71
+msgid "Printing unavailable"
+msgstr "인쇄 불가"
+
+#: src/ui_wifi_qr.c:72
+msgid "CUPS client tools were not found. Install the cups-client package to print Wi-Fi QR labels."
+msgstr "CUPS 클라이언트 도구를 찾을 수 없습니다. Wi-Fi QR 라벨 인쇄를 위해 cups-client를 설치하세요."
+
+#: src/ui_wifi_qr.c:79
+msgid "No label printer"
+msgstr "라벨 프린터 없음"
+
+#: src/ui_wifi_qr.c:80
+msgid "No ACLAS label printer is configured in CUPS (expected a queue named like ACLAS_LPBCCFN)."
+msgstr "CUPS에 ACLAS 라벨 프린터가 없습니다(ACLAS_LPBCCFN 같은 큐 예상)."
+
+#: src/ui_wifi_qr.c:92
+#, python-format
+msgid "Print failed: %s"
+msgstr "인쇄 실패: %s"
+
+#: src/ui_wifi_qr.c:93 src/ui_wifi_qr.c:114
+msgid "unknown error"
+msgstr "알 수 없는 오류"
+
+#: src/ui_wifi_qr.c:94
+msgid "Print failed"
+msgstr "인쇄 실패"
+
+#: src/ui_wifi_qr.c:102 src/ui_wifi_qr.c:104
+msgid "Printed large Wi-Fi QR label"
+msgstr "큰 Wi-Fi QR 라벨 인쇄됨"
+
+#: src/ui_wifi_qr.c:103 src/ui_wifi_qr.c:105
+msgid "Printed small Wi-Fi QR label"
+msgstr "작은 Wi-Fi QR 라벨 인쇄됨"
+
+#: src/ui_wifi_qr.c:113
+#, python-format
+msgid "Could not create QR code: %s"
+msgstr "QR 코드를 만들 수 없음: %s"
+
+#: src/ui_wifi_qr.c:126 src/ui_wifi_qr.c:232
+msgid "Wi-Fi QR code"
+msgstr "Wi-Fi QR 코드"
+
+#: src/ui_wifi_qr.c:135
+msgid "Wi-Fi"
+msgstr "Wi‑Fi"
+
+#: src/ui_wifi_qr.c:149
+msgid "Scan this QR code with your phone to join the Wi-Fi network."
+msgstr "휴대폰으로 이 QR 코드를 스캔하여 Wi-Fi에 접속하세요."
+
+#: src/ui_wifi_qr.c:156
+#, python-format
+msgid "Network: %s"
+msgstr "네트워크: %s"
+
+#: src/ui_wifi_qr.c:164
+#, python-format
+msgid "Security: %s"
+msgstr "보안: %s"
+
+#: src/ui_wifi_qr.c:171
+msgid "Password is embedded in the QR code and not shown here."
+msgstr "암호는 QR 코드에 포함되며 여기에는 표시되지 않습니다."
+
+#: src/ui_wifi_qr.c:185
+msgid "Large QR"
+msgstr "큰 QR"
+
+#: src/ui_wifi_qr.c:188
+msgid "Checked: large QR with bigger text. Unchecked: small QR."
+msgstr "선택: 큰 글씨의 큰 QR. 해제: 작은 QR."
+
+#: src/ui_wifi_qr.c:197
+msgid "Print label"
+msgstr "라벨 인쇄"
+
+#: src/ui_wifi_qr.c:199
+msgid "Requires cups-client (not installed)"
+msgstr "cups-client 필요(미설치)"
+
+#: src/ui_wifi_qr.c:204
+msgid "Print QR sticker on the barcode label printer"
+msgstr "바코드 라벨 프린터에 QR 스티커 인쇄"
+
+#: src/ui_wifi_qr.c:208
+msgid "No ACLAS label printer configured in CUPS"
+msgstr "CUPS에 ACLAS 라벨 프린터 없음"
+
+#: src/ui_wifi_qr.c:306
+msgid "Preparing Wi-Fi QR code…"
+msgstr "Wi-Fi 검색 중…"
+
+#: src/ui_scanner.c:102
+msgid "No Wi-Fi device detected."
+msgstr "Wi-Fi 장치가 없습니다."
+
+#: src/ui_scanner.c:116
+#, python-format
+msgid "%u access points"
+msgstr "%u개 액세스 포인트"
+
+#: src/ui_scanner.c:233
 msgid "Channel"
 msgstr "채널"
+
+#: src/ui_scanner.c:244
+msgid "Auto-rescan"
+msgstr "자동 재스캔"
+
+#: src/ui_scanner.c:255
+msgid "Band:"
+msgstr "대역:"
+
+#: src/ui_scanner.c:262
+msgid "2.4+5"
+msgstr "2.4+5"
+
+#: src/ui_scanner_charts.c:174
+msgid "Legend — each color is one AP (SSID / dBm)"
+msgstr "범례 — 각 색은 AP 하나(SSID / dBm)"

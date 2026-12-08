@@ -1,4 +1,37 @@
 /* Layout only. Keep the desktop's base font size and the active theme's colors. */
+.ncs-sidebar-clip {
+  min-width: 0;
+}
+
+.ncs-sidebar-inner {
+  padding: 0 10px 8px 10px;
+}
+
+/* Compact rail: drop side padding so icons sit on the center line. */
+.ncs-sidebar-compact .ncs-sidebar-inner {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.ncs-sidebar-compact .ncs-sidebar-footer {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.ncs-sidebar-compact button.ncs-nav-item {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+button.ncs-nav-item {
+  padding: 4px 6px;
+}
+
+/* -l/--large: larger chrome icons + raised UI font. */
+window.ncs-window.ncs-large {
+  font-size: 1.25em;
+}
+
 .ncs-brand,
 .ncs-panel-title {
   font-size: 1.1em;
@@ -39,6 +72,17 @@
   opacity: 0.55;
 }
 
-.ncs-log-view {
-  font-family: monospace;
+/* Log body matches Time/Event column headers (.ncs-muted → 0.9em). */
+.ncs-log-time,
+.ncs-log-event {
+  font-size: 0.9em;
+}
+
+.ncs-log-list {
+  background: transparent;
+}
+
+.ncs-log-list > row {
+  padding: 0;
+  min-height: 0;
 }

@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: nm-connection-screen 0.1.0\n"
-"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
-"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 21:16+0800\n"
 "PO-Revision-Date: 2026-12-04 20:40+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/nm-connection-screen.c:27
+#: src/nm-connection-screen.c:52
 msgid ""
 "Usage: nm-connection-screen [OPTION]...\n"
 "Touchscreen-friendly NetworkManager connection manager.\n"
@@ -25,416 +25,1115 @@ msgstr ""
 "Aufruf: nm-connection-screen [OPTION]...\n"
 "Touchscreen-freundliche Verbindungsverwaltung für NetworkManager.\n"
 
-#: src/nm-connection-screen.c:32
+#: src/nm-connection-screen.c:57
 msgid "start in fullscreen mode\n"
 msgstr "im Vollbildmodus starten\n"
 
-#: src/nm-connection-screen.c:34
+#: src/nm-connection-screen.c:59
+msgid "start with icon-only menu pane\n"
+msgstr "mit nur-Icon-Menüleiste starten\n"
+
+#: src/nm-connection-screen.c:61
+msgid "use larger menu and toolbar icons\n"
+msgstr "größere Menü- und Symbolleisten-Icons verwenden\n"
+
+#: src/nm-connection-screen.c:63
+msgid "connect once, then exit when connected\n"
+msgstr "einmal verbinden, dann nach Verbindung beenden\n"
+
+#: src/nm-connection-screen.c:65
 msgid "show only GROUP at startup\n"
 msgstr "beim Start nur GROUP anzeigen\n"
 
-#: src/nm-connection-screen.c:36
+#: src/nm-connection-screen.c:67
 msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
 msgstr "GROUP ist eines von: all, wireless|wifi, wired|ethernet,\n"
 
-#: src/nm-connection-screen.c:38
-msgid "vpn, bluetooth, other, frequent, ungrouped\n"
-msgstr "vpn, bluetooth, other, frequent oder ungrouped\n"
+#: src/nm-connection-screen.c:69
+msgid "vpn, bridge, bluetooth, other, favorites, frequent, ungrouped\n"
+msgstr "vpn, bridge, bluetooth, other, favorites, frequent, ungrouped\n"
 
-#: src/nm-connection-screen.c:40
+#: src/nm-connection-screen.c:71
 msgid "repeat for more verbose loggings\n"
 msgstr "mehrfach angeben für ausführlichere Protokollierung\n"
 
-#: src/nm-connection-screen.c:42
+#: src/nm-connection-screen.c:73
 msgid "show less logging messages\n"
 msgstr "weniger Protokollmeldungen anzeigen\n"
 
-#: src/nm-connection-screen.c:44
+#: src/nm-connection-screen.c:75
 msgid "display this help and exit\n"
 msgstr "diese Hilfe anzeigen und beenden\n"
 
-#: src/nm-connection-screen.c:46
+#: src/nm-connection-screen.c:77
 msgid "output version information and exit\n"
 msgstr "Versionsinformationen ausgeben und beenden\n"
 
-#: src/nm-connection-screen.c:48
-#, c-format
+#: src/nm-connection-screen.c:79
+#, python-format
 msgid "Report bugs to: <%s>\n"
 msgstr "Fehler melden an: <%s>\n"
 
-#: src/nm-connection-screen.c:99
-#, c-format
+#: src/nm-connection-screen.c:144
+#, python-format
 msgid "Copyright (C) %d %s\n"
 msgstr "Copyright © %d %s\n"
 
-#: src/nm-connection-screen.c:100
+#: src/nm-connection-screen.c:145
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "Lizenz AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/nm-connection-screen.c:102
+#: src/nm-connection-screen.c:147
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "Dies ist freie Software: Sie dürfen sie verändern und weitergeben.\n"
 
-#: src/nm-connection-screen.c:104
+#: src/nm-connection-screen.c:149
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "Dieses Projekt wendet sich gegen KI-Ausbeutung und KI-Hegemonie.\n"
 
-#: src/nm-connection-screen.c:105
+#: src/nm-connection-screen.c:150
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "Dieses Projekt lehnt gedankenlose Lizenzen nach MIT-Art und politisch naive Lizenzen nach BSD-Art ab.\n"
 
-#: src/nm-connection-screen.c:108
+#: src/nm-connection-screen.c:153
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "Es gibt KEINE GARANTIE, soweit gesetzlich zulässig.\n"
 
-#: src/app.c:199 src/conn_util.c:109
+#: src/app.c:113
+msgid "Working..."
+msgstr "Beschäftigt…"
+
+#: src/app.c:217 src/app.c:218 src/conn_util.c:125
 msgid "Connected"
 msgstr "Verbunden"
 
-#: src/app.c:223
-msgid "Scanning Wi-Fi…"
+#: src/app.c:229
+#, python-format
+msgid "Connection failed: %s"
+msgstr "Verbindung fehlgeschlagen: %s"
+
+#: src/app.c:238 src/app.c:240 src/app.c:242
+msgid "Connection failed"
+msgstr "Verbindung fehlgeschlagen"
+
+#: src/app.c:289 src/ui_connections.c:123
+msgid "connection"
+msgstr "Verbindung"
+
+#: src/app.c:291 src/ui_connections.c:433 src/ui_conn_card.c:90
+#, python-format
+msgid "Disconnecting %s..."
+msgstr "Trenne %s…"
+
+#: src/app.c:297 src/ui_connections.c:427 src/ui_conn_card.c:96
+#, python-format
+msgid "Connecting to %s..."
+msgstr "Verbinde mit %s…"
+
+#: src/app_window.c:185
+msgid "Hide unused connections (Ctrl+U)"
+msgstr "Ungenutzte Verbindungen ausblenden (Strg+U)"
+
+#: src/app_window.c:188
+msgid "Show unused connections (Ctrl+U)"
+msgstr "Ungenutzte Verbindungen anzeigen (Strg+U)"
+
+#: src/app_window.c:199
+msgid "Grouping on — hide grouped from types (Ctrl+G)"
+msgstr "Gruppierung an — gruppierte in Typansichten ausblenden (Strg+G)"
+
+#: src/app_window.c:202
+msgid "Grouping off (Ctrl+G)"
+msgstr "Gruppierung aus (Strg+G)"
+
+#: src/app_window.c:287
+msgid "Scanning Wi-Fi..."
 msgstr "WLAN wird durchsucht…"
 
-#: src/app.c:228
+#: src/app_window.c:293
 msgid "Connections refreshed"
 msgstr "Verbindungen aktualisiert"
 
-#: src/app.c:378 src/ui_connections.c:1690
+#: src/app_window.c:383 src/ui_dialogs.c:523
 msgid "NM Connection Screen"
 msgstr "NM-Verbindungsbildschirm"
 
-#: src/app.c:396
+#: src/app_window.c:425
 msgid "NM Connection"
 msgstr "NM-Verbindung"
 
-#: src/app.c:429 src/ui_connections.c:1495
-msgid "Refresh"
-msgstr "Aktualisieren"
+#: src/app_window.c:451
+msgid "Style (Ctrl+,)"
+msgstr "Stil (Strg+,)"
 
-#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
-msgid "Settings"
-msgstr "Einstellungen"
+#: src/app_window.c:455
+msgid "Shortcuts (Ctrl+/)"
+msgstr "Tastenkürzel (Strg+/)"
 
-#: src/app.c:436 src/ui_connections.c:1675
-msgid "About"
-msgstr "Über"
+#: src/app_window.c:458
+msgid "Exit (Ctrl+Q)"
+msgstr "Beenden (Strg+Q)"
 
-#: src/app.c:446
-msgid "Menu"
-msgstr "Menü"
+#: src/app_window.c:486
+msgid "Zoom out (Ctrl+-)"
+msgstr "Verkleinern (Strg+-)"
 
-#: src/app.c:453
-msgid "Icons"
-msgstr "Symbole"
+#: src/app_window.c:487
+msgid "Reset zoom (Ctrl+0)"
+msgstr "Zoom zurücksetzen (Strg+0)"
 
-#: src/app.c:454
-msgid "List"
-msgstr "Liste"
+#: src/app_window.c:488
+msgid "Zoom in (Ctrl++)"
+msgstr "Vergrößern (Strg++)"
 
-#: src/app.c:481
-msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
-msgstr "Strg+Q Beenden · F1 Tastenkürzel · Strg+, Einstellungen · Strg+1 Symbole · Strg+2 Liste · Strg+S Suchen · F5 Aktualisieren"
+#: src/app_window.c:498
+msgid "Properties pane (F2)"
+msgstr "Eigenschaftenfenster (F2)"
 
-#: src/conn_util.c:111
+#: src/app_window.c:501
+msgid "Show unused connections"
+msgstr "Ungenutzte Verbindungen anzeigen"
+
+#: src/app_window.c:505
+msgid "Grouping off"
+msgstr "Gruppierung aus"
+
+#: src/app_window.c:512
+msgid "Icons (Ctrl+1)"
+msgstr "Symbole (Strg+1)"
+
+#: src/app_window.c:513
+msgid "List (Ctrl+2)"
+msgstr "Liste (Strg+2)"
+
+#: src/app_window.c:521
+msgid "Refresh (F5)"
+msgstr "Aktualisieren (F5)"
+
+#: src/conn_util.c:127
 msgid "Connecting"
 msgstr "Verbindung wird hergestellt"
 
-#: src/conn_util.c:113
+#: src/conn_util.c:129
 msgid "Disconnecting"
 msgstr "Verbindung wird getrennt"
 
-#: src/conn_util.c:115
+#: src/conn_util.c:131
 msgid "Disconnected"
 msgstr "Getrennt"
 
-#: src/conn_util.c:117
+#: src/conn_util.c:133
 msgid "Unknown"
 msgstr "Unbekannt"
 
-#: src/ui_connections.c:113
-msgid "Disconnecting…"
-msgstr "Wird getrennt…"
-
-#: src/ui_connections.c:116
-msgid "Connecting…"
-msgstr "Wird verbunden…"
-
-#: src/ui_connections.c:214
-msgid "never"
-msgstr "nie"
-
-#: src/ui_connections.c:217 src/ui_connections.c:221
-msgid "just now"
-msgstr "gerade eben"
-
-#: src/ui_connections.c:224
-#, c-format
-msgid "%llum ago"
-msgstr "vor %llu Min."
-
-#: src/ui_connections.c:227
-#, c-format
-msgid "%lluh ago"
-msgstr "vor %llu Std."
-
-#: src/ui_connections.c:229
-#, c-format
-msgid "%llud ago"
-msgstr "vor %llu T."
-
-#: src/ui_connections.c:289
-msgid "Removed from group"
-msgstr "Aus der Gruppe entfernt"
-
-#: src/ui_connections.c:292
-msgid "Added to group"
-msgstr "Zur Gruppe hinzugefügt"
-
-#: src/ui_connections.c:327
-msgid "Group created"
-msgstr "Gruppe erstellt"
-
-#: src/ui_connections.c:334
-msgid "New group"
-msgstr "Neue Gruppe"
-
-#: src/ui_connections.c:344
-msgid "Group name"
-msgstr "Gruppenname"
-
-#: src/ui_connections.c:348
-msgid "Cancel"
-msgstr "Abbrechen"
-
-#: src/ui_connections.c:349
-msgid "Create & add"
-msgstr "Erstellen und hinzufügen"
-
-#: src/ui_connections.c:411
-msgid "Disconnect"
-msgstr "Trennen"
-
-#: src/ui_connections.c:411
-msgid "Connect"
-msgstr "Verbinden"
-
-#: src/ui_connections.c:413
-msgid "Details…"
-msgstr "Einzelheiten…"
-
-#: src/ui_connections.c:420
-msgid "No groups yet"
-msgstr "Noch keine Gruppen"
-
-#: src/ui_connections.c:435 src/ui_connections.c:1272
-msgid "Groups"
-msgstr "Gruppen"
-
-#: src/ui_connections.c:447
-msgid "Add to new group…"
-msgstr "Zu neuer Gruppe hinzufügen…"
-
-#: src/ui_connections.c:512 src/ui_connections.c:738
-msgid "Autoconnect"
-msgstr "Automatisch verbinden"
-
-#: src/ui_connections.c:977
-msgid "CONNECTIONS"
-msgstr "VERBINDUNGEN"
-
-#: src/ui_connections.c:979
-msgid "All"
-msgstr "Alle"
-
-#: src/ui_connections.c:982
-msgid "Wireless"
-msgstr "WLAN"
-
-#: src/ui_connections.c:985
-msgid "Wired"
-msgstr "Kabelgebunden"
-
-#: src/ui_connections.c:988
-msgid "VPN"
-msgstr "VPN-Verbindungen"
-
-#: src/ui_connections.c:991
-msgid "Bluetooth"
-msgstr "Bluetooth-Verbindungen"
-
-#: src/ui_connections.c:994
-msgid "Other system"
-msgstr "Sonstige"
-
-#: src/ui_connections.c:997
-msgid "SMART"
-msgstr "INTELLIGENT"
-
-#: src/ui_connections.c:999 src/ui_connections.c:1493
-msgid "Frequent"
-msgstr "Häufig genutzt"
-
-#: src/ui_connections.c:1002 src/ui_connections.c:1494
-msgid "History"
-msgstr "Verlauf"
-
-#: src/ui_connections.c:1005
-msgid "Ungrouped"
-msgstr "Ohne Gruppe"
-
-#: src/ui_connections.c:1008
-msgid "GROUPS"
-msgstr "GRUPPEN"
-
-#: src/ui_connections.c:1019 src/ui_connections.c:1024
-msgid "Manage groups…"
-msgstr "Gruppen verwalten…"
-
-#: src/ui_connections.c:1032 src/ui_scanner.c:310
-msgid "Wi-Fi Scan"
-msgstr "WLAN-Suche"
-
-#: src/ui_connections.c:1076
-#, c-format
-msgid "%u connections"
-msgstr "%u Verbindungen"
-
-#: src/ui_connections.c:1120
-msgid "Name"
-msgstr "Bezeichnung"
-
-#: src/ui_connections.c:1121
-msgid "Type"
-msgstr "Typ"
-
-#: src/ui_connections.c:1122
-msgid "State"
-msgstr "Status"
-
-#: src/ui_connections.c:1123
-msgid "Recent"
-msgstr "Zuletzt"
-
-#: src/ui_connections.c:1124
-msgid "Uses"
-msgstr "Nutzungen"
-
-#: src/ui_connections.c:1189
-msgid "Icon updated"
-msgstr "Symbol aktualisiert"
-
-#: src/ui_connections.c:1207
-msgid "Icon reset"
-msgstr "Symbol zurückgesetzt"
-
-#: src/ui_connections.c:1264
-msgid "Custom icon…"
-msgstr "Eigenes Symbol…"
-
-#: src/ui_connections.c:1265
-msgid "Reset icon"
-msgstr "Symbol zurücksetzen"
-
-#: src/ui_connections.c:1287
-msgid "No groups yet — use Manage groups."
-msgstr "Noch keine Gruppen — verwenden Sie „Gruppen verwalten“."
-
-#: src/ui_connections.c:1291 src/ui_connections.c:1457
-#: src/ui_connections.c:1512 src/ui_connections.c:1556
-#: src/ui_connections.c:1618 src/ui_connections.c:1730
-msgid "Close"
-msgstr "Schließen"
-
-#: src/ui_connections.c:1363
-msgid "Theme updated"
-msgstr "Design aktualisiert"
-
-#: src/ui_connections.c:1373 src/ui_connections.c:1603
-msgid "Appearance / Style"
-msgstr "Darstellung / Stil"
-
-#: src/ui_connections.c:1384
-msgid "Choose a color style"
-msgstr "Farbstil auswählen"
-
-#: src/ui_connections.c:1391
-msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
-msgstr "Die Designs entsprechen denen von observer: light, dark, innocent, maiden, girl, morandi…"
-
-#: src/ui_connections.c:1469 src/ui_connections.c:1612
-msgid "Keyboard shortcuts"
-msgstr "Tastenkürzel"
-
-#: src/ui_connections.c:1480
-msgid "Shortcuts"
-msgstr "Kürzel"
-
-#: src/ui_connections.c:1486
-msgid "Quit"
-msgstr "Beenden"
-
-#: src/ui_connections.c:1487
-msgid "This shortcuts window"
-msgstr "Dieses Fenster mit Tastenkürzeln"
-
-#: src/ui_connections.c:1488
-msgid "Style / appearance"
-msgstr "Stil / Darstellung"
-
-#: src/ui_connections.c:1489
-msgid "Icons view"
-msgstr "Symbolansicht"
-
-#: src/ui_connections.c:1490
-msgid "List view"
-msgstr "Listenansicht"
-
-#: src/ui_connections.c:1491
-msgid "Wi-Fi scanner"
-msgstr "WLAN-Scanner"
-
-#: src/ui_connections.c:1492
-msgid "Wireless filter"
-msgstr "WLAN-Filter"
-
-#: src/ui_connections.c:1527
-msgid "Manage groups"
-msgstr "Gruppen verwalten"
-
-#: src/ui_connections.c:1545
-msgid "New group name"
-msgstr "Name der neuen Gruppe"
-
-#: src/ui_connections.c:1547
-msgid "Add"
-msgstr "Hinzufügen"
-
-#: src/ui_connections.c:1548
-msgid "Delete last"
-msgstr "Letzte löschen"
-
-#: src/ui_connections.c:1695
-#, c-format
-msgid "Version %s"
-msgstr "Programmversion %s"
-
-#: src/ui_connections.c:1702
-#, c-format
-msgid "Author: %s <%s>"
-msgstr "Autor: %s <%s>"
-
-#: src/ui_connections.c:1708
-msgid "License: AGPL-3.0-or-later"
-msgstr "Lizenz: AGPL-3.0-or-later"
-
-#: src/ui_connections.c:1713
-msgid "Version history"
-msgstr "Versionsverlauf"
-
-#: src/ui_scanner.c:324
+#: src/conn_props.c:71
+#, python-format
+msgid "%s address"
+msgstr "%s-Adresse"
+
+#: src/conn_props.c:77 src/conn_props.c:124
+#, python-format
+msgid "%s gateway"
+msgstr "%s-Gateway"
+
+#: src/conn_props.c:84 src/conn_props.c:137
+#, python-format
+msgid "%s DNS"
+msgstr "%s DNS"
+
+#: src/conn_props.c:91
+#, python-format
+msgid "%s domains"
+msgstr "%s-Domänen"
+
+#: src/conn_props.c:103
+#, python-format
+msgid "%s method"
+msgstr "%s-Methode"
+
+#: src/conn_props.c:118
+#, python-format
+msgid "%s static"
+msgstr "%s statisch"
+
+#: src/conn_props.c:204
+msgid "Firewall zone"
+msgstr "Firewall-Zone"
+
+#: src/conn_props.c:208 src/conn_props.c:210
+msgid "Metered"
+msgstr "Kostenpflichtig"
+
+#: src/conn_props.c:208 src/conn_props.c:301 src/ui_inspector.c:248
+msgid "Yes"
+msgstr "Ja"
+
+#: src/conn_props.c:210 src/conn_props.c:301 src/ui_inspector.c:248
+msgid "No"
+msgstr "Nein"
+
+#: src/conn_props.c:214
+msgid "Controller"
+msgstr "Steuerung"
+
+#: src/conn_props.c:218
+msgid "Port type"
+msgstr "Porttyp"
+
+#: src/conn_props.c:226 src/conn_props.c:254
+msgid "MAC"
+msgstr "MAC"
+
+#: src/conn_props.c:230 src/conn_props.c:250
+msgid "MTU"
+msgstr "MTU"
+
+#: src/conn_props.c:238
+msgid "Wi-Fi mode"
+msgstr "WLAN-Modus"
+
+#: src/conn_props.c:242
+#, fuzzy
+msgid "BSSID"
+msgstr "SSID"
+
+#: src/conn_props.c:246
+msgid "Band"
+msgstr "Frequenzband"
+
+#: src/conn_props.c:262
+msgid "Security"
+msgstr "Sicherheit"
+
+#: src/conn_props.c:270
+msgid "VPN service"
+msgstr "VPN-Dienst"
+
+#: src/conn_props.c:274
+msgid "VPN user"
+msgstr "VPN-Benutzer"
+
+#: src/conn_props.c:286
+msgid "Tunnel mode"
+msgstr "Tunnelmodus"
+
+#: src/conn_props.c:290
+msgid "Tunnel local"
+msgstr "Tunnel lokal"
+
+#: src/conn_props.c:294
+msgid "Tunnel remote"
+msgstr "Entferntes Tunnelende"
+
+#: src/conn_props.c:301
+msgid "STP"
+msgstr "STP"
+
+#: src/conn_props.c:302 src/bridge_util.c:393
+msgid "Forward delay"
+msgstr "Weiterleitungsverzögerung"
+
+#: src/conn_props.c:304 src/bridge_util.c:398
+msgid "Hello time"
+msgstr "Hello-Zeit"
+
+#: src/conn_props.c:306 src/bridge_util.c:403
+msgid "Max age"
+msgstr "Maximales Alter"
+
+#: src/conn_props.c:308 src/ui_group_editor.c:462
+msgid "Priority"
+msgstr "Priorität"
+
+#: src/conn_props.c:316
+msgid "Bond mode"
+msgstr "Bond-Modus"
+
+#: src/conn_props.c:322
+msgid "VLAN id"
+msgstr "VLAN-ID"
+
+#: src/conn_props.c:325
+msgid "VLAN parent"
+msgstr "VLAN-Eltern"
+
+#: src/conn_props.c:332
+msgid "WireGuard peers"
+msgstr "WireGuard-Peers"
+
+#: src/conn_props.c:336
+msgid "Listen port"
+msgstr "Hörport"
+
+#: src/conn_props.c:346
+msgid "Driver"
+msgstr "Treiber"
+
+#: src/conn_props.c:350
+msgid "Hardware"
+msgstr "Hardwareadresse"
+
+#: src/conn_props.c:354
+msgid "Device MTU"
+msgstr "Geräte-MTU"
+
+#: src/conn_props.c:360
+msgid "Active BSSID"
+msgstr "Aktive BSSID"
+
+#: src/conn_props.c:363
+msgid "Frequency"
+msgstr "Frequenz"
+
+#: src/conn_props.c:365 src/ui_conn_list.c:502 src/ui_scanner.c:224
 msgid "Signal"
 msgstr "Signalstärke"
 
-#: src/ui_scanner.c:331
+#: src/conn_props.c:372
+msgid "Link speed"
+msgstr "Linkgeschwindigkeit"
+
+#: src/bridge_util.c:182 src/bridge_util.c:303
+msgid "Docker default"
+msgstr "Docker-Standard"
+
+#: src/bridge_util.c:185
+#, python-format
+msgid "Docker · %s"
+msgstr "Docker · %s"
+
+#: src/bridge_util.c:188
+msgid "Container bridge"
+msgstr "Container-Brücke"
+
+#: src/bridge_util.c:191 src/bridge_util.c:244 src/bridge_util.c:307
+msgid "Linux bridge"
+msgstr "Linux-Brücke"
+
+#: src/bridge_util.c:238
+msgid "Docker default bridge"
+msgstr "Docker-Standardbrücke"
+
+#: src/bridge_util.c:240
+#, python-format
+msgid "Docker network “%s”"
+msgstr "Docker-Netzwerk „%s“"
+
+#: src/bridge_util.c:242
+msgid "Container / Docker bridge"
+msgstr "Container-/Docker-Brücke"
+
+#: src/bridge_util.c:254
+#, python-format
+msgid "%s · %u port: %s"
+msgid_plural "%s · %u ports: %s"
+msgstr[0] "%s · %u Port: %s"
+msgstr[1] "%s · %u Ports: %s"
+
+#: src/bridge_util.c:260
+#, python-format
+msgid "%s · no ports"
+msgstr "%s · keine Ports"
+
+#: src/bridge_util.c:297 src/ui_conn_list.c:497 src/ui_inspector.c:237
+msgid "Scope"
+msgstr "Bereich"
+
+#: src/bridge_util.c:303 src/bridge_util.c:305 src/bridge_util.c:307
+msgid "Bridge kind"
+msgstr "Brückenart"
+
+#: src/bridge_util.c:305 src/bridge_util.c:312
+msgid "Docker network"
+msgstr "Docker-Netzwerk"
+
+#: src/bridge_util.c:315
+msgid "Network ID"
+msgstr "Netzwerk-ID"
+
+#: src/bridge_util.c:354
+#, python-format
+msgid "Container “%s”"
+msgstr "Container „%s“"
+
+#: src/bridge_util.c:358
+#, python-format
+msgid "Container %s"
+msgstr "Behälter %s"
+
+#: src/bridge_util.c:361
+msgid "Docker instance"
+msgstr "Docker-Instanz"
+
+#: src/bridge_util.c:376 src/bridge_util.c:379
+msgid "Ports"
+msgstr "Anschlüsse"
+
+#: src/bridge_util.c:376
+msgid "none attached"
+msgstr "keine angebunden"
+
+#: src/bridge_util.c:387
+msgid "STP (sys)"
+msgstr "STP (Sys)"
+
+#: src/bridge_util.c:388
+msgid "enabled"
+msgstr "aktiviert"
+
+#: src/bridge_util.c:388
+msgid "disabled"
+msgstr "deaktiviert"
+
+#: src/label_print.c:343
+#, python-format
+msgid "SSID: %s"
+msgstr "Netzwerkname (SSID): %s"
+
+#: src/label_print.c:350
+#, python-format
+msgid "Password: %s"
+msgstr "Passwort: %s"
+
+#: src/ui_connections.c:114
+msgid "No signal — Connect anyway uses the saved profile"
+msgstr "Kein Signal — Trotzdem verbinden nutzt das gespeicherte Profil"
+
+#: src/ui_connections.c:130
+msgid "never"
+msgstr "nie"
+
+#: src/ui_connections.c:133 src/ui_connections.c:137
+msgid "moment ago"
+msgstr "gerade eben"
+
+#: src/ui_connections.c:140
+msgid "%llu min ago"
+msgstr "vor %llu Min."
+
+#: src/ui_connections.c:143
+msgid "%llu h ago"
+msgstr "vor %llu Std."
+
+#: src/ui_connections.c:145
+msgid "%llu d ago"
+msgstr "vor %llu T."
+
+#: src/ui_connections.c:438
+#, python-format
+msgid "%u connections"
+msgstr "%u Verbindungen"
+
+#: src/ui_conn_card.c:157
+#, python-format
+msgid "Selected: %s"
+msgstr "Ausgewählt: %s"
+
+#: src/ui_conn_card.c:281 src/ui_inspector.c:247
+msgid "Autoconnect"
+msgstr "Automatisch verbinden"
+
+#: src/ui_conn_card.c:290
+msgid "Favorite"
+msgstr "Favorit"
+
+#: src/ui_conn_list.c:253
+msgid "Drag to resize column"
+msgstr "Ziehen zum Ändern der Spaltenbreite"
+
+#: src/ui_conn_list.c:492
+msgid "Name"
+msgstr "Bezeichnung"
+
+#: src/ui_conn_list.c:494 src/ui_inspector.c:235
+msgid "Type"
+msgstr "Typ"
+
+#: src/ui_conn_list.c:500 src/ui_inspector.c:239
+msgid "State"
+msgstr "Status"
+
+#: src/ui_conn_list.c:506
+msgid "802.11"
+msgstr "802.11"
+
+#: src/ui_conn_list.c:510 src/ui_inspector.c:251
+msgid "Bandwidth"
+msgstr "Bandbreite"
+
+#: src/ui_conn_list.c:513 src/ui_inspector.c:263
+msgid "Recent"
+msgstr "Zuletzt"
+
+#: src/ui_conn_list.c:516 src/ui_inspector.c:259
+msgid "Uses"
+msgstr "Nutzungen"
+
+#: src/ui_conn_menu.c:136
+msgid "Removed from group"
+msgstr "Aus der Gruppe entfernt"
+
+#: src/ui_conn_menu.c:139
+msgid "Added to group"
+msgstr "Zur Gruppe hinzugefügt"
+
+#: src/ui_conn_menu.c:167 src/ui_inspector.c:90
+msgid "Icon reset"
+msgstr "Symbol zurückgesetzt"
+
+#: src/ui_conn_menu.c:181
+msgid "Added to favorites"
+msgstr "Zu Favoriten hinzugefügt"
+
+#: src/ui_conn_menu.c:181
+msgid "Removed from favorites"
+msgstr "Aus Favoriten entfernt"
+
+#: src/ui_conn_menu.c:247
+msgid "Connect"
+msgstr "Verbinden"
+
+#: src/ui_conn_menu.c:249
+msgid "Disconnect"
+msgstr "Trennen"
+
+#: src/ui_conn_menu.c:251
+msgid "Connect anyway"
+msgstr "Trotzdem verbinden"
+
+#: src/ui_conn_menu.c:263
+msgid "Details…"
+msgstr "Einzelheiten…"
+
+#: src/ui_conn_menu.c:268
+msgid "Show QR code"
+msgstr "QR-Code anzeigen"
+
+#: src/ui_conn_menu.c:271
+msgid "Remove from favorites"
+msgstr "Aus Favoriten entfernen"
+
+#: src/ui_conn_menu.c:271
+msgid "Add to favorites"
+msgstr "Zu Favoriten hinzufügen"
+
+#: src/ui_conn_menu.c:275
+msgid "Set icon…"
+msgstr "Symbol festlegen…"
+
+#: src/ui_conn_menu.c:277 src/ui_inspector.c:149
+msgid "Reset icon"
+msgstr "Symbol zurücksetzen"
+
+#: src/ui_conn_menu.c:290 src/ui_inspector.c:156 src/ui_sidebar.c:269
+msgid "Groups"
+msgstr "Gruppen"
+
+#: src/ui_conn_menu.c:303
+msgid "No groups yet"
+msgstr "Noch keine Gruppen"
+
+#: src/ui_conn_menu.c:332
+msgid "Add to new group…"
+msgstr "Zu neuer Gruppe hinzufügen…"
+
+#: src/ui_dialogs.c:54 src/ui_dialogs.c:191
+msgid "Keyboard shortcuts"
+msgstr "Tastenkürzel"
+
+#: src/ui_dialogs.c:65
+msgid "Shortcuts"
+msgstr "Kürzel"
+
+#: src/ui_dialogs.c:71
+msgid "Quit"
+msgstr "Beenden"
+
+#: src/ui_dialogs.c:72
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+#: src/ui_dialogs.c:73
+msgid "Toggle fullscreen"
+msgstr "Vollbild umschalten"
+
+#: src/ui_dialogs.c:74
+msgid "Zoom icon view in"
+msgstr "Symbolansicht vergrößern"
+
+#: src/ui_dialogs.c:75
+msgid "Zoom icon view out"
+msgstr "Symbolansicht verkleinern"
+
+#: src/ui_dialogs.c:76
+msgid "Reset icon zoom"
+msgstr "Symbol-Zoom zurücksetzen"
+
+#: src/ui_dialogs.c:77
+msgid "This shortcuts window"
+msgstr "Dieses Fenster mit Tastenkürzeln"
+
+#: src/ui_dialogs.c:78
+msgid "Style list"
+msgstr "Stilliste"
+
+#: src/ui_dialogs.c:79
+msgid "Toggle menu labels"
+msgstr "Menübeschriftungen umschalten"
+
+#: src/ui_dialogs.c:80
+msgid "Toggle properties pane"
+msgstr "Eigenschaftenfenster umschalten"
+
+#: src/ui_dialogs.c:81 src/ui_dialogs.c:499 src/ui_sidebar.c:406
+msgid "About"
+msgstr "Über"
+
+#: src/ui_dialogs.c:82
+msgid "Icons view"
+msgstr "Symbolansicht"
+
+#: src/ui_dialogs.c:83
+msgid "List view"
+msgstr "Listenansicht"
+
+#: src/ui_dialogs.c:84
+msgid "Wi-Fi scanner"
+msgstr "WLAN-Scanner"
+
+#: src/ui_dialogs.c:85 src/ui_sidebar.c:310
+msgid "Wireless"
+msgstr "WLAN"
+
+#: src/ui_dialogs.c:86 src/ui_sidebar.c:313
+msgid "Wired"
+msgstr "Kabelgebunden"
+
+#: src/ui_dialogs.c:87 src/ui_sidebar.c:316
+msgid "VPN"
+msgstr "VPN-Verbindungen"
+
+#: src/ui_dialogs.c:88 src/ui_sidebar.c:319
+msgid "Bridge"
+msgstr "Brücke"
+
+#: src/ui_dialogs.c:89 src/ui_sidebar.c:322
+msgid "Bluetooth"
+msgstr "Bluetooth-Verbindungen"
+
+#: src/ui_dialogs.c:90 src/ui_sidebar.c:325
+msgid "Other system"
+msgstr "Sonstige"
+
+#: src/ui_dialogs.c:91
+msgid "All connections"
+msgstr "Alle Verbindungen"
+
+#: src/ui_dialogs.c:92 src/ui_sidebar.c:330
+msgid "Favorites"
+msgstr "Favoriten"
+
+#: src/ui_dialogs.c:93 src/ui_sidebar.c:333
+msgid "Frequent"
+msgstr "Häufig genutzt"
+
+#: src/ui_dialogs.c:94 src/ui_sidebar.c:336
+msgid "History"
+msgstr "Verlauf"
+
+#: src/ui_dialogs.c:95
+msgid "Toggle show unused"
+msgstr "Ungenutzte anzeigen umschalten"
+
+#: src/ui_dialogs.c:96
+msgid "Toggle grouping"
+msgstr "Gruppierung umschalten"
+
+#: src/ui_dialogs.c:97
+msgid "Connect / disconnect selected"
+msgstr "Auswahl verbinden/trennen"
+
+#: src/ui_dialogs.c:98
+msgid "Clear selection"
+msgstr "Auswahl aufheben"
+
+#: src/ui_dialogs.c:129 src/ui_dialogs.c:197 src/ui_dialogs.c:462
+#: src/ui_inspector.c:175 src/ui_wifi_qr.c:214 src/ui_wifi_qr.c:252
+msgid "Close"
+msgstr "Schließen"
+
+#: src/ui_dialogs.c:164 src/ui_dialogs.c:174
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: src/ui_dialogs.c:182
+msgid "Appearance / Style"
+msgstr "Darstellung / Stil"
+
+#: src/ui_dialogs.c:372
+msgid "AGPL-3.0-or-later — see LICENSE in the package documentation."
+msgstr "AGPL-3.0-or-later — siehe LICENSE in der Paketdokumentation."
+
+#: src/ui_dialogs.c:483
+msgid "Version history"
+msgstr "Versionsverlauf"
+
+#: src/ui_dialogs.c:491
+msgid "License"
+msgstr "Lizenz"
+
+#: src/ui_dialogs.c:528
+#, python-format
+msgid "Version %s"
+msgstr "Programmversion %s"
+
+#: src/ui_dialogs.c:535
+#, python-format
+msgid "Author: %s <%s>"
+msgstr "Autor: %s <%s>"
+
+#: src/ui_dialogs.c:541
+msgid "Command alias: nmcs"
+msgstr "Befehlsalias: nmcs"
+
+#: src/ui_dialogs.c:549
+msgid "Version history…"
+msgstr "Versionsverlauf…"
+
+#: src/ui_dialogs.c:550
+msgid "License…"
+msgstr "Lizenz…"
+
+#: src/ui_group_editor.c:72
+msgid "Group renamed"
+msgstr "Gruppe umbenannt"
+
+#: src/ui_group_editor.c:161
+msgid "Priority (more stars = higher; click to change)"
+msgstr "Priorität (mehr Sterne = höher; zum Ändern klicken)"
+
+#: src/ui_group_editor.c:210
+msgid "Group color updated"
+msgstr "Gruppenfarbe aktualisiert"
+
+#: src/ui_group_editor.c:235
+msgid "Group color"
+msgstr "Gruppenfarbe"
+
+#: src/ui_group_editor.c:322
+msgid "Clear"
+msgstr "Löschen"
+
+#: src/ui_group_editor.c:366
+msgid "Group deleted"
+msgstr "Gruppe gelöscht"
+
+#: src/ui_group_editor.c:405
+msgid "Change icon"
+msgstr "Symbol ändern"
+
+#: src/ui_group_editor.c:423
+msgid "Group color (right-click to clear)"
+msgstr "Gruppenfarbe (Rechtsklick zum Löschen)"
+
+#: src/ui_group_editor.c:447
+msgid "Click to rename"
+msgstr "Zum Umbenennen klicken"
+
+#: src/ui_group_editor.c:454
+#, python-format
+msgid "%u member"
+msgid_plural "%u members"
+msgstr[0] "%u Mitglied"
+msgstr[1] "%u Mitglieder"
+
+#: src/ui_group_editor.c:472
+msgid "Delete group"
+msgstr "Gruppe löschen"
+
+#: src/ui_group_icons.c:42 src/ui_group_icons.c:70
+msgid "Group icon updated"
+msgstr "Gruppensymbol aktualisiert"
+
+#: src/ui_group_icons.c:83
+msgid "Choose group icon"
+msgstr "Gruppensymbol wählen"
+
+#: src/ui_group_icons.c:147
+#, python-format
+msgid "Showing %u of %u — type to filter"
+msgstr "Zeige %u von %u — tippen zum Filtern"
+
+#: src/ui_group_icons.c:210
+msgid "Search icons (wifi, server, …)"
+msgstr "Symbole suchen (wifi, server, …)"
+
+#: src/ui_group_icons.c:233
+msgid "Upload…"
+msgstr "Hochladen…"
+
+#: src/ui_group_icons.c:234
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: src/ui_inspector.c:46
+msgid "Icon updated"
+msgstr "Symbol aktualisiert"
+
+#: src/ui_inspector.c:56
+msgid "Choose connection icon"
+msgstr "Verbindungssymbol wählen"
+
+#: src/ui_inspector.c:148
+msgid "Custom icon…"
+msgstr "Eigenes Symbol…"
+
+#: src/ui_inspector.c:171
+msgid "No groups yet — use New group… in the sidebar."
+msgstr "Noch keine Gruppen — nutzen Sie „Neue Gruppe…“ in der Seitenleiste."
+
+#: src/ui_inspector.c:220
+msgid "Select a connection"
+msgstr "Verbindung auswählen"
+
+#: src/ui_inspector.c:229
+msgid "Connection"
+msgstr "Verbindung"
+
+#: src/ui_inspector.c:240
+msgid "UUID"
+msgstr "UUID"
+
+#: src/ui_inspector.c:242
+msgid "Interface"
+msgstr "Schnittstelle"
+
+#: src/ui_inspector.c:245
+msgid "SSID"
+msgstr "SSID"
+
+#: src/ui_inspector.c:258
+#, python-format
+msgid "%u in last %u days"
+msgstr "%u in den letzten %u Tagen"
+
+#: src/ui_inspector.c:270 src/ui_inspector.c:274
+msgid "Purpose"
+msgstr "Zweck"
+
+#: src/ui_inspector.c:331
+msgid "Properties"
+msgstr "Eigenschaften"
+
+#: src/ui_inspector.c:361
+msgid "Log"
+msgstr "Protokoll"
+
+#: src/ui_inspector.c:373
+msgid "Time"
+msgstr "Zeit"
+
+#: src/ui_inspector.c:376
+msgid "Event"
+msgstr "Ereignis"
+
+#: src/ui_sidebar.c:46
+msgid "Group created"
+msgstr "Gruppe erstellt"
+
+#: src/ui_sidebar.c:279
+msgid "GROUPS"
+msgstr "GRUPPEN"
+
+#: src/ui_sidebar.c:286
+msgid "Collapse groups"
+msgstr "Gruppen einklappen"
+
+#: src/ui_sidebar.c:287
+msgid "Expand groups"
+msgstr "Gruppen ausklappen"
+
+#: src/ui_sidebar.c:305
+msgid "CONNECTIONS"
+msgstr "VERBINDUNGEN"
+
+#: src/ui_sidebar.c:307 src/ui_scanner.c:258
+msgid "All"
+msgstr "Alle"
+
+#: src/ui_sidebar.c:328
+msgid "SMART"
+msgstr "INTELLIGENT"
+
+#: src/ui_sidebar.c:350
+msgid "Ungrouped"
+msgstr "Ohne Gruppe"
+
+#: src/ui_sidebar.c:362
+msgid "Group name"
+msgstr "Gruppenname"
+
+#: src/ui_sidebar.c:365
+msgid "Enter to create · Esc to cancel"
+msgstr "Eingabe zum Erstellen · Esc zum Abbrechen"
+
+#: src/ui_sidebar.c:382 src/ui_sidebar.c:387
+msgid "New group…"
+msgstr "Neue Gruppe…"
+
+#: src/ui_sidebar.c:401 src/ui_scanner.c:209
+msgid "Wi-Fi Scan"
+msgstr "WLAN-Suche"
+
+#: src/ui_style_menu.c:240
+msgid "Theme updated"
+msgstr "Design aktualisiert"
+
+#: src/ui_style_menu.c:392
+msgid "Minor (light)"
+msgstr "Minor (hell)"
+
+#: src/ui_style_menu.c:394
+msgid "Minor (dark)"
+msgstr "Minor (dunkel)"
+
+#: src/ui_style_menu.c:397
+msgid "Vibe (light)"
+msgstr "Vibe (hell)"
+
+#: src/ui_style_menu.c:400
+msgid "Vibe (dark)"
+msgstr "Vibe (dunkel)"
+
+#: src/ui_style_menu.c:402
+msgid "Country (light)"
+msgstr "Country (hell)"
+
+#: src/ui_style_menu.c:404
+msgid "Country (dark)"
+msgstr "Country (dunkel)"
+
+#: src/ui_wifi_qr.c:59 src/ui_wifi_qr.c:71
+msgid "Printing unavailable"
+msgstr "Drucken nicht verfügbar"
+
+#: src/ui_wifi_qr.c:72
+msgid "CUPS client tools were not found. Install the cups-client package to print Wi-Fi QR labels."
+msgstr "CUPS-Client-Werkzeuge nicht gefunden. Installieren Sie cups-client, um WLAN-QR-Etiketten zu drucken."
+
+#: src/ui_wifi_qr.c:79
+msgid "No label printer"
+msgstr "Kein Etikettendrucker"
+
+#: src/ui_wifi_qr.c:80
+msgid "No ACLAS label printer is configured in CUPS (expected a queue named like ACLAS_LPBCCFN)."
+msgstr "In CUPS ist kein ACLAS-Etikettendrucker eingerichtet (erwartet wird eine Warteschlange wie ACLAS_LPBCCFN)."
+
+#: src/ui_wifi_qr.c:92
+#, python-format
+msgid "Print failed: %s"
+msgstr "Druck fehlgeschlagen: %s"
+
+#: src/ui_wifi_qr.c:93 src/ui_wifi_qr.c:114
+msgid "unknown error"
+msgstr "unbekannter Fehler"
+
+#: src/ui_wifi_qr.c:94
+msgid "Print failed"
+msgstr "Druck fehlgeschlagen"
+
+#: src/ui_wifi_qr.c:102 src/ui_wifi_qr.c:104
+msgid "Printed large Wi-Fi QR label"
+msgstr "Großes WLAN-QR-Etikett gedruckt"
+
+#: src/ui_wifi_qr.c:103 src/ui_wifi_qr.c:105
+msgid "Printed small Wi-Fi QR label"
+msgstr "Kleines WLAN-QR-Etikett gedruckt"
+
+#: src/ui_wifi_qr.c:113
+#, python-format
+msgid "Could not create QR code: %s"
+msgstr "QR-Code konnte nicht erstellt werden: %s"
+
+#: src/ui_wifi_qr.c:126 src/ui_wifi_qr.c:232
+msgid "Wi-Fi QR code"
+msgstr "WLAN-QR-Code"
+
+#: src/ui_wifi_qr.c:135
+msgid "Wi-Fi"
+msgstr "WLAN"
+
+#: src/ui_wifi_qr.c:149
+msgid "Scan this QR code with your phone to join the Wi-Fi network."
+msgstr "Scannen Sie diesen QR-Code mit dem Telefon, um dem WLAN beizutreten."
+
+#: src/ui_wifi_qr.c:156
+#, python-format
+msgid "Network: %s"
+msgstr "Netzwerk: %s"
+
+#: src/ui_wifi_qr.c:164
+#, python-format
+msgid "Security: %s"
+msgstr "Sicherheit: %s"
+
+#: src/ui_wifi_qr.c:171
+msgid "Password is embedded in the QR code and not shown here."
+msgstr "Das Passwort steckt im QR-Code und wird hier nicht angezeigt."
+
+#: src/ui_wifi_qr.c:185
+msgid "Large QR"
+msgstr "Großer QR"
+
+#: src/ui_wifi_qr.c:188
+msgid "Checked: large QR with bigger text. Unchecked: small QR."
+msgstr "Aktiv: großer QR mit größerem Text. Inaktiv: kleiner QR."
+
+#: src/ui_wifi_qr.c:197
+msgid "Print label"
+msgstr "Etikett drucken"
+
+#: src/ui_wifi_qr.c:199
+msgid "Requires cups-client (not installed)"
+msgstr "Benötigt cups-client (nicht installiert)"
+
+#: src/ui_wifi_qr.c:204
+msgid "Print QR sticker on the barcode label printer"
+msgstr "QR-Aufkleber auf dem Barcode-Etikettendrucker drucken"
+
+#: src/ui_wifi_qr.c:208
+msgid "No ACLAS label printer configured in CUPS"
+msgstr "Kein ACLAS-Etikettendrucker in CUPS eingerichtet"
+
+#: src/ui_wifi_qr.c:306
+msgid "Preparing Wi-Fi QR code…"
+msgstr "WLAN wird durchsucht…"
+
+#: src/ui_scanner.c:102
+msgid "No Wi-Fi device detected."
+msgstr "Kein WLAN-Gerät erkannt."
+
+#: src/ui_scanner.c:116
+#, python-format
+msgid "%u access points"
+msgstr "%u Zugangspunkte"
+
+#: src/ui_scanner.c:233
 msgid "Channel"
 msgstr "Kanal"
+
+#: src/ui_scanner.c:244
+msgid "Auto-rescan"
+msgstr "Autom. Neuabtastung"
+
+#: src/ui_scanner.c:255
+msgid "Band:"
+msgstr "Frequenzband:"
+
+#: src/ui_scanner.c:262
+msgid "2.4+5"
+msgstr "2.4+5"
+
+#: src/ui_scanner_charts.c:174
+msgid "Legend — each color is one AP (SSID / dBm)"
+msgstr "Legende — jede Farbe ist ein AP (SSID / dBm)"

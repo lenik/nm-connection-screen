@@ -16,10 +16,16 @@ typedef struct {
     char *default_page; /* "connections" or "scanner" */
     char *view_mode;    /* "icons" or "list" */
     char *theme;        /* observer-compatible theme id */
-    gint sidebar_width; /* paned position; <96 ⇒ icon-only */
+    gint sidebar_width; /* paned position; <120 ⇒ icon-only */
     gboolean right_pane_visible;
     gint right_pane_width;
     gboolean grouping; /* when TRUE, hide grouped conns from type views */
+    double icon_zoom;      /* 1.0 = default icon-view size */
+    gboolean icon_zoom_user; /* TRUE once the user sets zoom explicitly */
+    gboolean large_icons; /* larger UI font + menu/toolbar/button icons */
+    gboolean large_icons_user; /* TRUE once user/CLI sets --large */
+    gint window_width;
+    gint window_height;
     GPtrArray *favorites; /* char* connection uuids */
 } NcsPrefs;
 

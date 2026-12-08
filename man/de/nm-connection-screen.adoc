@@ -31,7 +31,19 @@ NetworkManager-Verbindungsdateien.
 == Options
 
 *-f, --fullscreen*::
-  Fenster im Vollbildmodus starten.
+  Fenster im Vollbildmodus starten. Große Symbole werden im Vollbild
+  automatisch aktiviert, sofern keine explizite Einstellung vorliegt.
+
+*-c, --compact*::
+  Mit reine-Symbol-Menüleiste starten (wie *F1*).
+
+*-l, --large*::
+  Größere Menü-, Werkzeugleisten- und Schaltflächensymbole. Die Größe der
+  Verbindungs-Kacheln wird separat über Zoom gesteuert (*Ctrl++* / *Ctrl+-* /
+  *Ctrl+0*).
+
+*-1, --once*::
+  Nach erfolgreicher Verbindungsaktivierung die Anwendung beenden.
 
 *-g, --group*_=_GROUP_::
   Beim Start einen Verbindungsfilter wählen, sodass nur passende

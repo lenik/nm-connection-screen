@@ -6,6 +6,7 @@
 
 #include "app.h"
 #include "config.h"
+#include "stock_icons.h"
 #include "ui_connections_private.h"
 
 #include <bas/locale/i18n.h>
@@ -27,8 +28,9 @@ static gboolean on_shortcuts_key(GtkEventControllerKey *controller, guint keyval
 static GtkWidget *shortcuts_entry(const char *icon, const char *keys, const char *desc) {
     GtkWidget *row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
     gtk_widget_add_css_class(row, "ncs-shortcut-row");
-    GtkWidget *img = gtk_image_new_from_icon_name(icon);
+    GtkWidget *img = gtk_image_new();
     gtk_image_set_pixel_size(GTK_IMAGE(img), 18);
+    ncs_stock_icon_apply(GTK_IMAGE(img), icon, NULL, "image-missing-symbolic");
     gtk_widget_set_valign(img, GTK_ALIGN_CENTER);
     GtkWidget *k = gtk_label_new(keys);
     gtk_widget_add_css_class(k, "ncs-badge");
@@ -48,7 +50,8 @@ void ui_shortcuts_open(AppState *app) {
     GtkWidget *dialog = gtk_window_new();
     ui_prepare_themed_dialog(dialog);
     gtk_window_set_transient_for(GTK_WINDOW(dialog), app->window);
-    gtk_window_set_modal(GTK_WINDOW(dialog), TRUE);
+    gtk_window_set_modal(GTK_WINDOW(dialog), FALSE);
+    gtk_window_set_destroy_with_parent(GTK_WINDOW(dialog), TRUE);
     gtk_window_set_title(GTK_WINDOW(dialog), _("Keyboard shortcuts"));
     gtk_window_set_default_size(GTK_WINDOW(dialog), 720, 520);
 
@@ -66,30 +69,34 @@ void ui_shortcuts_open(AppState *app) {
     gtk_box_append(GTK_BOX(box), hdr);
 
     static const char *rows[][3] = {
-        {"application-exit-symbolic", "Ctrl+Q", N_("Quit")},
-        {"view-refresh-symbolic", "F5 / Ctrl+R", N_("Refresh")},
-        {"input-keyboard-symbolic", "Ctrl+/", N_("This shortcuts window")},
-        {"applications-graphics-symbolic", "Ctrl+,", N_("Style list")},
-        {"open-menu-symbolic", "F1", N_("Toggle menu labels")},
-        {"document-properties-symbolic", "F2", N_("Toggle properties pane")},
-        {"help-about-symbolic", "F3", N_("About")},
-        {"view-grid-symbolic", "Ctrl+1", N_("Icons view")},
-        {"view-list-symbolic", "Ctrl+2", N_("List view")},
-        {"network-wireless-symbolic", "Ctrl+S", N_("Wi-Fi scanner")},
-        {"network-wireless-symbolic", "Ctrl+W", N_("Wireless")},
-        {"network-wired-symbolic", "Ctrl+E", N_("Wired")},
-        {"network-vpn-symbolic", "Ctrl+V", N_("VPN")},
-        {"network-wired-symbolic", "Ctrl+B", N_("Bridge")},
-        {"bluetooth-symbolic", "Ctrl+T", N_("Bluetooth")},
-        {"applications-system-symbolic", "Ctrl+O", N_("Other system")},
-        {"view-list-symbolic", "Ctrl+A", N_("All connections")},
-        {"emblem-favorite-symbolic", "Ctrl+Y", N_("Favorites")},
-        {"view-sort-descending-symbolic", "Ctrl+F", N_("Frequent")},
-        {"document-open-recent-symbolic", "Ctrl+H", N_("History")},
-        {"view-more-symbolic", "Ctrl+U", N_("Toggle show unused")},
-        {"object-select-symbolic", "Ctrl+G", N_("Toggle grouping")},
-        {"media-playback-start-symbolic", "Enter", N_("Connect / disconnect selected")},
-        {"window-close-symbolic", "Esc", N_("Clear selection")},
+        {"tabler:logout", "Ctrl+Q", N_("Quit")},
+        {"tabler:refresh", "F5 / Ctrl+R", N_("Refresh")},
+        {"tabler:device-desktop", "F11", N_("Toggle fullscreen")},
+        {"tabler:zoom-in", "Ctrl++ / Ctrl+Wheel", N_("Zoom icon view in")},
+        {"tabler:zoom-out", "Ctrl+- / Ctrl+Wheel", N_("Zoom icon view out")},
+        {"tabler:zoom-reset", "Ctrl+0", N_("Reset icon zoom")},
+        {"tabler:keyboard", "Ctrl+/", N_("This shortcuts window")},
+        {"tabler:color-swatch", "Ctrl+,", N_("Style list")},
+        {"tabler:menu-2", "F1", N_("Toggle menu labels")},
+        {"tabler:list-details", "F2", N_("Toggle properties pane")},
+        {"tabler:info-circle", "F3", N_("About")},
+        {"tabler:layout-grid", "Ctrl+1", N_("Icons view")},
+        {"tabler:list", "Ctrl+2", N_("List view")},
+        {"tabler:wifi", "Ctrl+S", N_("Wi-Fi scanner")},
+        {"tabler:wifi", "Ctrl+W", N_("Wireless")},
+        {"tabler:plug", "Ctrl+E", N_("Wired")},
+        {"tabler:cloud-network", "Ctrl+V", N_("VPN")},
+        {"tabler:building-bridge", "Ctrl+B", N_("Bridge")},
+        {"tabler:bluetooth", "Ctrl+T", N_("Bluetooth")},
+        {"tabler:network", "Ctrl+O", N_("Other system")},
+        {"tabler:list", "Ctrl+A", N_("All connections")},
+        {"tabler:star", "Ctrl+Y", N_("Favorites")},
+        {"tabler:arrows-split", "Ctrl+F", N_("Frequent")},
+        {"tabler:history", "Ctrl+H", N_("History")},
+        {"tabler:eye", "Ctrl+U", N_("Toggle show unused")},
+        {"tabler:arrows-split", "Ctrl+G", N_("Toggle grouping")},
+        {"tabler:plug-connected", "Enter", N_("Connect / disconnect selected")},
+        {"tabler:x", "Esc", N_("Clear selection")},
         {NULL, NULL, NULL},
     };
 
@@ -223,11 +230,29 @@ static char *find_data_file(const char *rel, const char *const *extra) {
     return NULL;
 }
 
+static gboolean locale_is_zh(void) {
+    const gchar *const *langs = g_get_language_names();
+    for (int i = 0; langs && langs[i]; i++) {
+        if (g_str_has_prefix(langs[i], "zh")) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 /* Parse debian/changelog: join hard-wrapped bullet continuations into soft lines. */
 static char *load_changelog_formatted(void) {
-    const char *extra[] = {"../../debian/changelog",
-                           "/usr/share/doc/nm-connection-screen/changelog", NULL};
-    char *path = find_data_file("debian/changelog", extra);
+    char *path = NULL;
+    if (locale_is_zh()) {
+        const char *extra_zh[] = {"../../debian/changelog-zh_CN",
+                                  "/usr/share/doc/nm-connection-screen/changelog-zh_CN", NULL};
+        path = find_data_file("debian/changelog-zh_CN", extra_zh);
+    }
+    if (!path) {
+        const char *extra[] = {"../../debian/changelog",
+                               "/usr/share/doc/nm-connection-screen/changelog", NULL};
+        path = find_data_file("debian/changelog", extra);
+    }
     GString *out = g_string_new(NULL);
     char *text = NULL;
     if (path) {

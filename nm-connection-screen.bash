@@ -6,7 +6,7 @@ _nm-connection-screen()
 	_init_completion || return
 
 	if [[ $cur == -* ]]; then
-		COMPREPLY=($(compgen -W '--fullscreen --group --verbose --quiet --help --version -f -g -v -q -h' -- "$cur"))
+		COMPREPLY=($(compgen -W '--fullscreen --compact --large --once --group --verbose --quiet --help --version -f -c -l -1 -g -v -q -h' -- "$cur"))
 		return
 	fi
 	case $prev in

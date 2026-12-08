@@ -30,7 +30,19 @@ file di connessione di NetworkManager.
 == Options
 
 *-f, --fullscreen*::
-  Avvia la finestra in modalità a schermo intero.
+  Avvia la finestra a schermo intero. Le icone grandi si attivano
+  automaticamente a schermo intero se non impostate esplicitamente.
+
+*-c, --compact*::
+  Avvia con riquadro menu solo icone (come *F1*).
+
+*-l, --large*::
+  Usa icone più grandi per menu, barra degli strumenti e pulsanti. La dimensione
+  delle tessere di connessione si regola a parte con lo zoom (*Ctrl++* /
+  *Ctrl+-* / *Ctrl+0*).
+
+*-1, --once*::
+  Dopo un'attivazione di connessione riuscita, esci dall'applicazione.
 
 *-g, --group*_=_GROUP_::
   Seleziona un filtro di connessioni all'avvio in modo da mostrare solo

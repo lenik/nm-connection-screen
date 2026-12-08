@@ -158,9 +158,13 @@ static const char *nav_icon_for(const char *id, const char *page) {
     return "folder-symbolic";
 }
 
+static int nav_icon_px(AppState *app) {
+    return app_chrome_icon_size(app, app->sidebar_compact ? 26 : 18);
+}
+
 static void set_nav_image(GtkWidget *img, AppState *app, const char *icon_name,
                           const char *icon_path) {
-    gtk_image_set_pixel_size(GTK_IMAGE(img), app->sidebar_compact ? 26 : 18);
+    gtk_image_set_pixel_size(GTK_IMAGE(img), nav_icon_px(app));
     if (icon_path && *icon_path && g_file_test(icon_path, G_FILE_TEST_IS_REGULAR)) {
         ncs_stock_icon_apply(GTK_IMAGE(img), NULL, icon_path, "folder-symbolic");
         return;
@@ -188,14 +192,20 @@ static GtkWidget *make_nav_btn_ex(AppState *app, const char *id, const char *lab
         set_nav_image(img, app, iname, icon_path);
     } else {
         img = gtk_image_new_from_icon_name(iname && *iname ? iname : "folder-symbolic");
-        gtk_image_set_pixel_size(GTK_IMAGE(img), app->sidebar_compact ? 26 : 18);
+        gtk_image_set_pixel_size(GTK_IMAGE(img), nav_icon_px(app));
     }
     gtk_box_append(GTK_BOX(row), img);
     if (!app->sidebar_compact) {
         GtkWidget *lab = gtk_label_new(label);
         gtk_label_set_xalign(GTK_LABEL(lab), 0);
+        gtk_label_set_ellipsize(GTK_LABEL(lab), PANGO_ELLIPSIZE_END);
         gtk_widget_set_hexpand(lab, TRUE);
         gtk_box_append(GTK_BOX(row), lab);
+    } else {
+        /* Icon-only: center the glyph in the narrow rail. */
+        gtk_widget_set_halign(img, GTK_ALIGN_CENTER);
+        gtk_widget_set_hexpand(img, TRUE);
+        gtk_widget_set_halign(row, GTK_ALIGN_CENTER);
     }
     gtk_button_set_child(GTK_BUTTON(btn), row);
     gtk_widget_set_tooltip_text(btn, label);
@@ -216,7 +226,10 @@ static GtkWidget *make_nav_btn_ex(AppState *app, const char *id, const char *lab
     if (page) {
         g_object_set_data_full(G_OBJECT(btn), "nav-page", g_strdup(page), g_free);
     }
-    gtk_widget_set_halign(btn, GTK_ALIGN_FILL);
+    gtk_widget_set_halign(btn, app->sidebar_compact ? GTK_ALIGN_CENTER : GTK_ALIGN_FILL);
+    if (app->sidebar_compact) {
+        gtk_widget_set_hexpand(btn, TRUE);
+    }
     g_signal_connect(btn, "clicked", G_CALLBACK(on_sidebar_item), app);
     return btn;
 }
@@ -228,6 +241,13 @@ static GtkWidget *make_nav_btn(AppState *app, const char *id, const char *label,
 
 static GtkWidget *make_nav_section(AppState *app, const char *title) {
     if (app->sidebar_compact) {
+        /* First section sits under the (hidden) logo — skip that separator. */
+        if (app->sidebar_skip_leading_sep) {
+            app->sidebar_skip_leading_sep = FALSE;
+            GtkWidget *empty = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
+            gtk_widget_set_size_request(empty, -1, 0);
+            return empty;
+        }
         GtkWidget *sep = gtk_separator_new(GTK_ORIENTATION_HORIZONTAL);
         gtk_widget_set_margin_top(sep, 6);
         gtk_widget_set_margin_bottom(sep, 6);
@@ -253,8 +273,11 @@ static GtkWidget *make_groups_section_header(AppState *app) {
         gtk_widget_add_css_class(btn, "flat");
         GtkWidget *img = gtk_image_new_from_icon_name(
             app->groups_nav_expanded ? "pan-down-symbolic" : "pan-end-symbolic");
-        gtk_image_set_pixel_size(GTK_IMAGE(img), 22);
+        gtk_image_set_pixel_size(GTK_IMAGE(img), nav_icon_px(app));
+        gtk_widget_set_halign(img, GTK_ALIGN_CENTER);
         gtk_button_set_child(GTK_BUTTON(btn), img);
+        gtk_widget_set_halign(btn, GTK_ALIGN_CENTER);
+        gtk_widget_set_hexpand(btn, TRUE);
         gtk_widget_set_tooltip_text(btn, _("Groups"));
         g_signal_connect(btn, "clicked", G_CALLBACK(on_groups_section_toggle), app);
         return btn;
@@ -283,6 +306,7 @@ void ui_sidebar_reload(AppState *app) {
         return;
     }
     ui_clear_box_children(app->sidebar_box);
+    app->sidebar_skip_leading_sep = TRUE;
 
     const char *page = gtk_stack_get_visible_child_name(app->stack);
     gboolean on_conn = !page || strcmp(page, "connections") == 0;
@@ -344,7 +368,7 @@ void ui_sidebar_reload(AppState *app) {
         gtk_widget_add_css_class(draft, "ncs-nav-item");
         gtk_widget_set_margin_start(draft, app->sidebar_compact ? 0 : 12);
         GtkWidget *gimg = gtk_image_new_from_icon_name("folder-new-symbolic");
-        gtk_image_set_pixel_size(GTK_IMAGE(gimg), app->sidebar_compact ? 26 : 18);
+        gtk_image_set_pixel_size(GTK_IMAGE(gimg), nav_icon_px(app));
         gtk_box_append(GTK_BOX(draft), gimg);
         GtkWidget *entry = gtk_entry_new();
         gtk_entry_set_placeholder_text(GTK_ENTRY(entry), _("Group name"));
@@ -364,18 +388,25 @@ void ui_sidebar_reload(AppState *app) {
         GtkWidget *add_group = gtk_button_new();
         GtkWidget *agrow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
         GtkWidget *gimg = gtk_image_new_from_icon_name("folder-new-symbolic");
-        gtk_image_set_pixel_size(GTK_IMAGE(gimg), app->sidebar_compact ? 26 : 18);
+        gtk_image_set_pixel_size(GTK_IMAGE(gimg), nav_icon_px(app));
         gtk_box_append(GTK_BOX(agrow), gimg);
         if (!app->sidebar_compact) {
             GtkWidget *glab = gtk_label_new(_("New group…"));
             gtk_label_set_xalign(GTK_LABEL(glab), 0);
             gtk_box_append(GTK_BOX(agrow), glab);
+        } else {
+            gtk_widget_set_halign(gimg, GTK_ALIGN_CENTER);
+            gtk_widget_set_hexpand(gimg, TRUE);
+            gtk_widget_set_halign(agrow, GTK_ALIGN_CENTER);
         }
         gtk_button_set_child(GTK_BUTTON(add_group), agrow);
         gtk_widget_set_tooltip_text(add_group, _("New group…"));
         gtk_widget_add_css_class(add_group, "ncs-nav-item");
         if (!app->sidebar_compact) {
             gtk_widget_add_css_class(add_group, "ncs-nav-indent");
+        } else {
+            gtk_widget_set_halign(add_group, GTK_ALIGN_CENTER);
+            gtk_widget_set_hexpand(add_group, TRUE);
         }
         g_signal_connect(add_group, "clicked", G_CALLBACK(on_sidebar_new_group), app);
         gtk_box_append(GTK_BOX(app->sidebar_box), add_group);

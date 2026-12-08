@@ -17,10 +17,16 @@ void ncs_prefs_init(NcsPrefs *p) {
     p->default_page = g_strdup("connections");
     p->view_mode = g_strdup("icons");
     p->theme = g_strdup("morandi");
-    p->sidebar_width = 220;
+    p->sidebar_width = 256; /* ~16em; raised at runtime via app_expanded_sidebar_width */
     p->right_pane_visible = FALSE;
     p->right_pane_width = 360;
     p->grouping = FALSE;
+    p->icon_zoom = 1.0;
+    p->icon_zoom_user = FALSE;
+    p->large_icons = FALSE;
+    p->large_icons_user = FALSE;
+    p->window_width = 1220;
+    p->window_height = 780;
     p->favorites = g_ptr_array_new_with_free_func(g_free);
 }
 
@@ -114,8 +120,9 @@ gboolean ncs_prefs_load(NcsPrefs *p, GError **error) {
         if (p->sidebar_width < 56) {
             p->sidebar_width = 56;
         }
-        if (p->sidebar_width > 280) {
-            p->sidebar_width = 280;
+        /* Soft ceiling; runtime sash clamp is ~20em via app_sidebar_max_width(). */
+        if (p->sidebar_width > 480) {
+            p->sidebar_width = 480;
         }
     }
     if (json_object_has_member(obj, "right_pane_visible")) {
@@ -133,6 +140,36 @@ gboolean ncs_prefs_load(NcsPrefs *p, GError **error) {
     }
     if (json_object_has_member(obj, "grouping")) {
         p->grouping = json_object_get_boolean_member(obj, "grouping");
+    }
+    if (json_object_has_member(obj, "icon_zoom")) {
+        p->icon_zoom = json_object_get_double_member(obj, "icon_zoom");
+        if (p->icon_zoom < 0.5) {
+            p->icon_zoom = 0.5;
+        }
+        if (p->icon_zoom > 3.0) {
+            p->icon_zoom = 3.0;
+        }
+    }
+    if (json_object_has_member(obj, "icon_zoom_user")) {
+        p->icon_zoom_user = json_object_get_boolean_member(obj, "icon_zoom_user");
+    }
+    if (json_object_has_member(obj, "large_icons")) {
+        p->large_icons = json_object_get_boolean_member(obj, "large_icons");
+    }
+    if (json_object_has_member(obj, "large_icons_user")) {
+        p->large_icons_user = json_object_get_boolean_member(obj, "large_icons_user");
+    }
+    if (json_object_has_member(obj, "window_width")) {
+        p->window_width = (gint)json_object_get_int_member(obj, "window_width");
+        if (p->window_width < 640) {
+            p->window_width = 640;
+        }
+    }
+    if (json_object_has_member(obj, "window_height")) {
+        p->window_height = (gint)json_object_get_int_member(obj, "window_height");
+        if (p->window_height < 480) {
+            p->window_height = 480;
+        }
     }
     if (json_object_has_member(obj, "favorites")) {
         JsonArray *arr = json_object_get_array_member(obj, "favorites");
@@ -189,6 +226,18 @@ gboolean ncs_prefs_save(const NcsPrefs *p, GError **error) {
     json_builder_add_int_value(b, p->right_pane_width > 0 ? p->right_pane_width : 360);
     json_builder_set_member_name(b, "grouping");
     json_builder_add_boolean_value(b, p->grouping);
+    json_builder_set_member_name(b, "icon_zoom");
+    json_builder_add_double_value(b, p->icon_zoom > 0.0 ? p->icon_zoom : 1.0);
+    json_builder_set_member_name(b, "icon_zoom_user");
+    json_builder_add_boolean_value(b, p->icon_zoom_user);
+    json_builder_set_member_name(b, "large_icons");
+    json_builder_add_boolean_value(b, p->large_icons);
+    json_builder_set_member_name(b, "large_icons_user");
+    json_builder_add_boolean_value(b, p->large_icons_user);
+    json_builder_set_member_name(b, "window_width");
+    json_builder_add_int_value(b, p->window_width > 0 ? p->window_width : 1220);
+    json_builder_set_member_name(b, "window_height");
+    json_builder_add_int_value(b, p->window_height > 0 ? p->window_height : 780);
     json_builder_set_member_name(b, "favorites");
     json_builder_begin_array(b);
     if (p->favorites) {

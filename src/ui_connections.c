@@ -15,6 +15,23 @@ GtkWidget *ui_find_icon_board(AppState *app) {
     return GTK_WIDGET(g_object_get_data(G_OBJECT(app->connections_page), "icon-board"));
 }
 
+static gboolean on_icon_view_scroll(GtkEventControllerScroll *controller, gdouble dx, gdouble dy,
+                                    gpointer user_data) {
+    (void)dx;
+    AppState *app = user_data;
+    GdkEvent *ev = gtk_event_controller_get_current_event(GTK_EVENT_CONTROLLER(controller));
+    GdkModifierType mods = ev ? gdk_event_get_modifier_state(ev) : 0;
+    if ((mods & GDK_CONTROL_MASK) == 0) {
+        return FALSE; /* let the scrolled window pan normally */
+    }
+    if (dy < 0) {
+        app_icon_zoom_step(app, 1);
+    } else if (dy > 0) {
+        app_icon_zoom_step(app, -1);
+    }
+    return TRUE;
+}
+
 GtkWidget *ui_find_list_box(AppState *app) {
     return GTK_WIDGET(g_object_get_data(G_OBJECT(app->connections_page), "list-box"));
 }
@@ -130,19 +147,19 @@ char *ui_format_last_used(guint64 ts, guint64 now) {
         return g_strdup(_("never"));
     }
     if (now < ts) {
-        return g_strdup(_("just now"));
+        return g_strdup(_("moment ago"));
     }
     guint64 ago = now - ts;
     if (ago < 60) {
-        return g_strdup(_("just now"));
+        return g_strdup(_("moment ago"));
     }
     if (ago < 3600) {
-        return g_strdup_printf(_("%llum ago"), (unsigned long long)(ago / 60));
+        return g_strdup_printf(_("%llu min ago"), (unsigned long long)(ago / 60));
     }
     if (ago < 86400) {
-        return g_strdup_printf(_("%lluh ago"), (unsigned long long)(ago / 3600));
+        return g_strdup_printf(_("%llu h ago"), (unsigned long long)(ago / 3600));
     }
-    return g_strdup_printf(_("%llud ago"), (unsigned long long)(ago / 86400));
+    return g_strdup_printf(_("%llu d ago"), (unsigned long long)(ago / 86400));
 }
 
 static void icon_board_clear(GtkWidget *board) {
@@ -157,8 +174,13 @@ static void icon_board_clear(GtkWidget *board) {
     }
 }
 
-static void icon_board_append(GtkWidget *board, GtkWidget *tile) {
-    const int cell_w = 112;
+static int icon_cell_width(AppState *app) {
+    int w = (int)(112.0 * app_icon_zoom(app) + 0.5);
+    return w < 64 ? 64 : w;
+}
+
+static void icon_board_append(GtkWidget *board, GtkWidget *tile, AppState *app) {
+    const int cell_w = icon_cell_width(app);
     gtk_widget_set_size_request(tile, cell_w, -1);
     gtk_widget_set_hexpand(tile, FALSE);
     gtk_widget_set_halign(tile, GTK_ALIGN_START);
@@ -381,6 +403,11 @@ void ui_connections_reload_items(AppState *app) {
     GtkWidget *list_box = ui_find_list_box(app);
     icon_board_clear(board);
     ui_clear_box_children(list_box);
+    if (GTK_IS_FLOW_BOX(board)) {
+        double z = app_icon_zoom(app);
+        gtk_flow_box_set_column_spacing(GTK_FLOW_BOX(board), (guint)(16.0 * z + 0.5));
+        gtk_flow_box_set_row_spacing(GTK_FLOW_BOX(board), (guint)(28.0 * z + 0.5));
+    }
 
     GPtrArray *raw = ncs_nm_backend_list_connections(app->nm);
     GPtrArray *list = g_ptr_array_new();
@@ -399,7 +426,7 @@ void ui_connections_reload_items(AppState *app) {
         NcsConnInfo *info = g_ptr_array_index(list, i);
         guint uses = ncs_history_count_since(&app->history, info->uuid, app->prefs.frequent_days,
                                              ncs_now_unix());
-        icon_board_append(board, ui_conn_icon_tile(app, info, uses));
+        icon_board_append(board, ui_conn_icon_tile(app, info, uses), app);
         gtk_box_append(GTK_BOX(list_box), ui_conn_list_row(app, info, uses));
         if (info->state == NCS_CONN_STATE_ACTIVATING ||
             info->state == NCS_CONN_STATE_DEACTIVATING) {
@@ -471,8 +498,11 @@ GtkWidget *ui_connections_build(AppState *app) {
     gtk_flow_box_set_homogeneous(GTK_FLOW_BOX(board), FALSE);
     gtk_flow_box_set_min_children_per_line(GTK_FLOW_BOX(board), 1);
     gtk_flow_box_set_max_children_per_line(GTK_FLOW_BOX(board), 64);
-    gtk_flow_box_set_column_spacing(GTK_FLOW_BOX(board), 16);
-    gtk_flow_box_set_row_spacing(GTK_FLOW_BOX(board), 28);
+    {
+        double z = app_icon_zoom(app);
+        gtk_flow_box_set_column_spacing(GTK_FLOW_BOX(board), (guint)(16.0 * z + 0.5));
+        gtk_flow_box_set_row_spacing(GTK_FLOW_BOX(board), (guint)(28.0 * z + 0.5));
+    }
     gtk_widget_set_halign(board, GTK_ALIGN_FILL);
     gtk_widget_set_valign(board, GTK_ALIGN_START);
     gtk_widget_set_hexpand(board, TRUE);
@@ -481,6 +511,14 @@ GtkWidget *ui_connections_build(AppState *app) {
     gtk_widget_set_margin_top(board, 8);
     gtk_widget_set_margin_bottom(board, 16);
     gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(icon_scroll), board);
+    {
+        /* Ctrl+wheel zooms icon view (does not scroll the board). */
+        GtkEventController *wheel =
+            gtk_event_controller_scroll_new(GTK_EVENT_CONTROLLER_SCROLL_VERTICAL);
+        gtk_event_controller_set_propagation_phase(wheel, GTK_PHASE_CAPTURE);
+        g_signal_connect(wheel, "scroll", G_CALLBACK(on_icon_view_scroll), app);
+        gtk_widget_add_controller(icon_scroll, wheel);
+    }
     gtk_stack_add_named(GTK_STACK(view_stack), icon_scroll, "icons");
 
     gtk_stack_add_named(GTK_STACK(view_stack), ui_conn_list_build(app, page), "list");

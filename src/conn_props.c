@@ -140,11 +140,11 @@ static void add_setting_ip(GPtrArray *rows, NMSettingIPConfig *sic, const char *
     }
 }
 
-static void add_bridge_sys_props(GPtrArray *rows, const char *iface) {
+static void add_bridge_sys_props(GPtrArray *rows, const char *iface, gboolean include_stp_timing) {
     if (!iface || !*iface) {
         return;
     }
-    GPtrArray *extra = ncs_bridge_prop_rows(iface);
+    GPtrArray *extra = ncs_bridge_prop_rows(iface, include_stp_timing);
     if (!extra) {
         return;
     }
@@ -194,6 +194,7 @@ GPtrArray *ncs_conn_props_collect(NcsNmBackend *backend, const NcsConnInfo *info
         rc = nm_client_get_connection_by_uuid(client, info->uuid);
     }
     NMConnection *conn = rc ? NM_CONNECTION(rc) : NULL;
+    gboolean had_nm_bridge = FALSE;
 
     if (conn) {
         NMSettingConnection *sc = nm_connection_get_setting_connection(conn);
@@ -234,7 +235,7 @@ GPtrArray *ncs_conn_props_collect(NcsNmBackend *backend, const NcsConnInfo *info
         if (wifi) {
             const char *mode = nm_setting_wireless_get_mode(wifi);
             if (mode && *mode) {
-                add_row(rows, _("Wi‑Fi mode"), mode);
+                add_row(rows, _("Wi-Fi mode"), mode);
             }
             const char *bssid = nm_setting_wireless_get_bssid(wifi);
             if (bssid && *bssid) {
@@ -296,6 +297,7 @@ GPtrArray *ncs_conn_props_collect(NcsNmBackend *backend, const NcsConnInfo *info
 
         NMSettingBridge *br = nm_connection_get_setting_bridge(conn);
         if (br) {
+            had_nm_bridge = TRUE;
             add_row(rows, _("STP"), nm_setting_bridge_get_stp(br) ? _("Yes") : _("No"));
             add_row_take(rows, _("Forward delay"),
                          g_strdup_printf("%u s", nm_setting_bridge_get_forward_delay(br)));
@@ -388,9 +390,9 @@ GPtrArray *ncs_conn_props_collect(NcsNmBackend *backend, const NcsConnInfo *info
 
     if (info->iface &&
         (ncs_conn_type_is_bridge(info->type) || ncs_iface_looks_like_bridge(info->iface))) {
-        add_bridge_sys_props(rows, info->iface);
+        add_bridge_sys_props(rows, info->iface, !had_nm_bridge);
     } else if (info->id && ncs_iface_looks_like_bridge(info->id)) {
-        add_bridge_sys_props(rows, info->id);
+        add_bridge_sys_props(rows, info->id, !had_nm_bridge);
     }
 
     return rows;

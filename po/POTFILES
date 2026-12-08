@@ -2,6 +2,9 @@ src/nm-connection-screen.c
 src/app.c
 src/app_window.c
 src/conn_util.c
+src/conn_props.c
+src/bridge_util.c
+src/label_print.c
 src/ui_connections.c
 src/ui_conn_card.c
 src/ui_conn_list.c

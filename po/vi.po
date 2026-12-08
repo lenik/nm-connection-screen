@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: nm-connection-screen 0.1.0\n"
-"Report-Msgid-Bugs-To: nm-connection-screen@bodz.net\n"
-"POT-Creation-Date: 2026-12-04 20:38+0800\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 21:16+0800\n"
 "PO-Revision-Date: 2026-12-04 20:40+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/nm-connection-screen.c:27
+#: src/nm-connection-screen.c:52
 msgid ""
 "Usage: nm-connection-screen [OPTION]...\n"
 "Touchscreen-friendly NetworkManager connection manager.\n"
@@ -25,416 +25,1115 @@ msgstr ""
 "Cách dùng: nm-connection-screen [TÙY_CHỌN]...\n"
 "Trình quản lý kết nối NetworkManager thân thiện với màn hình cảm ứng.\n"
 
-#: src/nm-connection-screen.c:32
+#: src/nm-connection-screen.c:57
 msgid "start in fullscreen mode\n"
 msgstr "khởi động ở chế độ toàn màn hình\n"
 
-#: src/nm-connection-screen.c:34
+#: src/nm-connection-screen.c:59
+msgid "start with icon-only menu pane\n"
+msgstr "khởi động với khung menu chỉ biểu tượng\n"
+
+#: src/nm-connection-screen.c:61
+msgid "use larger menu and toolbar icons\n"
+msgstr "dùng biểu tượng menu/thanh công cụ lớn hơn\n"
+
+#: src/nm-connection-screen.c:63
+msgid "connect once, then exit when connected\n"
+msgstr "kết nối một lần rồi thoát khi đã kết nối\n"
+
+#: src/nm-connection-screen.c:65
 msgid "show only GROUP at startup\n"
 msgstr "chỉ hiển thị nhóm GROUP khi khởi động\n"
 
-#: src/nm-connection-screen.c:36
+#: src/nm-connection-screen.c:67
 msgid "GROUP: all, wireless|wifi, wired|ethernet,\n"
 msgstr "GROUP có thể là: all, wireless|wifi, wired|ethernet,\n"
 
-#: src/nm-connection-screen.c:38
-msgid "vpn, bluetooth, other, frequent, ungrouped\n"
-msgstr "vpn, bluetooth, other, frequent hoặc ungrouped\n"
+#: src/nm-connection-screen.c:69
+msgid "vpn, bridge, bluetooth, other, favorites, frequent, ungrouped\n"
+msgstr "vpn, bridge, bluetooth, other, favorites, frequent, ungrouped\n"
 
-#: src/nm-connection-screen.c:40
+#: src/nm-connection-screen.c:71
 msgid "repeat for more verbose loggings\n"
 msgstr "lặp lại để ghi nhật ký chi tiết hơn\n"
 
-#: src/nm-connection-screen.c:42
+#: src/nm-connection-screen.c:73
 msgid "show less logging messages\n"
 msgstr "hiển thị ít thông điệp nhật ký hơn\n"
 
-#: src/nm-connection-screen.c:44
+#: src/nm-connection-screen.c:75
 msgid "display this help and exit\n"
 msgstr "hiển thị trợ giúp này rồi thoát\n"
 
-#: src/nm-connection-screen.c:46
+#: src/nm-connection-screen.c:77
 msgid "output version information and exit\n"
 msgstr "hiển thị thông tin phiên bản rồi thoát\n"
 
-#: src/nm-connection-screen.c:48
-#, c-format
+#: src/nm-connection-screen.c:79
+#, python-format
 msgid "Report bugs to: <%s>\n"
 msgstr "Báo cáo lỗi tới: <%s>\n"
 
-#: src/nm-connection-screen.c:99
-#, c-format
+#: src/nm-connection-screen.c:144
+#, python-format
 msgid "Copyright (C) %d %s\n"
 msgstr "Bản quyền © %d %s\n"
 
-#: src/nm-connection-screen.c:100
+#: src/nm-connection-screen.c:145
 msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 msgstr "Giấy phép AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
-#: src/nm-connection-screen.c:102
+#: src/nm-connection-screen.c:147
 msgid "This is free software: you are free to change and redistribute it.\n"
 msgstr "Đây là phần mềm tự do: bạn có quyền sửa đổi và phân phối lại phần mềm này.\n"
 
-#: src/nm-connection-screen.c:104
+#: src/nm-connection-screen.c:149
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "Dự án này phản đối sự bóc lột bằng AI và bá quyền AI.\n"
 
-#: src/nm-connection-screen.c:105
+#: src/nm-connection-screen.c:150
 msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "Dự án này bác bỏ kiểu cấp phép MIT thiếu suy nghĩ và kiểu cấp phép BSD ngây thơ về chính trị.\n"
 
-#: src/nm-connection-screen.c:108
+#: src/nm-connection-screen.c:153
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
 msgstr "KHÔNG CÓ BẢO HÀNH, trong phạm vi pháp luật cho phép.\n"
 
-#: src/app.c:199 src/conn_util.c:109
+#: src/app.c:113
+msgid "Working..."
+msgstr "Đang xử lý…"
+
+#: src/app.c:217 src/app.c:218 src/conn_util.c:125
 msgid "Connected"
 msgstr "Đã kết nối"
 
-#: src/app.c:223
-msgid "Scanning Wi-Fi…"
-msgstr "Đang quét Wi-Fi…"
+#: src/app.c:229
+#, python-format
+msgid "Connection failed: %s"
+msgstr "Kết nối thất bại: %s"
 
-#: src/app.c:228
+#: src/app.c:238 src/app.c:240 src/app.c:242
+msgid "Connection failed"
+msgstr "Kết nối thất bại"
+
+#: src/app.c:289 src/ui_connections.c:123
+msgid "connection"
+msgstr "kết nối"
+
+#: src/app.c:291 src/ui_connections.c:433 src/ui_conn_card.c:90
+#, python-format
+msgid "Disconnecting %s..."
+msgstr "Đang ngắt %s…"
+
+#: src/app.c:297 src/ui_connections.c:427 src/ui_conn_card.c:96
+#, python-format
+msgid "Connecting to %s..."
+msgstr "Đang kết nối tới %s…"
+
+#: src/app_window.c:185
+msgid "Hide unused connections (Ctrl+U)"
+msgstr "Ẩn kết nối không dùng (Ctrl+U)"
+
+#: src/app_window.c:188
+msgid "Show unused connections (Ctrl+U)"
+msgstr "Hiện kết nối không dùng (Ctrl+U)"
+
+#: src/app_window.c:199
+msgid "Grouping on — hide grouped from types (Ctrl+G)"
+msgstr "Gom nhóm bật — ẩn đã gom trong kiểu (Ctrl+G)"
+
+#: src/app_window.c:202
+msgid "Grouping off (Ctrl+G)"
+msgstr "Gom nhóm tắt (Ctrl+G)"
+
+#: src/app_window.c:287
+msgid "Scanning Wi-Fi..."
+msgstr "Đang quét Wi‑Fi…"
+
+#: src/app_window.c:293
 msgid "Connections refreshed"
 msgstr "Đã làm mới các kết nối"
 
-#: src/app.c:378 src/ui_connections.c:1690
+#: src/app_window.c:383 src/ui_dialogs.c:523
 msgid "NM Connection Screen"
 msgstr "Màn hình kết nối NM"
 
-#: src/app.c:396
+#: src/app_window.c:425
 msgid "NM Connection"
 msgstr "Kết nối NM"
 
-#: src/app.c:429 src/ui_connections.c:1495
-msgid "Refresh"
-msgstr "Làm mới"
+#: src/app_window.c:451
+msgid "Style (Ctrl+,)"
+msgstr "Kiểu (Ctrl+,)"
 
-#: src/app.c:435 src/ui_connections.c:1585 src/ui_connections.c:1595
-msgid "Settings"
-msgstr "Cài đặt"
+#: src/app_window.c:455
+msgid "Shortcuts (Ctrl+/)"
+msgstr "Phím tắt (Ctrl+/)"
 
-#: src/app.c:436 src/ui_connections.c:1675
-msgid "About"
-msgstr "Giới thiệu"
+#: src/app_window.c:458
+msgid "Exit (Ctrl+Q)"
+msgstr "Thoát (Ctrl+Q)"
 
-#: src/app.c:446
-msgid "Menu"
-msgstr "Trình đơn"
+#: src/app_window.c:486
+msgid "Zoom out (Ctrl+-)"
+msgstr "Thu nhỏ (Ctrl+-)"
 
-#: src/app.c:453
-msgid "Icons"
-msgstr "Biểu tượng"
+#: src/app_window.c:487
+msgid "Reset zoom (Ctrl+0)"
+msgstr "Đặt lại thu phóng (Ctrl+0)"
 
-#: src/app.c:454
-msgid "List"
-msgstr "Danh sách"
+#: src/app_window.c:488
+msgid "Zoom in (Ctrl++)"
+msgstr "Phóng to (Ctrl++)"
 
-#: src/app.c:481
-msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
-msgstr "Ctrl+Q Thoát · F1 Phím tắt · Ctrl+, Cài đặt · Ctrl+1 Biểu tượng · Ctrl+2 Danh sách · Ctrl+S Quét · F5 Làm mới"
+#: src/app_window.c:498
+msgid "Properties pane (F2)"
+msgstr "Khung thuộc tính (F2)"
 
-#: src/conn_util.c:111
+#: src/app_window.c:501
+msgid "Show unused connections"
+msgstr "Hiện kết nối không dùng"
+
+#: src/app_window.c:505
+msgid "Grouping off"
+msgstr "Gom nhóm tắt"
+
+#: src/app_window.c:512
+msgid "Icons (Ctrl+1)"
+msgstr "Biểu tượng (Ctrl+1)"
+
+#: src/app_window.c:513
+msgid "List (Ctrl+2)"
+msgstr "Danh sách (Ctrl+2)"
+
+#: src/app_window.c:521
+msgid "Refresh (F5)"
+msgstr "Làm mới (F5)"
+
+#: src/conn_util.c:127
 msgid "Connecting"
 msgstr "Đang kết nối"
 
-#: src/conn_util.c:113
+#: src/conn_util.c:129
 msgid "Disconnecting"
 msgstr "Đang ngắt kết nối"
 
-#: src/conn_util.c:115
+#: src/conn_util.c:131
 msgid "Disconnected"
 msgstr "Đã ngắt kết nối"
 
-#: src/conn_util.c:117
+#: src/conn_util.c:133
 msgid "Unknown"
 msgstr "Không rõ"
 
-#: src/ui_connections.c:113
-msgid "Disconnecting…"
-msgstr "Đang ngắt kết nối…"
-
-#: src/ui_connections.c:116
-msgid "Connecting…"
-msgstr "Đang kết nối…"
-
-#: src/ui_connections.c:214
-msgid "never"
-msgstr "chưa bao giờ"
-
-#: src/ui_connections.c:217 src/ui_connections.c:221
-msgid "just now"
-msgstr "vừa xong"
-
-#: src/ui_connections.c:224
-#, c-format
-msgid "%llum ago"
-msgstr "%llu phút trước"
-
-#: src/ui_connections.c:227
-#, c-format
-msgid "%lluh ago"
-msgstr "%llu giờ trước"
-
-#: src/ui_connections.c:229
-#, c-format
-msgid "%llud ago"
-msgstr "%llu ngày trước"
-
-#: src/ui_connections.c:289
-msgid "Removed from group"
-msgstr "Đã gỡ khỏi nhóm"
-
-#: src/ui_connections.c:292
-msgid "Added to group"
-msgstr "Đã thêm vào nhóm"
-
-#: src/ui_connections.c:327
-msgid "Group created"
-msgstr "Đã tạo nhóm"
-
-#: src/ui_connections.c:334
-msgid "New group"
-msgstr "Nhóm mới"
-
-#: src/ui_connections.c:344
-msgid "Group name"
-msgstr "Tên nhóm"
-
-#: src/ui_connections.c:348
-msgid "Cancel"
-msgstr "Hủy"
-
-#: src/ui_connections.c:349
-msgid "Create & add"
-msgstr "Tạo và thêm"
-
-#: src/ui_connections.c:411
-msgid "Disconnect"
-msgstr "Ngắt kết nối"
-
-#: src/ui_connections.c:411
-msgid "Connect"
-msgstr "Kết nối"
-
-#: src/ui_connections.c:413
-msgid "Details…"
-msgstr "Chi tiết…"
-
-#: src/ui_connections.c:420
-msgid "No groups yet"
-msgstr "Chưa có nhóm nào"
-
-#: src/ui_connections.c:435 src/ui_connections.c:1272
-msgid "Groups"
-msgstr "Nhóm"
-
-#: src/ui_connections.c:447
-msgid "Add to new group…"
-msgstr "Thêm vào nhóm mới…"
-
-#: src/ui_connections.c:512 src/ui_connections.c:738
-msgid "Autoconnect"
-msgstr "Tự động kết nối"
-
-#: src/ui_connections.c:977
-msgid "CONNECTIONS"
-msgstr "KẾT NỐI"
-
-#: src/ui_connections.c:979
-msgid "All"
-msgstr "Tất cả"
-
-#: src/ui_connections.c:982
-msgid "Wireless"
-msgstr "Không dây"
-
-#: src/ui_connections.c:985
-msgid "Wired"
-msgstr "Có dây"
-
-#: src/ui_connections.c:988
-msgid "VPN"
-msgstr "Mạng riêng ảo"
-
-#: src/ui_connections.c:991
-msgid "Bluetooth"
-msgstr "Kết nối Bluetooth"
-
-#: src/ui_connections.c:994
-msgid "Other system"
-msgstr "Khác"
-
-#: src/ui_connections.c:997
-msgid "SMART"
-msgstr "THÔNG MINH"
-
-#: src/ui_connections.c:999 src/ui_connections.c:1493
-msgid "Frequent"
-msgstr "Thường dùng"
-
-#: src/ui_connections.c:1002 src/ui_connections.c:1494
-msgid "History"
-msgstr "Lịch sử"
-
-#: src/ui_connections.c:1005
-msgid "Ungrouped"
-msgstr "Chưa phân nhóm"
-
-#: src/ui_connections.c:1008
-msgid "GROUPS"
-msgstr "NHÓM"
-
-#: src/ui_connections.c:1019 src/ui_connections.c:1024
-msgid "Manage groups…"
-msgstr "Quản lý nhóm…"
-
-#: src/ui_connections.c:1032 src/ui_scanner.c:310
-msgid "Wi-Fi Scan"
-msgstr "Quét Wi-Fi"
-
-#: src/ui_connections.c:1076
-#, c-format
-msgid "%u connections"
-msgstr "%u kết nối"
-
-#: src/ui_connections.c:1120
-msgid "Name"
-msgstr "Tên"
-
-#: src/ui_connections.c:1121
-msgid "Type"
-msgstr "Loại"
-
-#: src/ui_connections.c:1122
-msgid "State"
-msgstr "Trạng thái"
-
-#: src/ui_connections.c:1123
-msgid "Recent"
-msgstr "Gần đây"
-
-#: src/ui_connections.c:1124
-msgid "Uses"
-msgstr "Số lần dùng"
-
-#: src/ui_connections.c:1189
-msgid "Icon updated"
-msgstr "Đã cập nhật biểu tượng"
-
-#: src/ui_connections.c:1207
-msgid "Icon reset"
-msgstr "Đã đặt lại biểu tượng"
-
-#: src/ui_connections.c:1264
-msgid "Custom icon…"
-msgstr "Biểu tượng tùy chỉnh…"
-
-#: src/ui_connections.c:1265
-msgid "Reset icon"
-msgstr "Đặt lại biểu tượng"
-
-#: src/ui_connections.c:1287
-msgid "No groups yet — use Manage groups."
-msgstr "Chưa có nhóm nào — hãy dùng “Quản lý nhóm”."
-
-#: src/ui_connections.c:1291 src/ui_connections.c:1457
-#: src/ui_connections.c:1512 src/ui_connections.c:1556
-#: src/ui_connections.c:1618 src/ui_connections.c:1730
-msgid "Close"
-msgstr "Đóng"
-
-#: src/ui_connections.c:1363
-msgid "Theme updated"
-msgstr "Đã cập nhật chủ đề"
-
-#: src/ui_connections.c:1373 src/ui_connections.c:1603
-msgid "Appearance / Style"
-msgstr "Giao diện / Phong cách"
-
-#: src/ui_connections.c:1384
-msgid "Choose a color style"
-msgstr "Chọn phong cách màu"
-
-#: src/ui_connections.c:1391
-msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
-msgstr "Các chủ đề giống với observer: light, dark, innocent, maiden, girl, morandi…"
-
-#: src/ui_connections.c:1469 src/ui_connections.c:1612
-msgid "Keyboard shortcuts"
-msgstr "Phím tắt bàn phím"
-
-#: src/ui_connections.c:1480
-msgid "Shortcuts"
-msgstr "Phím tắt"
-
-#: src/ui_connections.c:1486
-msgid "Quit"
-msgstr "Thoát"
-
-#: src/ui_connections.c:1487
-msgid "This shortcuts window"
-msgstr "Cửa sổ phím tắt này"
-
-#: src/ui_connections.c:1488
-msgid "Style / appearance"
-msgstr "Phong cách / giao diện"
-
-#: src/ui_connections.c:1489
-msgid "Icons view"
-msgstr "Xem dạng biểu tượng"
-
-#: src/ui_connections.c:1490
-msgid "List view"
-msgstr "Xem dạng danh sách"
-
-#: src/ui_connections.c:1491
-msgid "Wi-Fi scanner"
-msgstr "Trình quét Wi-Fi"
-
-#: src/ui_connections.c:1492
-msgid "Wireless filter"
-msgstr "Lọc không dây"
-
-#: src/ui_connections.c:1527
-msgid "Manage groups"
-msgstr "Quản lý nhóm"
-
-#: src/ui_connections.c:1545
-msgid "New group name"
-msgstr "Tên nhóm mới"
-
-#: src/ui_connections.c:1547
-msgid "Add"
-msgstr "Thêm"
-
-#: src/ui_connections.c:1548
-msgid "Delete last"
-msgstr "Xóa nhóm cuối"
-
-#: src/ui_connections.c:1695
-#, c-format
-msgid "Version %s"
-msgstr "Phiên bản %s"
-
-#: src/ui_connections.c:1702
-#, c-format
-msgid "Author: %s <%s>"
-msgstr "Tác giả: %s <%s>"
-
-#: src/ui_connections.c:1708
-msgid "License: AGPL-3.0-or-later"
-msgstr "Giấy phép: AGPL-3.0-or-later"
-
-#: src/ui_connections.c:1713
-msgid "Version history"
-msgstr "Lịch sử phiên bản"
-
-#: src/ui_scanner.c:324
+#: src/conn_props.c:71
+#, python-format
+msgid "%s address"
+msgstr "Địa chỉ %s"
+
+#: src/conn_props.c:77 src/conn_props.c:124
+#, python-format
+msgid "%s gateway"
+msgstr "Cổng %s"
+
+#: src/conn_props.c:84 src/conn_props.c:137
+#, python-format
+msgid "%s DNS"
+msgstr "%s DNS"
+
+#: src/conn_props.c:91
+#, python-format
+msgid "%s domains"
+msgstr "Miền %s"
+
+#: src/conn_props.c:103
+#, python-format
+msgid "%s method"
+msgstr "Phương thức %s"
+
+#: src/conn_props.c:118
+#, python-format
+msgid "%s static"
+msgstr "%s tĩnh"
+
+#: src/conn_props.c:204
+msgid "Firewall zone"
+msgstr "Vùng tường lửa"
+
+#: src/conn_props.c:208 src/conn_props.c:210
+msgid "Metered"
+msgstr "Đo lưu lượng"
+
+#: src/conn_props.c:208 src/conn_props.c:301 src/ui_inspector.c:248
+msgid "Yes"
+msgstr "Có"
+
+#: src/conn_props.c:210 src/conn_props.c:301 src/ui_inspector.c:248
+msgid "No"
+msgstr "Không"
+
+#: src/conn_props.c:214
+msgid "Controller"
+msgstr "Bộ điều khiển"
+
+#: src/conn_props.c:218
+msgid "Port type"
+msgstr "Loại cổng"
+
+#: src/conn_props.c:226 src/conn_props.c:254
+msgid "MAC"
+msgstr "MAC"
+
+#: src/conn_props.c:230 src/conn_props.c:250
+msgid "MTU"
+msgstr "MTU"
+
+#: src/conn_props.c:238
+msgid "Wi-Fi mode"
+msgstr "Chế độ Wi‑Fi"
+
+#: src/conn_props.c:242
+#, fuzzy
+msgid "BSSID"
+msgstr "SSID"
+
+#: src/conn_props.c:246
+msgid "Band"
+msgstr "Băng tần"
+
+#: src/conn_props.c:262
+msgid "Security"
+msgstr "Bảo mật"
+
+#: src/conn_props.c:270
+msgid "VPN service"
+msgstr "Dịch vụ VPN"
+
+#: src/conn_props.c:274
+msgid "VPN user"
+msgstr "Người dùng VPN"
+
+#: src/conn_props.c:286
+msgid "Tunnel mode"
+msgstr "Chế độ đường hầm"
+
+#: src/conn_props.c:290
+msgid "Tunnel local"
+msgstr "Đường hầm cục bộ"
+
+#: src/conn_props.c:294
+msgid "Tunnel remote"
+msgstr "Đường hầm từ xa"
+
+#: src/conn_props.c:301
+msgid "STP"
+msgstr "STP"
+
+#: src/conn_props.c:302 src/bridge_util.c:393
+msgid "Forward delay"
+msgstr "Độ trễ chuyển tiếp"
+
+#: src/conn_props.c:304 src/bridge_util.c:398
+msgid "Hello time"
+msgstr "Thời gian Hello"
+
+#: src/conn_props.c:306 src/bridge_util.c:403
+msgid "Max age"
+msgstr "Tuổi tối đa"
+
+#: src/conn_props.c:308 src/ui_group_editor.c:462
+msgid "Priority"
+msgstr "Độ ưu tiên"
+
+#: src/conn_props.c:316
+msgid "Bond mode"
+msgstr "Chế độ bond"
+
+#: src/conn_props.c:322
+msgid "VLAN id"
+msgstr "ID VLAN"
+
+#: src/conn_props.c:325
+msgid "VLAN parent"
+msgstr "VLAN cha"
+
+#: src/conn_props.c:332
+msgid "WireGuard peers"
+msgstr "Peer WireGuard"
+
+#: src/conn_props.c:336
+msgid "Listen port"
+msgstr "Cổng lắng nghe"
+
+#: src/conn_props.c:346
+msgid "Driver"
+msgstr "Trình điều khiển"
+
+#: src/conn_props.c:350
+msgid "Hardware"
+msgstr "Địa chỉ phần cứng"
+
+#: src/conn_props.c:354
+msgid "Device MTU"
+msgstr "MTU thiết bị"
+
+#: src/conn_props.c:360
+msgid "Active BSSID"
+msgstr "BSSID đang dùng"
+
+#: src/conn_props.c:363
+msgid "Frequency"
+msgstr "Tần số"
+
+#: src/conn_props.c:365 src/ui_conn_list.c:502 src/ui_scanner.c:224
 msgid "Signal"
 msgstr "Tín hiệu"
 
-#: src/ui_scanner.c:331
+#: src/conn_props.c:372
+msgid "Link speed"
+msgstr "Tốc độ liên kết"
+
+#: src/bridge_util.c:182 src/bridge_util.c:303
+msgid "Docker default"
+msgstr "Docker mặc định"
+
+#: src/bridge_util.c:185
+#, python-format
+msgid "Docker · %s"
+msgstr "Docker · %s"
+
+#: src/bridge_util.c:188
+msgid "Container bridge"
+msgstr "Cầu container"
+
+#: src/bridge_util.c:191 src/bridge_util.c:244 src/bridge_util.c:307
+msgid "Linux bridge"
+msgstr "Cầu Linux"
+
+#: src/bridge_util.c:238
+msgid "Docker default bridge"
+msgstr "Cầu Docker mặc định"
+
+#: src/bridge_util.c:240
+#, python-format
+msgid "Docker network “%s”"
+msgstr "Mạng Docker “%s”"
+
+#: src/bridge_util.c:242
+msgid "Container / Docker bridge"
+msgstr "Cầu container / Docker"
+
+#: src/bridge_util.c:254
+#, python-format
+msgid "%s · %u port: %s"
+msgid_plural "%s · %u ports: %s"
+msgstr[0] "%s · %u cổng: %s"
+msgstr[1] "%s · %u cổng: %s"
+
+#: src/bridge_util.c:260
+#, python-format
+msgid "%s · no ports"
+msgstr "%s · không cổng"
+
+#: src/bridge_util.c:297 src/ui_conn_list.c:497 src/ui_inspector.c:237
+msgid "Scope"
+msgstr "Phạm vi"
+
+#: src/bridge_util.c:303 src/bridge_util.c:305 src/bridge_util.c:307
+msgid "Bridge kind"
+msgstr "Loại cầu nối"
+
+#: src/bridge_util.c:305 src/bridge_util.c:312
+msgid "Docker network"
+msgstr "Mạng Docker"
+
+#: src/bridge_util.c:315
+msgid "Network ID"
+msgstr "ID mạng"
+
+#: src/bridge_util.c:354
+#, python-format
+msgid "Container “%s”"
+msgstr "Bộ chứa “%s”"
+
+#: src/bridge_util.c:358
+#, python-format
+msgid "Container %s"
+msgstr "Bộ chứa %s"
+
+#: src/bridge_util.c:361
+msgid "Docker instance"
+msgstr "Phiên bản Docker"
+
+#: src/bridge_util.c:376 src/bridge_util.c:379
+msgid "Ports"
+msgstr "Cổng"
+
+#: src/bridge_util.c:376
+msgid "none attached"
+msgstr "không gắn"
+
+#: src/bridge_util.c:387
+msgid "STP (sys)"
+msgstr "STP (hệ thống)"
+
+#: src/bridge_util.c:388
+msgid "enabled"
+msgstr "đã bật"
+
+#: src/bridge_util.c:388
+msgid "disabled"
+msgstr "đã tắt"
+
+#: src/label_print.c:343
+#, python-format
+msgid "SSID: %s"
+msgstr "Tên mạng (SSID): %s"
+
+#: src/label_print.c:350
+#, python-format
+msgid "Password: %s"
+msgstr "Mật khẩu: %s"
+
+#: src/ui_connections.c:114
+msgid "No signal — Connect anyway uses the saved profile"
+msgstr "Không sóng — Vẫn kết nối dùng hồ sơ đã lưu"
+
+#: src/ui_connections.c:130
+msgid "never"
+msgstr "chưa bao giờ"
+
+#: src/ui_connections.c:133 src/ui_connections.c:137
+msgid "moment ago"
+msgstr "vừa xong"
+
+#: src/ui_connections.c:140
+msgid "%llu min ago"
+msgstr "%llu phút trước"
+
+#: src/ui_connections.c:143
+msgid "%llu h ago"
+msgstr "%llu giờ trước"
+
+#: src/ui_connections.c:145
+msgid "%llu d ago"
+msgstr "%llu ngày trước"
+
+#: src/ui_connections.c:438
+#, python-format
+msgid "%u connections"
+msgstr "%u kết nối"
+
+#: src/ui_conn_card.c:157
+#, python-format
+msgid "Selected: %s"
+msgstr "Đã chọn: %s"
+
+#: src/ui_conn_card.c:281 src/ui_inspector.c:247
+msgid "Autoconnect"
+msgstr "Tự động kết nối"
+
+#: src/ui_conn_card.c:290
+msgid "Favorite"
+msgstr "Yêu thích"
+
+#: src/ui_conn_list.c:253
+msgid "Drag to resize column"
+msgstr "Kéo để đổi độ rộng cột"
+
+#: src/ui_conn_list.c:492
+msgid "Name"
+msgstr "Tên"
+
+#: src/ui_conn_list.c:494 src/ui_inspector.c:235
+msgid "Type"
+msgstr "Loại"
+
+#: src/ui_conn_list.c:500 src/ui_inspector.c:239
+msgid "State"
+msgstr "Trạng thái"
+
+#: src/ui_conn_list.c:506
+msgid "802.11"
+msgstr "802.11"
+
+#: src/ui_conn_list.c:510 src/ui_inspector.c:251
+msgid "Bandwidth"
+msgstr "Băng thông"
+
+#: src/ui_conn_list.c:513 src/ui_inspector.c:263
+msgid "Recent"
+msgstr "Gần đây"
+
+#: src/ui_conn_list.c:516 src/ui_inspector.c:259
+msgid "Uses"
+msgstr "Số lần dùng"
+
+#: src/ui_conn_menu.c:136
+msgid "Removed from group"
+msgstr "Đã gỡ khỏi nhóm"
+
+#: src/ui_conn_menu.c:139
+msgid "Added to group"
+msgstr "Đã thêm vào nhóm"
+
+#: src/ui_conn_menu.c:167 src/ui_inspector.c:90
+msgid "Icon reset"
+msgstr "Đã đặt lại biểu tượng"
+
+#: src/ui_conn_menu.c:181
+msgid "Added to favorites"
+msgstr "Đã thêm vào yêu thích"
+
+#: src/ui_conn_menu.c:181
+msgid "Removed from favorites"
+msgstr "Đã xóa khỏi yêu thích"
+
+#: src/ui_conn_menu.c:247
+msgid "Connect"
+msgstr "Kết nối"
+
+#: src/ui_conn_menu.c:249
+msgid "Disconnect"
+msgstr "Ngắt kết nối"
+
+#: src/ui_conn_menu.c:251
+msgid "Connect anyway"
+msgstr "Vẫn kết nối"
+
+#: src/ui_conn_menu.c:263
+msgid "Details…"
+msgstr "Chi tiết…"
+
+#: src/ui_conn_menu.c:268
+msgid "Show QR code"
+msgstr "Hiện mã QR"
+
+#: src/ui_conn_menu.c:271
+msgid "Remove from favorites"
+msgstr "Xóa khỏi yêu thích"
+
+#: src/ui_conn_menu.c:271
+msgid "Add to favorites"
+msgstr "Thêm vào yêu thích"
+
+#: src/ui_conn_menu.c:275
+msgid "Set icon…"
+msgstr "Đặt biểu tượng…"
+
+#: src/ui_conn_menu.c:277 src/ui_inspector.c:149
+msgid "Reset icon"
+msgstr "Đặt lại biểu tượng"
+
+#: src/ui_conn_menu.c:290 src/ui_inspector.c:156 src/ui_sidebar.c:269
+msgid "Groups"
+msgstr "Nhóm"
+
+#: src/ui_conn_menu.c:303
+msgid "No groups yet"
+msgstr "Chưa có nhóm nào"
+
+#: src/ui_conn_menu.c:332
+msgid "Add to new group…"
+msgstr "Thêm vào nhóm mới…"
+
+#: src/ui_dialogs.c:54 src/ui_dialogs.c:191
+msgid "Keyboard shortcuts"
+msgstr "Phím tắt bàn phím"
+
+#: src/ui_dialogs.c:65
+msgid "Shortcuts"
+msgstr "Phím tắt"
+
+#: src/ui_dialogs.c:71
+msgid "Quit"
+msgstr "Thoát"
+
+#: src/ui_dialogs.c:72
+msgid "Refresh"
+msgstr "Làm mới"
+
+#: src/ui_dialogs.c:73
+msgid "Toggle fullscreen"
+msgstr "Bật/tắt toàn màn hình"
+
+#: src/ui_dialogs.c:74
+msgid "Zoom icon view in"
+msgstr "Phóng to xem biểu tượng"
+
+#: src/ui_dialogs.c:75
+msgid "Zoom icon view out"
+msgstr "Thu nhỏ xem biểu tượng"
+
+#: src/ui_dialogs.c:76
+msgid "Reset icon zoom"
+msgstr "Đặt lại thu phóng biểu tượng"
+
+#: src/ui_dialogs.c:77
+msgid "This shortcuts window"
+msgstr "Cửa sổ phím tắt này"
+
+#: src/ui_dialogs.c:78
+msgid "Style list"
+msgstr "Danh sách kiểu"
+
+#: src/ui_dialogs.c:79
+msgid "Toggle menu labels"
+msgstr "Bật/tắt nhãn menu"
+
+#: src/ui_dialogs.c:80
+msgid "Toggle properties pane"
+msgstr "Bật/tắt khung thuộc tính"
+
+#: src/ui_dialogs.c:81 src/ui_dialogs.c:499 src/ui_sidebar.c:406
+msgid "About"
+msgstr "Giới thiệu"
+
+#: src/ui_dialogs.c:82
+msgid "Icons view"
+msgstr "Xem dạng biểu tượng"
+
+#: src/ui_dialogs.c:83
+msgid "List view"
+msgstr "Xem dạng danh sách"
+
+#: src/ui_dialogs.c:84
+msgid "Wi-Fi scanner"
+msgstr "Trình quét Wi-Fi"
+
+#: src/ui_dialogs.c:85 src/ui_sidebar.c:310
+msgid "Wireless"
+msgstr "Không dây"
+
+#: src/ui_dialogs.c:86 src/ui_sidebar.c:313
+msgid "Wired"
+msgstr "Có dây"
+
+#: src/ui_dialogs.c:87 src/ui_sidebar.c:316
+msgid "VPN"
+msgstr "Mạng riêng ảo"
+
+#: src/ui_dialogs.c:88 src/ui_sidebar.c:319
+msgid "Bridge"
+msgstr "Cầu nối"
+
+#: src/ui_dialogs.c:89 src/ui_sidebar.c:322
+msgid "Bluetooth"
+msgstr "Kết nối Bluetooth"
+
+#: src/ui_dialogs.c:90 src/ui_sidebar.c:325
+msgid "Other system"
+msgstr "Khác"
+
+#: src/ui_dialogs.c:91
+msgid "All connections"
+msgstr "Tất cả kết nối"
+
+#: src/ui_dialogs.c:92 src/ui_sidebar.c:330
+msgid "Favorites"
+msgstr "Yêu thích"
+
+#: src/ui_dialogs.c:93 src/ui_sidebar.c:333
+msgid "Frequent"
+msgstr "Thường dùng"
+
+#: src/ui_dialogs.c:94 src/ui_sidebar.c:336
+msgid "History"
+msgstr "Lịch sử"
+
+#: src/ui_dialogs.c:95
+msgid "Toggle show unused"
+msgstr "Bật/tắt hiện không dùng"
+
+#: src/ui_dialogs.c:96
+msgid "Toggle grouping"
+msgstr "Bật/tắt gom nhóm"
+
+#: src/ui_dialogs.c:97
+msgid "Connect / disconnect selected"
+msgstr "Kết nối / ngắt mục chọn"
+
+#: src/ui_dialogs.c:98
+msgid "Clear selection"
+msgstr "Xóa lựa chọn"
+
+#: src/ui_dialogs.c:129 src/ui_dialogs.c:197 src/ui_dialogs.c:462
+#: src/ui_inspector.c:175 src/ui_wifi_qr.c:214 src/ui_wifi_qr.c:252
+msgid "Close"
+msgstr "Đóng"
+
+#: src/ui_dialogs.c:164 src/ui_dialogs.c:174
+msgid "Settings"
+msgstr "Cài đặt"
+
+#: src/ui_dialogs.c:182
+msgid "Appearance / Style"
+msgstr "Giao diện / Phong cách"
+
+#: src/ui_dialogs.c:372
+msgid "AGPL-3.0-or-later — see LICENSE in the package documentation."
+msgstr "AGPL-3.0-or-later — xem LICENSE trong tài liệu gói."
+
+#: src/ui_dialogs.c:483
+msgid "Version history"
+msgstr "Lịch sử phiên bản"
+
+#: src/ui_dialogs.c:491
+msgid "License"
+msgstr "Giấy phép"
+
+#: src/ui_dialogs.c:528
+#, python-format
+msgid "Version %s"
+msgstr "Phiên bản %s"
+
+#: src/ui_dialogs.c:535
+#, python-format
+msgid "Author: %s <%s>"
+msgstr "Tác giả: %s <%s>"
+
+#: src/ui_dialogs.c:541
+msgid "Command alias: nmcs"
+msgstr "Bí danh lệnh: nmcs"
+
+#: src/ui_dialogs.c:549
+msgid "Version history…"
+msgstr "Lịch sử phiên bản…"
+
+#: src/ui_dialogs.c:550
+msgid "License…"
+msgstr "Giấy phép…"
+
+#: src/ui_group_editor.c:72
+msgid "Group renamed"
+msgstr "Đã đổi tên nhóm"
+
+#: src/ui_group_editor.c:161
+msgid "Priority (more stars = higher; click to change)"
+msgstr "Độ ưu tiên (nhiều sao = cao hơn; bấm để đổi)"
+
+#: src/ui_group_editor.c:210
+msgid "Group color updated"
+msgstr "Đã cập nhật màu nhóm"
+
+#: src/ui_group_editor.c:235
+msgid "Group color"
+msgstr "Màu nhóm"
+
+#: src/ui_group_editor.c:322
+msgid "Clear"
+msgstr "Xóa"
+
+#: src/ui_group_editor.c:366
+msgid "Group deleted"
+msgstr "Đã xóa nhóm"
+
+#: src/ui_group_editor.c:405
+msgid "Change icon"
+msgstr "Đổi biểu tượng"
+
+#: src/ui_group_editor.c:423
+msgid "Group color (right-click to clear)"
+msgstr "Màu nhóm (chuột phải để xóa)"
+
+#: src/ui_group_editor.c:447
+msgid "Click to rename"
+msgstr "Bấm để đổi tên"
+
+#: src/ui_group_editor.c:454
+#, python-format
+msgid "%u member"
+msgid_plural "%u members"
+msgstr[0] "%u thành viên"
+msgstr[1] "%u thành viên"
+
+#: src/ui_group_editor.c:472
+msgid "Delete group"
+msgstr "Xóa nhóm"
+
+#: src/ui_group_icons.c:42 src/ui_group_icons.c:70
+msgid "Group icon updated"
+msgstr "Đã cập nhật biểu tượng nhóm"
+
+#: src/ui_group_icons.c:83
+msgid "Choose group icon"
+msgstr "Chọn biểu tượng nhóm"
+
+#: src/ui_group_icons.c:147
+#, python-format
+msgid "Showing %u of %u — type to filter"
+msgstr "Đang hiện %u / %u — gõ để lọc"
+
+#: src/ui_group_icons.c:210
+msgid "Search icons (wifi, server, …)"
+msgstr "Tìm biểu tượng (wifi, server, …)"
+
+#: src/ui_group_icons.c:233
+msgid "Upload…"
+msgstr "Tải lên…"
+
+#: src/ui_group_icons.c:234
+msgid "Reset"
+msgstr "Đặt lại"
+
+#: src/ui_inspector.c:46
+msgid "Icon updated"
+msgstr "Đã cập nhật biểu tượng"
+
+#: src/ui_inspector.c:56
+msgid "Choose connection icon"
+msgstr "Chọn biểu tượng kết nối"
+
+#: src/ui_inspector.c:148
+msgid "Custom icon…"
+msgstr "Biểu tượng tùy chỉnh…"
+
+#: src/ui_inspector.c:171
+msgid "No groups yet — use New group… in the sidebar."
+msgstr "Chưa có nhóm — dùng \"Nhóm mới…\" ở thanh bên."
+
+#: src/ui_inspector.c:220
+msgid "Select a connection"
+msgstr "Chọn một kết nối"
+
+#: src/ui_inspector.c:229
+msgid "Connection"
+msgstr "Kết nối"
+
+#: src/ui_inspector.c:240
+msgid "UUID"
+msgstr "UUID"
+
+#: src/ui_inspector.c:242
+msgid "Interface"
+msgstr "Giao diện"
+
+#: src/ui_inspector.c:245
+msgid "SSID"
+msgstr "SSID"
+
+#: src/ui_inspector.c:258
+#, python-format
+msgid "%u in last %u days"
+msgstr "%u trong %u ngày gần đây"
+
+#: src/ui_inspector.c:270 src/ui_inspector.c:274
+msgid "Purpose"
+msgstr "Mục đích"
+
+#: src/ui_inspector.c:331
+msgid "Properties"
+msgstr "Thuộc tính"
+
+#: src/ui_inspector.c:361
+msgid "Log"
+msgstr "Nhật ký"
+
+#: src/ui_inspector.c:373
+msgid "Time"
+msgstr "Thời gian"
+
+#: src/ui_inspector.c:376
+msgid "Event"
+msgstr "Sự kiện"
+
+#: src/ui_sidebar.c:46
+msgid "Group created"
+msgstr "Đã tạo nhóm"
+
+#: src/ui_sidebar.c:279
+msgid "GROUPS"
+msgstr "NHÓM"
+
+#: src/ui_sidebar.c:286
+msgid "Collapse groups"
+msgstr "Thu gọn nhóm"
+
+#: src/ui_sidebar.c:287
+msgid "Expand groups"
+msgstr "Mở rộng nhóm"
+
+#: src/ui_sidebar.c:305
+msgid "CONNECTIONS"
+msgstr "KẾT NỐI"
+
+#: src/ui_sidebar.c:307 src/ui_scanner.c:258
+msgid "All"
+msgstr "Tất cả"
+
+#: src/ui_sidebar.c:328
+msgid "SMART"
+msgstr "THÔNG MINH"
+
+#: src/ui_sidebar.c:350
+msgid "Ungrouped"
+msgstr "Chưa phân nhóm"
+
+#: src/ui_sidebar.c:362
+msgid "Group name"
+msgstr "Tên nhóm"
+
+#: src/ui_sidebar.c:365
+msgid "Enter to create · Esc to cancel"
+msgstr "Enter để tạo · Esc để hủy"
+
+#: src/ui_sidebar.c:382 src/ui_sidebar.c:387
+msgid "New group…"
+msgstr "Nhóm mới…"
+
+#: src/ui_sidebar.c:401 src/ui_scanner.c:209
+msgid "Wi-Fi Scan"
+msgstr "Quét Wi-Fi"
+
+#: src/ui_style_menu.c:240
+msgid "Theme updated"
+msgstr "Đã cập nhật chủ đề"
+
+#: src/ui_style_menu.c:392
+msgid "Minor (light)"
+msgstr "Minor (sáng)"
+
+#: src/ui_style_menu.c:394
+msgid "Minor (dark)"
+msgstr "Minor (tối)"
+
+#: src/ui_style_menu.c:397
+msgid "Vibe (light)"
+msgstr "Vibe (sáng)"
+
+#: src/ui_style_menu.c:400
+msgid "Vibe (dark)"
+msgstr "Vibe (tối)"
+
+#: src/ui_style_menu.c:402
+msgid "Country (light)"
+msgstr "Country (sáng)"
+
+#: src/ui_style_menu.c:404
+msgid "Country (dark)"
+msgstr "Country (tối)"
+
+#: src/ui_wifi_qr.c:59 src/ui_wifi_qr.c:71
+msgid "Printing unavailable"
+msgstr "Không in được"
+
+#: src/ui_wifi_qr.c:72
+msgid "CUPS client tools were not found. Install the cups-client package to print Wi-Fi QR labels."
+msgstr "Không tìm thấy công cụ client CUPS. Cài cups-client để in nhãn QR Wi‑Fi."
+
+#: src/ui_wifi_qr.c:79
+msgid "No label printer"
+msgstr "Không có máy in nhãn"
+
+#: src/ui_wifi_qr.c:80
+msgid "No ACLAS label printer is configured in CUPS (expected a queue named like ACLAS_LPBCCFN)."
+msgstr "Chưa cấu hình máy in nhãn ACLAS trong CUPS (hàng đợi kiểu ACLAS_LPBCCFN)."
+
+#: src/ui_wifi_qr.c:92
+#, python-format
+msgid "Print failed: %s"
+msgstr "In thất bại: %s"
+
+#: src/ui_wifi_qr.c:93 src/ui_wifi_qr.c:114
+msgid "unknown error"
+msgstr "lỗi không rõ"
+
+#: src/ui_wifi_qr.c:94
+msgid "Print failed"
+msgstr "In thất bại"
+
+#: src/ui_wifi_qr.c:102 src/ui_wifi_qr.c:104
+msgid "Printed large Wi-Fi QR label"
+msgstr "Đã in nhãn QR Wi‑Fi lớn"
+
+#: src/ui_wifi_qr.c:103 src/ui_wifi_qr.c:105
+msgid "Printed small Wi-Fi QR label"
+msgstr "Đã in nhãn QR Wi‑Fi nhỏ"
+
+#: src/ui_wifi_qr.c:113
+#, python-format
+msgid "Could not create QR code: %s"
+msgstr "Không tạo được mã QR: %s"
+
+#: src/ui_wifi_qr.c:126 src/ui_wifi_qr.c:232
+msgid "Wi-Fi QR code"
+msgstr "Mã QR Wi‑Fi"
+
+#: src/ui_wifi_qr.c:135
+msgid "Wi-Fi"
+msgstr "Wi‑Fi"
+
+#: src/ui_wifi_qr.c:149
+msgid "Scan this QR code with your phone to join the Wi-Fi network."
+msgstr "Quét mã QR bằng điện thoại để tham gia Wi‑Fi."
+
+#: src/ui_wifi_qr.c:156
+#, python-format
+msgid "Network: %s"
+msgstr "Mạng: %s"
+
+#: src/ui_wifi_qr.c:164
+#, python-format
+msgid "Security: %s"
+msgstr "Bảo mật: %s"
+
+#: src/ui_wifi_qr.c:171
+msgid "Password is embedded in the QR code and not shown here."
+msgstr "Mật khẩu nằm trong mã QR và không hiện ở đây."
+
+#: src/ui_wifi_qr.c:185
+msgid "Large QR"
+msgstr "QR lớn"
+
+#: src/ui_wifi_qr.c:188
+msgid "Checked: large QR with bigger text. Unchecked: small QR."
+msgstr "Bật: QR lớn chữ to. Tắt: QR nhỏ."
+
+#: src/ui_wifi_qr.c:197
+msgid "Print label"
+msgstr "In nhãn"
+
+#: src/ui_wifi_qr.c:199
+msgid "Requires cups-client (not installed)"
+msgstr "Cần cups-client (chưa cài)"
+
+#: src/ui_wifi_qr.c:204
+msgid "Print QR sticker on the barcode label printer"
+msgstr "In tem QR trên máy in nhãn mã vạch"
+
+#: src/ui_wifi_qr.c:208
+msgid "No ACLAS label printer configured in CUPS"
+msgstr "Chưa có máy in nhãn ACLAS trong CUPS"
+
+#: src/ui_wifi_qr.c:306
+msgid "Preparing Wi-Fi QR code…"
+msgstr "Đang quét Wi-Fi…"
+
+#: src/ui_scanner.c:102
+msgid "No Wi-Fi device detected."
+msgstr "Không phát hiện thiết bị Wi‑Fi."
+
+#: src/ui_scanner.c:116
+#, python-format
+msgid "%u access points"
+msgstr "%u điểm truy cập"
+
+#: src/ui_scanner.c:233
 msgid "Channel"
 msgstr "Kênh"
+
+#: src/ui_scanner.c:244
+msgid "Auto-rescan"
+msgstr "Tự quét lại"
+
+#: src/ui_scanner.c:255
+msgid "Band:"
+msgstr "Băng:"
+
+#: src/ui_scanner.c:262
+msgid "2.4+5"
+msgstr "2.4+5"
+
+#: src/ui_scanner_charts.c:174
+msgid "Legend — each color is one AP (SSID / dBm)"
+msgstr "Chú giải — mỗi màu là một AP (SSID / dBm)"

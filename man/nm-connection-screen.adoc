@@ -30,7 +30,21 @@ connection files.
 == Options
 
 *-f, --fullscreen*::
-  Start the window in fullscreen mode.
+  Start the window in fullscreen mode. Larger menu/toolbar icons are enabled
+  automatically while fullscreen unless *-l* / *--large* was given.
+
+*-c, --compact*::
+  Start with an icon-only menu pane (same width as collapsing the sidebar with
+  *F1*). Without this option the full icon+label menu opens even if a previous
+  session left the sash narrow.
+
+*-l, --large*::
+  Use a larger UI font plus larger menu, toolbar, and button icons. Connection
+  tile size is controlled separately by zoom (*Ctrl++* / *Ctrl+-* / *Ctrl+0* /
+  *Ctrl+wheel*).
+
+*-1, --once*::
+  After a successful connection activation, exit the application.
 
 *-g, --group*_=_GROUP_::
   Select a connection filter at startup so only matching connections are shown.

@@ -55,6 +55,12 @@ static void usage(FILE *out) {
     fputs("\n", out);
     fputs("  -f, --fullscreen         ", out);
     fputs(_("start in fullscreen mode\n"), out);
+    fputs("  -c, --compact            ", out);
+    fputs(_("start with icon-only menu pane\n"), out);
+    fputs("  -l, --large              ", out);
+    fputs(_("larger UI font and chrome icons\n"), out);
+    fputs("  -1, --once               ", out);
+    fputs(_("connect once, then exit when connected\n"), out);
     fputs("  -g, --group=GROUP        ", out);
     fputs(_("show only GROUP at startup\n"), out);
     fputs("                           ", out);
@@ -90,6 +96,10 @@ int main(int argc, char **argv) {
 
     static const struct option long_opts[] = {
         {"fullscreen", no_argument, NULL, 'f'},
+        {"compact", no_argument, NULL, 'c'},
+        {"large", no_argument, NULL, 'l'},
+        {"large-icon", no_argument, NULL, 'l'}, /* compat alias */
+        {"once", no_argument, NULL, '1'},
         {"group", required_argument, NULL, 'g'},
         {"verbose", no_argument, NULL, 'v'},
         {"quiet", no_argument, NULL, 'q'},
@@ -99,13 +109,22 @@ int main(int argc, char **argv) {
     };
 
     for (;;) {
-        int c = getopt_long(argc, argv, "fg:vqh", long_opts, NULL);
+        int c = getopt_long(argc, argv, "fcl1g:vqh", long_opts, NULL);
         if (c == -1) {
             break;
         }
         switch (c) {
         case 'f':
             opts.fullscreen = TRUE;
+            break;
+        case 'c':
+            opts.compact = TRUE;
+            break;
+        case 'l':
+            opts.large_icons = TRUE;
+            break;
+        case '1':
+            opts.once = TRUE;
             break;
         case 'g':
             g_free(group);

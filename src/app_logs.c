@@ -6,7 +6,10 @@
 
 #include "app.h"
 #include "conn_logs.h"
+#include "paths.h"
+#include "ui_connections_private.h"
 
+#include <stdio.h>
 #include <string.h>
 
 static void free_log_string(gpointer p) {
@@ -32,38 +35,142 @@ static GString *conn_log_buf(AppState *app, const char *uuid) {
     return s;
 }
 
-static void log_view_scroll_to_bottom(AppState *app) {
-    if (!app || !app->right_log_view) {
+static void log_list_clear(AppState *app) {
+    if (!app || !app->right_log_list) {
         return;
     }
-    GtkTextBuffer *buf = gtk_text_view_get_buffer(GTK_TEXT_VIEW(app->right_log_view));
-    GtkTextIter end;
-    gtk_text_buffer_get_end_iter(buf, &end);
-    GtkTextMark *mark = gtk_text_buffer_create_mark(buf, NULL, &end, FALSE);
-    gtk_text_view_scroll_to_mark(GTK_TEXT_VIEW(app->right_log_view), mark, 0.0, TRUE, 0.0, 1.0);
-    gtk_text_buffer_delete_mark(buf, mark);
+    GtkWidget *child = gtk_widget_get_first_child(app->right_log_list);
+    while (child) {
+        GtkWidget *next = gtk_widget_get_next_sibling(child);
+        gtk_list_box_remove(GTK_LIST_BOX(app->right_log_list), child);
+        child = next;
+    }
 }
 
-static gboolean log_view_scroll_idle(gpointer user_data) {
-    log_view_scroll_to_bottom(user_data);
+static void log_list_scroll_to_bottom(AppState *app) {
+    if (!app || !app->right_log_list) {
+        return;
+    }
+    GtkWidget *row = gtk_widget_get_last_child(app->right_log_list);
+    if (row) {
+        gtk_widget_grab_focus(row);
+    }
+}
+
+static gboolean log_list_scroll_idle(gpointer user_data) {
+    log_list_scroll_to_bottom(user_data);
     return G_SOURCE_REMOVE;
 }
 
-void app_show_conn_log(AppState *app, const char *uuid) {
-    if (!app || !app->right_log_view) {
+/* Parse "YYYY-MM-DD HH:MM:SS  message" → unix time + event text. */
+static gboolean parse_log_line(const char *line, guint64 *out_ts, char **out_event) {
+    if (!line || !*line) {
+        return FALSE;
+    }
+    int y = 0, mo = 0, d = 0, h = 0, mi = 0, se = 0;
+    if (sscanf(line, "%d-%d-%d %d:%d:%d", &y, &mo, &d, &h, &mi, &se) == 6) {
+        GDateTime *dt = g_date_time_new_local(y, mo, d, h, mi, (double)se);
+        if (dt) {
+            if (out_ts) {
+                *out_ts = (guint64)g_date_time_to_unix(dt);
+            }
+            g_date_time_unref(dt);
+        } else if (out_ts) {
+            *out_ts = 0;
+        }
+        const char *p = line;
+        /* Skip timestamp (19 chars) then spaces. */
+        if (strlen(line) >= 19) {
+            p = line + 19;
+            while (*p == ' ' || *p == '\t') {
+                p++;
+            }
+        }
+        if (out_event) {
+            *out_event = g_strdup(p);
+        }
+        return TRUE;
+    }
+    if (out_ts) {
+        *out_ts = 0;
+    }
+    if (out_event) {
+        *out_event = g_strdup(line);
+    }
+    return TRUE;
+}
+
+static GtkWidget *log_row_new(AppState *app, guint64 ts, const char *event) {
+    GtkWidget *row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+    gtk_widget_add_css_class(row, "ncs-log-row");
+    gtk_widget_set_margin_start(row, 8);
+    gtk_widget_set_margin_end(row, 8);
+    gtk_widget_set_margin_top(row, 1);
+    gtk_widget_set_margin_bottom(row, 1);
+
+    char *rel = ui_format_last_used(ts, ncs_now_unix());
+    GtkWidget *time_l = gtk_label_new(rel);
+    g_free(rel);
+    gtk_widget_add_css_class(time_l, "ncs-log-time");
+    gtk_widget_add_css_class(time_l, "ncs-muted"); /* same size as Time/Event headers */
+    gtk_label_set_xalign(GTK_LABEL(time_l), 0);
+    gtk_widget_set_valign(time_l, GTK_ALIGN_START);
+    gtk_widget_set_hexpand(time_l, FALSE);
+    if (app->right_log_time_sg) {
+        gtk_size_group_add_widget(app->right_log_time_sg, time_l);
+    }
+
+    GtkWidget *event_l = gtk_label_new(event ? event : "");
+    gtk_widget_add_css_class(event_l, "ncs-log-event");
+    gtk_widget_add_css_class(event_l, "ncs-muted");
+    gtk_label_set_xalign(GTK_LABEL(event_l), 0);
+    gtk_label_set_wrap(GTK_LABEL(event_l), TRUE);
+    gtk_label_set_wrap_mode(GTK_LABEL(event_l), PANGO_WRAP_WORD_CHAR);
+    gtk_label_set_selectable(GTK_LABEL(event_l), TRUE);
+    gtk_widget_set_hexpand(event_l, TRUE);
+    gtk_widget_set_halign(event_l, GTK_ALIGN_FILL);
+
+    gtk_box_append(GTK_BOX(row), time_l);
+    gtk_box_append(GTK_BOX(row), event_l);
+    return row;
+}
+
+static void log_list_append_line(AppState *app, const char *line) {
+    if (!app || !app->right_log_list || !line || !*line) {
         return;
     }
-    GtkTextBuffer *buf = gtk_text_view_get_buffer(GTK_TEXT_VIEW(app->right_log_view));
-    gtk_text_buffer_set_text(buf, "", -1);
+    guint64 ts = 0;
+    char *event = NULL;
+    if (!parse_log_line(line, &ts, &event)) {
+        g_free(event);
+        return;
+    }
+    GtkWidget *row = log_row_new(app, ts, event);
+    g_free(event);
+    gtk_list_box_append(GTK_LIST_BOX(app->right_log_list), row);
+}
+
+void app_show_conn_log(AppState *app, const char *uuid) {
+    if (!app || !app->right_log_list) {
+        return;
+    }
+    log_list_clear(app);
     if (!uuid || !*uuid) {
         return;
     }
     GString *s = conn_log_buf(app, uuid);
-    if (s && s->len > 0) {
-        gtk_text_buffer_set_text(buf, s->str, (int)s->len);
-        log_view_scroll_to_bottom(app);
-        g_idle_add(log_view_scroll_idle, app);
+    if (!s || s->len == 0) {
+        return;
     }
+    char **lines = g_strsplit(s->str, "\n", -1);
+    for (guint i = 0; lines[i]; i++) {
+        if (lines[i][0]) {
+            log_list_append_line(app, lines[i]);
+        }
+    }
+    g_strfreev(lines);
+    log_list_scroll_to_bottom(app);
+    g_idle_add(log_list_scroll_idle, app);
 }
 
 void app_log_line_for(AppState *app, const char *uuid, const char *msg) {
@@ -85,13 +192,13 @@ void app_log_line_for(AppState *app, const char *uuid, const char *msg) {
     ncs_conn_log_append_file(uuid, line);
 
     /* Mirror into the view only when this connection is selected. */
-    if (app->right_log_view && app->selected_uuid && strcmp(app->selected_uuid, uuid) == 0) {
-        GtkTextBuffer *buf = gtk_text_view_get_buffer(GTK_TEXT_VIEW(app->right_log_view));
-        GtkTextIter end;
-        gtk_text_buffer_get_end_iter(buf, &end);
-        gtk_text_buffer_insert(buf, &end, line, -1);
-        log_view_scroll_to_bottom(app);
-        g_idle_add(log_view_scroll_idle, app);
+    if (app->right_log_list && app->selected_uuid && strcmp(app->selected_uuid, uuid) == 0) {
+        char *trim = g_strdup(line);
+        g_strchomp(trim);
+        log_list_append_line(app, trim);
+        g_free(trim);
+        log_list_scroll_to_bottom(app);
+        g_idle_add(log_list_scroll_idle, app);
     }
     g_free(line);
 }

@@ -286,7 +286,7 @@ static void add_bridge_row(GPtrArray *rows, const char *key, const char *value) 
     g_ptr_array_add(rows, r);
 }
 
-GPtrArray *ncs_bridge_prop_rows(const char *iface) {
+GPtrArray *ncs_bridge_prop_rows(const char *iface, gboolean include_stp_timing) {
     GPtrArray *rows = g_ptr_array_new_with_free_func(bridge_row_free);
     if (!iface || !*iface || !ncs_iface_looks_like_bridge(iface)) {
         return rows;
@@ -381,25 +381,28 @@ GPtrArray *ncs_bridge_prop_rows(const char *iface) {
     }
     g_free(ports);
 
-    char *stp = read_sys_net(iface, "stp_state");
-    if (stp) {
-        add_bridge_row(rows, _("STP (sys)"), strcmp(stp, "1") == 0 ? _("enabled") : _("disabled"));
-        g_free(stp);
-    }
-    char *fd = read_sys_net(iface, "forward_delay");
-    if (fd) {
-        add_bridge_row(rows, _("Forward delay"), fd);
-        g_free(fd);
-    }
-    char *hello = read_sys_net(iface, "hello_time");
-    if (hello) {
-        add_bridge_row(rows, _("Hello time"), hello);
-        g_free(hello);
-    }
-    char *age = read_sys_net(iface, "max_age");
-    if (age) {
-        add_bridge_row(rows, _("Max age"), age);
-        g_free(age);
+    if (include_stp_timing) {
+        char *stp = read_sys_net(iface, "stp_state");
+        if (stp) {
+            add_bridge_row(rows, _("STP (sys)"),
+                           strcmp(stp, "1") == 0 ? _("enabled") : _("disabled"));
+            g_free(stp);
+        }
+        char *fd = read_sys_net(iface, "forward_delay");
+        if (fd) {
+            add_bridge_row(rows, _("Forward delay"), fd);
+            g_free(fd);
+        }
+        char *hello = read_sys_net(iface, "hello_time");
+        if (hello) {
+            add_bridge_row(rows, _("Hello time"), hello);
+            g_free(hello);
+        }
+        char *age = read_sys_net(iface, "max_age");
+        if (age) {
+            add_bridge_row(rows, _("Max age"), age);
+            g_free(age);
+        }
     }
 
     return rows;

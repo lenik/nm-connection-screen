@@ -1,4 +1,36 @@
-nm-connection-screen (0.1.4) UNRELEASED; urgency=medium
+nm-connection-screen (0.1.5) UNRELEASED; urgency=medium
+
+  * Toolbar: zoom in/reset/out for icon view; group tools with separators.
+  * F11 toggles fullscreen; auto icon zoom (~1 inch tiles) when zoom is
+    still at the default (not user-changed).
+  * Shortcuts Ctrl++ / Ctrl+- / Ctrl+0 for icon zoom.
+  * Remember last window size and open centered on the monitor.
+  * Add -c/--compact (icon-only menu) and -l/--large-icon (larger chrome
+    icons); auto large chrome icons in fullscreen.
+  * Menu pane: Exit control; hide brand/logo in compact mode; compact
+    width follows icon chrome.
+  * CI: ship scripts/ci/deps.conf listing lenik/bas-c for release
+    package builds.
+  * Toolbar: zoom controls left of other tools.
+  * Log pane: Time/Event table, relative times, wrapping events, smaller
+    font; properties:log height ratio about 3:1.
+  * Clearer Uses label (%u in last %u days); shortcuts use bundled Tabler
+    icons (incl. Bluetooth); debian/changelog-zh_CN for zh* locales.
+  * Translate inspector property labels; skip duplicate sysfs STP timing.
+  * Compact: hide leading section sep under logo; without -c open full menu.
+  * Sidebar sash clips menu from the right (rail stays left-aligned).
+  * -l/--large-icon enlarges chrome icons only (not connection tiles).
+  * Log font matches column headers; add -1/--once (exit after connect).
+  * Menu pane max width fits full labels (~16–20em); fix sash left-push clip.
+  * Rename -l/--large-icon to -l/--large (also raises UI font); Ctrl+wheel
+    zooms the icon view.
+  * Exit as its own menu entry under Style/Shortcuts; center compact nav
+    icons; re-rasterize Tabler SVGs when chrome size changes (sharp FS).
+  * Keyboard shortcuts window is non-modal.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 08 Dec 2026 22:00:43 +0800
+
+nm-connection-screen (0.1.4) unstable; urgency=medium
 
   * Bundle referenced Tabler outline SVGs in the package; Recommend
     tabler-icons (optional full catalog).

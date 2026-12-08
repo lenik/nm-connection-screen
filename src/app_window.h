@@ -13,5 +13,6 @@ void app_window_build(AppState *app);
 void app_window_refresh(AppState *app);
 void app_window_toggle_unused(AppState *app);
 void app_window_toggle_grouping(AppState *app);
+void app_window_toggle_fullscreen(AppState *app);
 
 #endif /* APP_WINDOW_H */

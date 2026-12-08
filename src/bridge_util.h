@@ -25,6 +25,7 @@ char *ncs_bridge_describe(const char *iface);
 
 /* Extra inspector rows (kind, docker net, ports, sysfs). Caller frees with
  * ncs_prop_rows_free from conn_props.h — rows use the same NcsPropRow layout. */
-GPtrArray *ncs_bridge_prop_rows(const char *iface);
+/* include_stp_timing: sysfs STP timing rows (skip when NM bridge settings already shown). */
+GPtrArray *ncs_bridge_prop_rows(const char *iface, gboolean include_stp_timing);
 
 #endif /* BRIDGE_UTIL_H */

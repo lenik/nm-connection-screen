@@ -74,6 +74,7 @@ nm_dep = dependency('libnm', required: true)
 json_dep = dependency('json-glib-1.0', required: true)
 qrencode_dep = dependency('libqrencode', required: true)
 cups_dep = dependency('cups', required: true)
+x11_dep = dependency('x11', required: false)
 cc = meson.get_compiler('c')
 m_dep = cc.find_library('m', required: false)
 
@@ -106,6 +107,9 @@ lib_sources = [
     'src/nm_backend_wifi.c',
     'src/app.c',
     'src/app_window.c',
+    'src/app_sidebar.c',
+    'src/icon_zoom.c',
+    'src/window_geom.c',
     'src/ui_connections.c',
     'src/ui_conn_card.c',
     'src/ui_conn_list.c',
@@ -125,7 +129,7 @@ executable(
     'nm-connection-screen',
     ['src/nm-connection-screen.c'] + lib_sources,
     include_directories: inc,
-    dependencies: [bas_c_dep, gtk_dep, nm_dep, json_dep, qrencode_dep, cups_dep, m_dep],
+    dependencies: [bas_c_dep, gtk_dep, nm_dep, json_dep, qrencode_dep, cups_dep, x11_dep, m_dep],
     c_args: bas_args,
     install: true,
     install_dir: bindir,
@@ -175,6 +179,8 @@ install_data(
         'LICENSE',
         'README.md',
         'README-zh_CN.md',
+        'debian/changelog',
+        'debian/changelog-zh_CN',
     ],
     install_dir: pkgdocdir,
 )

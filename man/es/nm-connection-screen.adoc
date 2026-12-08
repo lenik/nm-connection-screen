@@ -30,7 +30,19 @@ archivos de conexión de NetworkManager.
 == Options
 
 *-f, --fullscreen*::
-  Iniciar la ventana en modo de pantalla completa.
+  Iniciar la ventana a pantalla completa. Los iconos grandes se activan
+  automáticamente en pantalla completa salvo preferencia explícita.
+
+*-c, --compact*::
+  Iniciar con panel de menú solo de iconos (como *F1*).
+
+*-l, --large*::
+  Usar iconos más grandes en el menú, la barra de herramientas y los botones.
+  El tamaño de las baldosas de conexión se controla aparte con el zoom
+  (*Ctrl++* / *Ctrl+-* / *Ctrl+0*).
+
+*-1, --once*::
+  Tras activar una conexión con éxito, salir de la aplicación.
 
 *-g, --group*_=_GROUP_::
   Seleccionar un filtro de conexiones al inicio para mostrar solo las
