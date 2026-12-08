@@ -30,15 +30,15 @@ void ncs_icons_clear(NcsIcons *icons) {
 
 const char *ncs_default_icon_for_type(const char *connection_type) {
     if (!connection_type) {
-        return "network-wired-symbolic";
+        return "tabler:network";
     }
     if (g_str_has_prefix(connection_type, "802-11-wireless") ||
         strcmp(connection_type, "wifi") == 0) {
-        return "network-wireless-symbolic";
+        return "tabler:wifi";
     }
     if (g_str_has_prefix(connection_type, "802-3-ethernet") ||
         strcmp(connection_type, "ethernet") == 0) {
-        return "network-wired-symbolic";
+        return "tabler:network";
     }
     if (g_str_has_prefix(connection_type, "vpn") || g_str_has_prefix(connection_type, "wireguard") ||
         g_str_has_prefix(connection_type, "amneziawg")) {

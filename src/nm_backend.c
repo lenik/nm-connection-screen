@@ -5,8 +5,39 @@
  */
 
 #include "nm_backend.h"
+#include "bridge_util.h"
 
 #include <string.h>
+
+static void enrich_bridge_info(NcsConnInfo *info) {
+    if (!info) {
+        return;
+    }
+    const char *iface = info->iface;
+    if ((!iface || !*iface) && info->id && ncs_iface_looks_like_bridge(info->id)) {
+        iface = info->id;
+    }
+    if (!iface || !*iface) {
+        return;
+    }
+    if (!ncs_conn_type_is_bridge(info->type) && !ncs_iface_looks_like_bridge(iface)) {
+        return;
+    }
+    if (!info->iface) {
+        info->iface = g_strdup(iface);
+    }
+    if (!info->scope) {
+        info->scope = ncs_bridge_scope(iface);
+    }
+    if (!info->detail) {
+        /* Prefer scope on tiles; fall back to short purpose label. */
+        if (info->scope && *info->scope) {
+            info->detail = g_strdup(info->scope);
+        } else {
+            info->detail = ncs_bridge_describe_short(iface);
+        }
+    }
+}
 
 struct NcsNmBackend {
     NMClient *client;
@@ -56,6 +87,10 @@ static void free_conn_info(gpointer p) {
     g_free(c->id);
     g_free(c->type);
     g_free(c->ssid);
+    g_free(c->iface);
+    g_free(c->detail);
+    g_free(c->scope);
+    g_free(c->wifi_std);
     g_free(c);
 }
 
@@ -71,8 +106,81 @@ static char *ssid_from_bytes(GBytes *bytes) {
     return g_utf8_make_valid((const char *)data, (gssize)len);
 }
 
-static GHashTable *collect_visible_ssids(NcsNmBackend *backend) {
-    GHashTable *ssids = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
+typedef struct {
+    guint8 strength;
+    char *wifi_std; /* "802.11ac", … */
+} SsidRadio;
+
+static void ssid_radio_free(gpointer p) {
+    SsidRadio *r = p;
+    if (!r) {
+        return;
+    }
+    g_free(r->wifi_std);
+    g_free(r);
+}
+
+/* Infer highest 802.11 letter from freq / bitrate / channel width. */
+static char *wifi_std_from_ap(NMAccessPoint *ap) {
+    if (!ap) {
+        return NULL;
+    }
+    guint32 freq = nm_access_point_get_frequency(ap);       /* MHz */
+    guint32 rate = nm_access_point_get_max_bitrate(ap);     /* Kb/s */
+    guint32 bw = nm_access_point_get_bandwidth(ap);         /* MHz, 0 if unknown */
+    gboolean is_6ghz = freq >= 5925;
+    gboolean is_5ghz = freq >= 4900 && !is_6ghz;
+    gboolean is_24ghz = freq > 0 && freq < 3000;
+    const char *letter = NULL;
+
+    /* Prefer wider channels / higher advertised rates for newer PHYs. */
+    if (is_6ghz || bw >= 160 || rate >= 1200000) {
+        letter = "ax";
+    } else if (bw >= 80 || rate > 300000) {
+        letter = is_24ghz ? "n" : "ac";
+    } else if (bw >= 40 || rate > 54000) {
+        letter = "n";
+    } else if (rate > 11000) {
+        letter = is_5ghz ? "a" : "g";
+    } else if (is_24ghz) {
+        letter = "b";
+    } else if (is_5ghz) {
+        letter = "a";
+    }
+    if (!letter) {
+        return NULL;
+    }
+    return g_strdup_printf("802.11%s", letter);
+}
+
+static int wifi_std_rank(const char *std) {
+    if (!std) {
+        return 0;
+    }
+    if (strstr(std, "ax")) {
+        return 6;
+    }
+    if (strstr(std, "ac")) {
+        return 5;
+    }
+    if (strstr(std, "n")) {
+        return 4;
+    }
+    if (strstr(std, "g")) {
+        return 3;
+    }
+    if (strstr(std, "a")) {
+        return 2;
+    }
+    if (strstr(std, "b")) {
+        return 1;
+    }
+    return 0;
+}
+
+/* SSID → best radio snapshot (strongest AP; keep highest PHY seen). */
+static GHashTable *collect_visible_ssid_radios(NcsNmBackend *backend) {
+    GHashTable *ssids = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, ssid_radio_free);
     const GPtrArray *devices = nm_client_get_devices(backend->client);
     for (guint i = 0; i < devices->len; i++) {
         NMDevice *dev = g_ptr_array_index(devices, i);
@@ -83,11 +191,30 @@ static GHashTable *collect_visible_ssids(NcsNmBackend *backend) {
         for (guint j = 0; j < aps->len; j++) {
             NMAccessPoint *ap = g_ptr_array_index(aps, j);
             char *ssid = ssid_from_bytes(nm_access_point_get_ssid(ap));
-            if (ssid && *ssid) {
-                g_hash_table_insert(ssids, ssid, GINT_TO_POINTER(1));
-            } else {
+            if (!ssid || !*ssid) {
                 g_free(ssid);
+                continue;
             }
+            guint8 strength = nm_access_point_get_strength(ap);
+            char *std = wifi_std_from_ap(ap);
+            SsidRadio *prev = g_hash_table_lookup(ssids, ssid);
+            if (!prev) {
+                SsidRadio *r = g_new0(SsidRadio, 1);
+                r->strength = strength;
+                r->wifi_std = std;
+                g_hash_table_insert(ssids, ssid, r);
+                continue;
+            }
+            if (strength > prev->strength) {
+                prev->strength = strength;
+            }
+            if (wifi_std_rank(std) > wifi_std_rank(prev->wifi_std)) {
+                g_free(prev->wifi_std);
+                prev->wifi_std = std;
+            } else {
+                g_free(std);
+            }
+            g_free(ssid);
         }
     }
     return ssids;
@@ -342,8 +469,9 @@ GPtrArray *ncs_nm_backend_list_connections(NcsNmBackend *backend) {
 
     const GPtrArray *conns = nm_client_get_connections(backend->client);
     const GPtrArray *actives = nm_client_get_active_connections(backend->client);
-    GHashTable *visible_ssids = collect_visible_ssids(backend);
+    GHashTable *visible_ssids = collect_visible_ssid_radios(backend);
     GHashTable *covered_ifaces = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
+    GHashTable *covered_ssids = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
     gboolean eth_ready = ethernet_device_ready(backend);
 
     for (guint i = 0; i < conns->len; i++) {
@@ -369,6 +497,9 @@ GPtrArray *ncs_nm_backend_list_connections(NcsNmBackend *backend) {
         NMSettingWireless *sw = nm_connection_get_setting_wireless(c);
         if (sw) {
             info->ssid = ssid_from_bytes(nm_setting_wireless_get_ssid(sw));
+            if (info->ssid && *info->ssid) {
+                g_hash_table_insert(covered_ssids, g_strdup(info->ssid), GINT_TO_POINTER(1));
+            }
         }
 
         NMSettingConnection *sc = nm_connection_get_setting_connection(c);
@@ -377,12 +508,14 @@ GPtrArray *ncs_nm_backend_list_connections(NcsNmBackend *backend) {
             info->last_nm_ts = nm_setting_connection_get_timestamp(sc);
             const char *iface = nm_setting_connection_get_interface_name(sc);
             if (iface && *iface) {
+                info->iface = g_strdup(iface);
                 g_hash_table_insert(covered_ifaces, g_strdup(iface), GINT_TO_POINTER(1));
             }
         }
         if (info->id && *info->id) {
             g_hash_table_insert(covered_ifaces, g_strdup(info->id), GINT_TO_POINTER(1));
         }
+        enrich_bridge_info(info);
 
         for (guint j = 0; j < actives->len; j++) {
             NMActiveConnection *ac = g_ptr_array_index(actives, j);
@@ -391,6 +524,22 @@ GPtrArray *ncs_nm_backend_list_connections(NcsNmBackend *backend) {
             const char *acu = acc ? nm_connection_get_uuid(acc) : NULL;
             if (uuid && ((au && strcmp(au, uuid) == 0) || (acu && strcmp(acu, uuid) == 0))) {
                 info->state = state_from_active(ac);
+                const GPtrArray *devs = nm_active_connection_get_devices(ac);
+                if (devs) {
+                    for (guint d = 0; d < devs->len; d++) {
+                        NMDevice *dev = g_ptr_array_index(devs, d);
+                        if (NM_IS_DEVICE_WIFI(dev)) {
+                            info->rate_kbps = nm_device_wifi_get_bitrate(NM_DEVICE_WIFI(dev));
+                            break;
+                        }
+                        if (NM_IS_DEVICE_ETHERNET(dev)) {
+                            /* Ethernet speed is Mbit/s. */
+                            guint32 mbps = nm_device_ethernet_get_speed(NM_DEVICE_ETHERNET(dev));
+                            info->rate_kbps = mbps * 1000u;
+                            break;
+                        }
+                    }
+                }
                 break;
             }
         }
@@ -405,12 +554,44 @@ GPtrArray *ncs_nm_backend_list_connections(NcsNmBackend *backend) {
             }
         }
 
-        if (info->state == NCS_CONN_STATE_ACTIVATED || info->state == NCS_CONN_STATE_ACTIVATING) {
+        gboolean is_wifi = info->type && (g_str_has_prefix(info->type, "802-11-wireless") ||
+                                          strcmp(info->type, "wifi") == 0);
+        if (is_wifi) {
+            SsidRadio *hit =
+                info->ssid ? g_hash_table_lookup(visible_ssids, info->ssid) : NULL;
+            if (hit) {
+                info->strength = hit->strength;
+                if (hit->wifi_std) {
+                    info->wifi_std = g_strdup(hit->wifi_std);
+                }
+            }
+            if (info->state == NCS_CONN_STATE_ACTIVATED ||
+                info->state == NCS_CONN_STATE_ACTIVATING) {
+                info->available = TRUE;
+                const GPtrArray *wdevs = nm_client_get_devices(backend->client);
+                for (guint d = 0; d < wdevs->len; d++) {
+                    NMDevice *dev = g_ptr_array_index(wdevs, d);
+                    if (!NM_IS_DEVICE_WIFI(dev)) {
+                        continue;
+                    }
+                    NMAccessPoint *ap =
+                        nm_device_wifi_get_active_access_point(NM_DEVICE_WIFI(dev));
+                    if (ap) {
+                        info->strength = nm_access_point_get_strength(ap);
+                        char *std = wifi_std_from_ap(ap);
+                        if (std) {
+                            g_free(info->wifi_std);
+                            info->wifi_std = std;
+                        }
+                        break;
+                    }
+                }
+            } else {
+                info->available = hit != NULL;
+            }
+        } else if (info->state == NCS_CONN_STATE_ACTIVATED ||
+                   info->state == NCS_CONN_STATE_ACTIVATING) {
             info->available = TRUE;
-        } else if (info->type && (g_str_has_prefix(info->type, "802-11-wireless") ||
-                                  strcmp(info->type, "wifi") == 0)) {
-            info->available =
-                info->ssid && g_hash_table_contains(visible_ssids, info->ssid);
         } else if (info->type && (g_str_has_prefix(info->type, "802-3-ethernet") ||
                                   strcmp(info->type, "ethernet") == 0)) {
             info->available = eth_ready;
@@ -445,16 +626,45 @@ GPtrArray *ncs_nm_backend_list_connections(NcsNmBackend *backend) {
         info->uuid = g_strdup_printf("device:%s", iface);
         info->id = g_strdup(iface);
         info->type = g_strdup(dtype);
+        info->iface = g_strdup(iface);
         info->visible = TRUE;
         info->state = state_from_device(dev);
         info->available = TRUE;
         info->autoconnect = FALSE;
+        enrich_bridge_info(info);
         g_ptr_array_add(out, info);
         g_hash_table_insert(covered_ifaces, g_strdup(iface), GINT_TO_POINTER(1));
     }
 
+    /* Live Wi-Fi stations with no saved NM profile (ssid:<name> synthetic rows). */
+    GHashTableIter ssid_iter;
+    gpointer ssid_key, ssid_val;
+    g_hash_table_iter_init(&ssid_iter, visible_ssids);
+    while (g_hash_table_iter_next(&ssid_iter, &ssid_key, &ssid_val)) {
+        const char *ssid = ssid_key;
+        SsidRadio *radio = ssid_val;
+        if (!ssid || !*ssid || g_hash_table_contains(covered_ssids, ssid)) {
+            continue;
+        }
+        NcsConnInfo *info = g_new0(NcsConnInfo, 1);
+        info->uuid = g_strdup_printf("ssid:%s", ssid);
+        info->id = g_strdup(ssid);
+        info->ssid = g_strdup(ssid);
+        info->type = g_strdup(NM_SETTING_WIRELESS_SETTING_NAME);
+        info->visible = TRUE;
+        info->state = NCS_CONN_STATE_DISCONNECTED;
+        info->available = TRUE;
+        info->autoconnect = FALSE;
+        info->strength = radio ? radio->strength : 0;
+        if (radio && radio->wifi_std) {
+            info->wifi_std = g_strdup(radio->wifi_std);
+        }
+        g_ptr_array_add(out, info);
+    }
+
     g_hash_table_unref(visible_ssids);
     g_hash_table_unref(covered_ifaces);
+    g_hash_table_unref(covered_ssids);
     return out;
 }
 
@@ -535,6 +745,31 @@ static void activate_cb(GObject *source, GAsyncResult *res, gpointer user_data) 
     }
 }
 
+static void add_activate_cb(GObject *source, GAsyncResult *res, gpointer user_data) {
+    NcsNmBackend *backend = user_data;
+    GError *error = NULL;
+    NMActiveConnection *ac =
+        nm_client_add_and_activate_connection_finish(NM_CLIENT(source), res, &error);
+    if (error) {
+        g_warning("add-and-activate failed: %s", error->message);
+        finish_pending_error(backend, error->message);
+        g_error_free(error);
+        return;
+    }
+    if (ac) {
+        /* Prefer the new profile UUID once NM creates it. */
+        const char *new_uuid = nm_active_connection_get_uuid(ac);
+        if (new_uuid && *new_uuid) {
+            g_free(backend->pending_uuid);
+            backend->pending_uuid = g_strdup(new_uuid);
+        }
+        watch_active_connection(backend, ac);
+        g_object_unref(ac);
+    } else {
+        finish_pending_error(backend, "Activation failed");
+    }
+}
+
 static void deactivate_cb(GObject *source, GAsyncResult *res, gpointer user_data) {
     NcsNmBackend *backend = user_data;
     GError *error = NULL;
@@ -550,8 +785,98 @@ static void deactivate_cb(GObject *source, GAsyncResult *res, gpointer user_data
     emit_changed(backend);
 }
 
+static gboolean find_wifi_ap_for_ssid(NcsNmBackend *backend, const char *ssid, NMDevice **out_dev,
+                                      NMAccessPoint **out_ap) {
+    if (out_dev) {
+        *out_dev = NULL;
+    }
+    if (out_ap) {
+        *out_ap = NULL;
+    }
+    if (!backend || !ssid || !*ssid) {
+        return FALSE;
+    }
+    NMDevice *best_dev = NULL;
+    NMAccessPoint *best_ap = NULL;
+    guint8 best_str = 0;
+    const GPtrArray *devices = nm_client_get_devices(backend->client);
+    for (guint i = 0; i < devices->len; i++) {
+        NMDevice *dev = g_ptr_array_index(devices, i);
+        if (!NM_IS_DEVICE_WIFI(dev)) {
+            continue;
+        }
+        const GPtrArray *aps = nm_device_wifi_get_access_points(NM_DEVICE_WIFI(dev));
+        for (guint j = 0; j < aps->len; j++) {
+            NMAccessPoint *ap = g_ptr_array_index(aps, j);
+            char *label = ssid_from_bytes(nm_access_point_get_ssid(ap));
+            if (!label || strcmp(label, ssid) != 0) {
+                g_free(label);
+                continue;
+            }
+            g_free(label);
+            guint8 strength = nm_access_point_get_strength(ap);
+            if (!best_ap || strength > best_str) {
+                best_dev = dev;
+                best_ap = ap;
+                best_str = strength;
+            }
+        }
+    }
+    if (!best_ap) {
+        return FALSE;
+    }
+    if (out_dev) {
+        *out_dev = best_dev;
+    }
+    if (out_ap) {
+        *out_ap = best_ap;
+    }
+    return TRUE;
+}
+
+static void activate_unsaved_ssid(NcsNmBackend *backend, const char *ssid) {
+    NMDevice *dev = NULL;
+    NMAccessPoint *ap = NULL;
+    if (!find_wifi_ap_for_ssid(backend, ssid, &dev, &ap)) {
+        if (backend->error_cb) {
+            backend->error_cb(backend, "Wi-Fi network is not in range", backend->error_data);
+        }
+        return;
+    }
+
+    NMConnection *conn = nm_simple_connection_new();
+    NMSettingConnection *s_con = NM_SETTING_CONNECTION(nm_setting_connection_new());
+    char *gen_uuid = nm_utils_uuid_generate();
+    g_object_set(s_con, NM_SETTING_CONNECTION_ID, ssid, NM_SETTING_CONNECTION_UUID, gen_uuid,
+                 NM_SETTING_CONNECTION_TYPE, NM_SETTING_WIRELESS_SETTING_NAME,
+                 NM_SETTING_CONNECTION_AUTOCONNECT, FALSE, NULL);
+    g_free(gen_uuid);
+    nm_connection_add_setting(conn, NM_SETTING(s_con));
+
+    NMSettingWireless *s_wifi = NM_SETTING_WIRELESS(nm_setting_wireless_new());
+    GBytes *ssid_bytes = g_bytes_new(ssid, strlen(ssid));
+    g_object_set(s_wifi, NM_SETTING_WIRELESS_SSID, ssid_bytes, NULL);
+    g_bytes_unref(ssid_bytes);
+    nm_connection_add_setting(conn, NM_SETTING(s_wifi));
+
+    clear_watched_ac(backend);
+    g_free(backend->pending_uuid);
+    backend->pending_uuid = g_strdup_printf("ssid:%s", ssid);
+    backend->pending_is_deactivate = FALSE;
+    emit_changed(backend);
+
+    const char *ap_path = nm_object_get_path(NM_OBJECT(ap));
+    nm_client_add_and_activate_connection_async(backend->client, conn, dev, ap_path, NULL,
+                                                add_activate_cb, backend);
+    g_object_unref(conn);
+}
+
 void ncs_nm_backend_activate(NcsNmBackend *backend, const char *uuid) {
     if (!backend || !uuid) {
+        return;
+    }
+    if (g_str_has_prefix(uuid, "ssid:")) {
+        activate_unsaved_ssid(backend, uuid + 5);
         return;
     }
     NMRemoteConnection *rc = nm_client_get_connection_by_uuid(backend->client, uuid);

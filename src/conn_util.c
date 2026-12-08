@@ -5,6 +5,7 @@
  */
 
 #include "app.h"
+#include "bridge_util.h"
 
 #include <bas/locale/i18n.h>
 
@@ -28,11 +29,19 @@ char *ncs_normalize_group_token(const char *token) {
     if (g_ascii_strcasecmp(token, "vpn") == 0 || g_ascii_strcasecmp(token, "wireguard") == 0) {
         return g_strdup("vpn");
     }
+    if (g_ascii_strcasecmp(token, "bridge") == 0 || g_ascii_strcasecmp(token, "bridges") == 0) {
+        return g_strdup("bridge");
+    }
     if (g_ascii_strcasecmp(token, "bluetooth") == 0 || g_ascii_strcasecmp(token, "bt") == 0) {
         return g_strdup("bluetooth");
     }
     if (g_ascii_strcasecmp(token, "other") == 0) {
         return g_strdup("other");
+    }
+    if (g_ascii_strcasecmp(token, "favorites") == 0 ||
+        g_ascii_strcasecmp(token, "favourite") == 0 ||
+        g_ascii_strcasecmp(token, "favourites") == 0) {
+        return g_strdup("favorites");
     }
     if (g_ascii_strcasecmp(token, "frequent") == 0) {
         return g_strdup("frequent");
@@ -60,9 +69,12 @@ gboolean ncs_conn_type_is_other_system(const char *conn_type) {
     if (!*t) {
         return FALSE;
     }
-    /* Bridges, container bridges, bonds, tunnels, loopback, etc. */
+    if (ncs_conn_type_is_bridge(t)) {
+        return FALSE; /* Bridges have their own filter group. */
+    }
+    /* Bonds, tunnels, loopback, etc. (bridges excluded). */
     static const char *const prefixes[] = {
-        "bridge", "bond", "team", "vlan", "tun", "tap", "ip-tunnel", "ip_tunnel",
+        "bond", "team", "vlan", "tun", "tap", "ip-tunnel", "ip_tunnel",
         "macvlan", "macsec", "vxlan", "dummy", "loopback", "ovs", "vrf", "veth",
         "wimax", "adsl", "pppoe", "ppp", "infiniband", "olpc-mesh", "wpan",
         "6lowpan", "hsr", "ipvlan", "generic", NULL};
@@ -88,6 +100,9 @@ gboolean ncs_conn_type_matches_group(const char *conn_type, const char *group_id
     if (strcmp(group_id, "vpn") == 0) {
         return type_is_vpn_like(t);
     }
+    if (strcmp(group_id, "bridge") == 0) {
+        return ncs_conn_type_is_bridge(t);
+    }
     if (strcmp(group_id, "bluetooth") == 0) {
         return g_str_has_prefix(t, "bluetooth");
     }
@@ -98,6 +113,7 @@ gboolean ncs_conn_type_matches_group(const char *conn_type, const char *group_id
         return !ncs_conn_type_matches_group(conn_type, "wireless") &&
                !ncs_conn_type_matches_group(conn_type, "wired") &&
                !ncs_conn_type_matches_group(conn_type, "vpn") &&
+               !ncs_conn_type_matches_group(conn_type, "bridge") &&
                !ncs_conn_type_matches_group(conn_type, "bluetooth");
     }
     return FALSE;

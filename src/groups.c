@@ -7,6 +7,7 @@
 #include "groups.h"
 #include "commons.h"
 
+#include <ctype.h>
 #include <json-glib/json-glib.h>
 #include <string.h>
 
@@ -17,10 +18,42 @@ static void ncs_group_free(gpointer p) {
     }
     g_free(group->id);
     g_free(group->name);
+    g_free(group->color);
+    g_free(group->icon_name);
+    g_free(group->icon_path);
     if (group->members) {
         g_ptr_array_free(group->members, TRUE);
     }
     g_free(group);
+}
+
+char *ncs_group_normalize_color(const char *color) {
+    if (!color || !*color) {
+        return NULL;
+    }
+    const char *p = color;
+    if (*p == '#') {
+        p++;
+    }
+    size_t n = strlen(p);
+    if (n != 6 && n != 3) {
+        return NULL;
+    }
+    for (size_t i = 0; i < n; i++) {
+        if (!isxdigit((unsigned char)p[i])) {
+            return NULL;
+        }
+    }
+    if (n == 3) {
+        char a = (char)toupper((unsigned char)p[0]);
+        char b = (char)toupper((unsigned char)p[1]);
+        char c = (char)toupper((unsigned char)p[2]);
+        return g_strdup_printf("#%c%c%c%c%c%c", a, a, b, b, c, c);
+    }
+    return g_strdup_printf("#%c%c%c%c%c%c", toupper((unsigned char)p[0]),
+                           toupper((unsigned char)p[1]), toupper((unsigned char)p[2]),
+                           toupper((unsigned char)p[3]), toupper((unsigned char)p[4]),
+                           toupper((unsigned char)p[5]));
 }
 
 void ncs_groups_init(NcsGroups *g) {
@@ -51,7 +84,7 @@ NcsGroup *ncs_groups_add(NcsGroups *g, const char *name) {
     NcsGroup *group = g_new0(NcsGroup, 1);
     group->id = g_uuid_string_random();
     group->name = g_strdup(name ? name : "Group");
-    group->order = (gint)g->groups->len;
+    group->order = 5; /* 0 stars (order 0–5; lower order = higher priority) */
     group->members = g_ptr_array_new_with_free_func(g_free);
     g_ptr_array_add(g->groups, group);
     return group;
@@ -112,16 +145,40 @@ gboolean ncs_group_has_member(const NcsGroup *group, const char *uuid) {
 }
 
 gboolean ncs_groups_is_assigned(const NcsGroups *g, const char *uuid) {
+    return ncs_groups_primary_for_uuid(g, uuid) != NULL;
+}
+
+NcsGroup *ncs_groups_primary_for_uuid(const NcsGroups *g, const char *uuid) {
     if (!g || !g->groups || !uuid) {
-        return FALSE;
+        return NULL;
     }
+    NcsGroup *best = NULL;
     for (guint i = 0; i < g->groups->len; i++) {
         NcsGroup *group = g_ptr_array_index(g->groups, i);
-        if (ncs_group_has_member(group, uuid)) {
-            return TRUE;
+        if (!ncs_group_has_member(group, uuid)) {
+            continue;
+        }
+        if (!best || group->order < best->order) {
+            best = group;
         }
     }
-    return FALSE;
+    return best;
+}
+
+static gint cmp_group_order(gconstpointer a, gconstpointer b) {
+    const NcsGroup *ga = *(const NcsGroup *const *)a;
+    const NcsGroup *gb = *(const NcsGroup *const *)b;
+    if (ga->order != gb->order) {
+        return ga->order < gb->order ? -1 : 1;
+    }
+    return g_ascii_strcasecmp(ga->name ? ga->name : "", gb->name ? gb->name : "");
+}
+
+void ncs_groups_sort_by_order(NcsGroups *g) {
+    if (!g || !g->groups) {
+        return;
+    }
+    g_ptr_array_sort(g->groups, cmp_group_order);
 }
 
 gboolean ncs_groups_load(NcsGroups *g, GError **error) {
@@ -158,6 +215,31 @@ gboolean ncs_groups_load(NcsGroups *g, GError **error) {
         group->id = g_strdup(json_object_get_string_member(go, "id"));
         group->name = g_strdup(json_object_get_string_member(go, "name"));
         group->order = (gint)json_object_get_int_member(go, "order");
+        if (json_object_has_member(go, "color") &&
+            JSON_NODE_HOLDS_VALUE(json_object_get_member(go, "color")) &&
+            json_node_get_value_type(json_object_get_member(go, "color")) == G_TYPE_STRING) {
+            const char *raw = json_object_get_string_member(go, "color");
+            group->color = ncs_group_normalize_color(raw);
+            /* Keep a usable fallback so a later save cannot drop the field. */
+            if (!group->color && raw && *raw) {
+                group->color = g_strdup(raw);
+            }
+        }
+        if (json_object_has_member(go, "icon_name") &&
+            JSON_NODE_HOLDS_VALUE(json_object_get_member(go, "icon_name")) &&
+            json_node_get_value_type(json_object_get_member(go, "icon_name")) == G_TYPE_STRING) {
+            group->icon_name = g_strdup(json_object_get_string_member(go, "icon_name"));
+        } else if (json_object_has_member(go, "icon") &&
+                   JSON_NODE_HOLDS_VALUE(json_object_get_member(go, "icon")) &&
+                   json_node_get_value_type(json_object_get_member(go, "icon")) == G_TYPE_STRING) {
+            /* Older / alternate key. */
+            group->icon_name = g_strdup(json_object_get_string_member(go, "icon"));
+        }
+        if (json_object_has_member(go, "icon_path") &&
+            JSON_NODE_HOLDS_VALUE(json_object_get_member(go, "icon_path")) &&
+            json_node_get_value_type(json_object_get_member(go, "icon_path")) == G_TYPE_STRING) {
+            group->icon_path = g_strdup(json_object_get_string_member(go, "icon_path"));
+        }
         group->members = g_ptr_array_new_with_free_func(g_free);
         if (json_object_has_member(go, "members")) {
             JsonArray *mem = json_object_get_array_member(go, "members");
@@ -168,6 +250,7 @@ gboolean ncs_groups_load(NcsGroups *g, GError **error) {
         }
         g_ptr_array_add(g->groups, group);
     }
+    ncs_groups_sort_by_order(g);
     ok = TRUE;
 
 out:
@@ -197,6 +280,18 @@ gboolean ncs_groups_save(const NcsGroups *g, GError **error) {
         json_builder_add_string_value(b, group->name);
         json_builder_set_member_name(b, "order");
         json_builder_add_int_value(b, group->order);
+        if (group->color && *group->color) {
+            json_builder_set_member_name(b, "color");
+            json_builder_add_string_value(b, group->color);
+        }
+        if (group->icon_name && *group->icon_name) {
+            json_builder_set_member_name(b, "icon_name");
+            json_builder_add_string_value(b, group->icon_name);
+        }
+        if (group->icon_path && *group->icon_path) {
+            json_builder_set_member_name(b, "icon_path");
+            json_builder_add_string_value(b, group->icon_path);
+        }
         json_builder_set_member_name(b, "members");
         json_builder_begin_array(b);
         for (guint j = 0; j < group->members->len; j++) {

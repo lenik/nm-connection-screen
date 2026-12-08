@@ -54,7 +54,12 @@ configure_file(
     configuration: config_h,
 )
 
-bas_c_dep = dependency('bas-c', required: true)
+# bas_static (default true): prefer bas-c-static so bas-c links from .a.
+if get_option('bas_static')
+    bas_c_dep = dependency('bas-c-static', required: true)
+else
+    bas_c_dep = dependency('bas-c', required: true)
+endif
 gtk_dep = dependency('gtk4', required: true)
 nm_dep = dependency('libnm', required: true)
 json_dep = dependency('json-glib-1.0', required: true)
@@ -79,6 +84,9 @@ lib_sources = [
     'src/history.c',
     'src/icons_meta.c',
     'src/conn_util.c',
+    'src/bridge_util.c',
+    'src/stock_icons.c',
+    'src/conn_props.c',
     'src/theme.c',
     'src/qr_util.c',
     'src/label_print.c',
@@ -95,6 +103,12 @@ executable(
     dependencies: [bas_c_dep, gtk_dep, nm_dep, json_dep, qrencode_dep, cups_dep, m_dep],
     c_args: bas_args,
     install: true,
+    install_dir: bindir,
+)
+
+install_symlink(
+    'nmcs',
+    pointing_to: 'nm-connection-screen',
     install_dir: bindir,
 )
 
@@ -181,6 +195,7 @@ run_target(
             pkgdatadir="@4@"
             mkdir -p "$bindir" "$datadir/bash-completion/completions" "$mandir/man1" "$pkgdatadir" "$datadir/applications"
             sudo ln -sfn "@BUILD_ROOT@/nm-connection-screen" "$bindir/nm-connection-screen"
+            sudo ln -sfn "@BUILD_ROOT@/nm-connection-screen" "$bindir/nmcs"
             sudo ln -sfn "@BUILD_ROOT@/nm-connection-screen.1" "$mandir/man1/nm-connection-screen.1"
             sudo ln -sfn "@SOURCE_ROOT@/nm-connection-screen.bash" "$datadir/bash-completion/completions/nm-connection-screen"
             sudo ln -sfn "@SOURCE_ROOT@/data/style.css" "$pkgdatadir/style.css"
@@ -197,6 +212,7 @@ run_target(
         '-euc', '''
             for p in \
                 "@1@/nm-connection-screen" \
+                "@1@/nmcs" \
                 "@3@/man1/nm-connection-screen.1" \
                 "@2@/bash-completion/completions/nm-connection-screen" \
                 "@4@/style.css" \
