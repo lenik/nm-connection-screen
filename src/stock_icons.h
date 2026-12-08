@@ -10,10 +10,9 @@
 #include <glib.h>
 #include <gtk/gtk.h>
 
-/* Tabler Icons (outline SVG) shipped by the tabler-icons package. */
+/* Tabler Icons (outline SVG) from NCS_TABLER_ICONS_PREFIX (meson option). */
 
 #define NCS_TABLER_PREFIX "tabler:"
-#define NCS_TABLER_OUTLINE_DIR "/usr/share/tabler-icons/svg/outline"
 
 /* Curated short list (NULL-terminated). */
 const char *const *ncs_stock_icon_names(void);

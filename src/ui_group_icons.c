@@ -129,18 +129,13 @@ static void stock_picker_fill(StockPickerState *st, const char *keyword) {
     GPtrArray *names = ncs_stock_icon_search(keyword, 240);
     for (guint i = 0; i < names->len; i++) {
         const char *n = g_ptr_array_index(names, i);
-        const char *path = ncs_stock_icon_path(n);
         GtkWidget *b = gtk_button_new();
         gtk_widget_add_css_class(b, "ncs-view-btn");
         gtk_widget_add_css_class(b, "flat");
         gtk_widget_set_tooltip_text(b, n);
         GtkWidget *img = gtk_image_new();
         gtk_image_set_pixel_size(GTK_IMAGE(img), 26);
-        if (path) {
-            gtk_image_set_from_file(GTK_IMAGE(img), path);
-        } else {
-            gtk_image_set_from_icon_name(GTK_IMAGE(img), "image-missing-symbolic");
-        }
+        ncs_stock_icon_apply(GTK_IMAGE(img), n, NULL, "image-missing-symbolic");
         gtk_button_set_child(GTK_BUTTON(b), img);
         g_object_set_data_full(G_OBJECT(b), "icon-name", g_strdup(n), g_free);
         g_object_set_data(G_OBJECT(b), "popover", st->popover);
@@ -190,6 +185,8 @@ void ui_group_icon_picker_open(GtkWidget *anchor, GroupEditCtx *ctx) {
     ui_clear_stock_icon_popover(bar);
 
     GtkWidget *popover = gtk_popover_new();
+    gtk_widget_add_css_class(popover, "ncs-stock-popover");
+    gtk_widget_add_css_class(popover, "ncs-menu-popover");
     gtk_widget_set_parent(popover, bar ? bar : anchor);
     gtk_popover_set_has_arrow(GTK_POPOVER(popover), TRUE);
     if (bar) {

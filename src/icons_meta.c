@@ -42,10 +42,10 @@ const char *ncs_default_icon_for_type(const char *connection_type) {
     }
     if (g_str_has_prefix(connection_type, "vpn") || g_str_has_prefix(connection_type, "wireguard") ||
         g_str_has_prefix(connection_type, "amneziawg")) {
-        return "network-vpn-symbolic";
+        return "tabler:shield-lock";
     }
     if (g_str_has_prefix(connection_type, "bluetooth")) {
-        return "bluetooth-active-symbolic";
+        return "tabler:bluetooth";
     }
     if (g_str_has_prefix(connection_type, "gsm") || g_str_has_prefix(connection_type, "cdma") ||
         strcmp(connection_type, "modem") == 0) {

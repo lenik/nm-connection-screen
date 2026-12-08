@@ -232,6 +232,7 @@ void ui_scanner_refresh_legend(AppState *app) {
         const char *label = (L->ssid && *L->ssid) ? L->ssid : L->bssid;
         char *txt = g_strdup_printf("%s  %d dBm", label, (int)L->last);
         GtkWidget *lab = gtk_label_new(txt);
+        gtk_widget_add_css_class(lab, "ncs-muted");
         gtk_label_set_ellipsize(GTK_LABEL(lab), PANGO_ELLIPSIZE_END);
         gtk_label_set_max_width_chars(GTK_LABEL(lab), 22);
         g_free(txt);

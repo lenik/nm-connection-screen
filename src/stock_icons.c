@@ -5,6 +5,7 @@
  */
 
 #include "stock_icons.h"
+#include "config.h"
 
 #include <glib/gstdio.h>
 #include <string.h>
@@ -180,7 +181,11 @@ const char *ncs_stock_icon_path(const char *name) {
     return NULL;
 }
 
-/* Gtk only tints FileIcon SVGs when the basename ends with -symbolic. */
+/*
+ * Gtk only remaps SVG currentColor when the basename ends with -symbolic.
+ * Symlink the package outline SVG from $XDG_RUNTIME_DIR (not ~/.cache) so
+ * CSS color: still tints toolbar / list / group icons.
+ */
 static const char *symbolic_svg_alias(const char *src_path) {
     static GHashTable *aliases;
     if (!src_path || !*src_path) {
@@ -206,31 +211,24 @@ static const char *symbolic_svg_alias(const char *src_path) {
         stem = g_strdup(base);
     }
     g_free(base);
-    char *dir = g_build_filename(g_get_user_cache_dir(), "nm-connection-screen", "icons", NULL);
-    g_mkdir_with_parents(dir, 0755);
+    char *dir =
+        g_build_filename(g_get_user_runtime_dir(), "nm-connection-screen", "tabler-symbolic", NULL);
+    g_mkdir_with_parents(dir, 0700);
     char *dest_name = g_strdup_printf("%s-symbolic.svg", stem);
     char *dest = g_build_filename(dir, dest_name, NULL);
     g_free(stem);
     g_free(dest_name);
     g_free(dir);
     if (!g_file_test(dest, G_FILE_TEST_EXISTS)) {
-        /* Prefer a symlink to the package SVG; copy if link fails. */
         if (symlink(src_path, dest) != 0) {
-            gchar *bytes = NULL;
-            gsize len = 0;
-            if (g_file_get_contents(src_path, &bytes, &len, NULL)) {
-                g_file_set_contents(dest, bytes, (gssize)len, NULL);
-                g_free(bytes);
-            }
+            /* Runtime FS without symlink support — fall back to package path. */
+            g_free(dest);
+            g_hash_table_insert(aliases, g_strdup(src_path), g_strdup(src_path));
+            return src_path;
         }
     }
-    if (g_file_test(dest, G_FILE_TEST_EXISTS)) {
-        g_hash_table_insert(aliases, g_strdup(src_path), dest);
-        return dest;
-    }
-    g_free(dest);
-    g_hash_table_insert(aliases, g_strdup(src_path), g_strdup(""));
-    return src_path;
+    g_hash_table_insert(aliases, g_strdup(src_path), dest);
+    return dest;
 }
 
 /* Prefer GtkIconPaintable so SVG stays sharp on HiDPI (avoid blurry raster). */
@@ -265,7 +263,6 @@ static void apply_named_icon(GtkImage *image, const char *name) {
         image_set_from_svg_file(image, path);
         return;
     }
-    /* Prefer SVG theme assets when the theme provides them. */
     gtk_image_set_from_icon_name(image, name);
 }
 
@@ -274,6 +271,7 @@ void ncs_stock_icon_apply(GtkImage *image, const char *icon_name, const char *ic
     if (!image) {
         return;
     }
+    gtk_widget_add_css_class(GTK_WIDGET(image), "ncs-stock-icon");
     if (icon_path && *icon_path && g_file_test(icon_path, G_FILE_TEST_IS_REGULAR)) {
         if (g_str_has_suffix(icon_path, ".svg") || g_str_has_suffix(icon_path, ".SVG")) {
             image_set_from_svg_file(image, icon_path);
@@ -291,7 +289,11 @@ void ncs_stock_icon_apply(GtkImage *image, const char *icon_name, const char *ic
 
 GIcon *ncs_stock_gicon(const char *icon_name, const char *icon_path) {
     if (icon_path && *icon_path && g_file_test(icon_path, G_FILE_TEST_IS_REGULAR)) {
-        GFile *f = g_file_new_for_path(icon_path);
+        const char *load =
+            (g_str_has_suffix(icon_path, ".svg") || g_str_has_suffix(icon_path, ".SVG"))
+                ? symbolic_svg_alias(icon_path)
+                : icon_path;
+        GFile *f = g_file_new_for_path(load);
         GIcon *icon = G_ICON(g_file_icon_new(f));
         g_object_unref(f);
         return icon;
@@ -299,7 +301,8 @@ GIcon *ncs_stock_gicon(const char *icon_name, const char *icon_path) {
     if (icon_name && *icon_name) {
         const char *path = ncs_stock_icon_path(icon_name);
         if (path) {
-            GFile *f = g_file_new_for_path(path);
+            const char *load = symbolic_svg_alias(path);
+            GFile *f = g_file_new_for_path(load);
             GIcon *icon = G_ICON(g_file_icon_new(f));
             g_object_unref(f);
             return icon;

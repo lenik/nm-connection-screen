@@ -4,3 +4,10 @@ option(
     value: true,
     description: 'Link bas deps statically (bas-c via bas-c-static pkg-config)',
 )
+
+option(
+    'tabler_icons_prefix',
+    type: 'string',
+    value: '/usr/share/tabler-icons',
+    description: 'Filesystem prefix of the tabler-icons package (outline SVGs under svg/outline)',
+)

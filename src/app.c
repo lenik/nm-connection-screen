@@ -68,7 +68,8 @@ void app_apply_theme(AppState *app, const char *theme_id) {
 
     if (!app->theme_css) {
         app->theme_css = gtk_css_provider_new();
-        add_provider(app->theme_css, GTK_STYLE_PROVIDER_PRIORITY_USER);
+        /* Beat Adwaita :backdrop fg dimming on labels/buttons. */
+        add_provider(app->theme_css, GTK_STYLE_PROVIDER_PRIORITY_USER + 50);
     }
     char *css = ncs_theme_css(theme);
     gtk_css_provider_load_from_string(app->theme_css, css);
@@ -221,89 +222,6 @@ static void on_nm_error(NcsNmBackend *backend, const char *message, gpointer use
         } else {
             app_log_line(app, _("Connection failed"));
         }
-    }
-}
-
-static void free_log_string(gpointer p) {
-    g_string_free(p, TRUE);
-}
-
-static void ensure_conn_logs(AppState *app) {
-    if (!app->conn_logs) {
-        app->conn_logs = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, free_log_string);
-    }
-}
-
-static GString *conn_log_buf(AppState *app, const char *uuid) {
-    if (!app || !uuid || !*uuid) {
-        return NULL;
-    }
-    ensure_conn_logs(app);
-    GString *s = g_hash_table_lookup(app->conn_logs, uuid);
-    if (!s) {
-        s = g_string_new(NULL);
-        g_hash_table_insert(app->conn_logs, g_strdup(uuid), s);
-    }
-    return s;
-}
-
-void app_show_conn_log(AppState *app, const char *uuid) {
-    if (!app || !app->right_log_view) {
-        return;
-    }
-    GtkTextBuffer *buf = gtk_text_view_get_buffer(GTK_TEXT_VIEW(app->right_log_view));
-    gtk_text_buffer_set_text(buf, "", -1);
-    if (!uuid || !*uuid) {
-        return;
-    }
-    GString *s = conn_log_buf(app, uuid);
-    if (s && s->len > 0) {
-        gtk_text_buffer_set_text(buf, s->str, (int)s->len);
-        GtkTextIter end;
-        gtk_text_buffer_get_end_iter(buf, &end);
-        GtkTextMark *mark = gtk_text_buffer_create_mark(buf, NULL, &end, FALSE);
-        gtk_text_view_scroll_mark_onscreen(GTK_TEXT_VIEW(app->right_log_view), mark);
-        gtk_text_buffer_delete_mark(buf, mark);
-    }
-}
-
-void app_log_line_for(AppState *app, const char *uuid, const char *msg) {
-    if (!app || !msg || !uuid || !*uuid) {
-        return;
-    }
-    GDateTime *now = g_date_time_new_now_local();
-    char *ts = g_date_time_format(now, "%H:%M:%S");
-    g_date_time_unref(now);
-    char *valid = g_utf8_make_valid(msg, -1);
-    char *line = g_strdup_printf("%s  %s\n", ts ? ts : "--:--:--", valid);
-    g_free(ts);
-    g_free(valid);
-
-    GString *s = conn_log_buf(app, uuid);
-    if (s) {
-        g_string_append(s, line);
-    }
-
-    /* Mirror into the view only when this connection is selected. */
-    if (app->right_log_view && app->selected_uuid && strcmp(app->selected_uuid, uuid) == 0) {
-        GtkTextBuffer *buf = gtk_text_view_get_buffer(GTK_TEXT_VIEW(app->right_log_view));
-        GtkTextIter end;
-        gtk_text_buffer_get_end_iter(buf, &end);
-        gtk_text_buffer_insert(buf, &end, line, -1);
-        gtk_text_buffer_get_end_iter(buf, &end);
-        GtkTextMark *mark = gtk_text_buffer_create_mark(buf, NULL, &end, FALSE);
-        gtk_text_view_scroll_mark_onscreen(GTK_TEXT_VIEW(app->right_log_view), mark);
-        gtk_text_buffer_delete_mark(buf, mark);
-    }
-    g_free(line);
-}
-
-void app_log_line(AppState *app, const char *msg) {
-    if (!app || !msg) {
-        return;
-    }
-    if (app->selected_uuid && *app->selected_uuid) {
-        app_log_line_for(app, app->selected_uuid, msg);
     }
 }
 

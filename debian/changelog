@@ -1,4 +1,19 @@
-nm-connection-screen (0.1.2) UNRELEASED; urgency=medium
+nm-connection-screen (0.1.3) UNRELEASED; urgency=medium
+
+  * Keep nav/list/props ink readable on dark themes when the window is
+    unfocused.
+  * Persist per-connection logs under ~/.cache/…/logs (ascending, scroll
+    to bottom); extract app_logs/conn_logs modules.
+  * Load Tabler outline SVGs directly; meson -Dtabler_icons_prefix=
+    (runtime-dir -symbolic symlinks for CSS tint, no ~/.cache copies).
+  * Dark/unfocused: sort headers, scanner chrome, group caption, stock
+    picker; theme Signal/Channel chart buttons; Tabler icons keep ink.
+  * Properties pane viewport uses theme surface; Bluetooth uses
+    tabler:bluetooth (visible in dark themes).
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 08 Dec 2026 19:56:42 +0800
+
+nm-connection-screen (0.1.2) unstable; urgency=medium
 
   * Per-connection inspector logs; themed empty props/log panes.
   * GROUPS sidebar section expandable (collapsed by default).

@@ -41,6 +41,9 @@ pkgdocdir = datadir / 'doc' / meson.project_name()
 pkgdatadir = datadir / meson.project_name()
 applicationsdir = datadir / 'applications'
 
+tabler_icons_prefix = get_option('tabler_icons_prefix')
+tabler_outline_dir = tabler_icons_prefix / 'svg' / 'outline'
+
 config_h = configuration_data()
 config_h.set_quoted('PROJECT_VERSION', meson.project_version())
 config_h.set_quoted('PROJECT_AUTHOR', project_author)
@@ -48,6 +51,8 @@ config_h.set_quoted('PROJECT_EMAIL', project_email)
 config_h.set('PROJECT_YEAR', project_year)
 config_h.set_quoted('LOCALEDIR', localedir)
 config_h.set_quoted('PKGDATADIR', pkgdatadir)
+config_h.set_quoted('NCS_TABLER_ICONS_PREFIX', tabler_icons_prefix)
+config_h.set_quoted('NCS_TABLER_OUTLINE_DIR', tabler_outline_dir)
 
 configure_file(
     output: 'config.h',
@@ -86,6 +91,8 @@ lib_sources = [
     'src/conn_util.c',
     'src/bridge_util.c',
     'src/stock_icons.c',
+    'src/conn_logs.c',
+    'src/app_logs.c',
     'src/conn_props.c',
     'src/theme.c',
     'src/qr_util.c',

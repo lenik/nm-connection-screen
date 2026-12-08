@@ -24,6 +24,17 @@ char *ncs_config_path(const char *filename) {
     return path;
 }
 
+char *ncs_cache_dir(void) {
+    return g_build_filename(g_get_user_cache_dir(), "nm-connection-screen", NULL);
+}
+
+char *ncs_cache_path(const char *filename) {
+    char *dir = ncs_cache_dir();
+    char *path = g_build_filename(dir, filename, NULL);
+    g_free(dir);
+    return path;
+}
+
 gboolean ncs_ensure_dir(const char *path, GError **error) {
     if (g_mkdir_with_parents(path, 0700) != 0 && errno != EEXIST) {
         g_set_error(error, G_FILE_ERROR, g_file_error_from_errno(errno),

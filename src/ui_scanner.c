@@ -223,6 +223,8 @@ GtkWidget *ui_scanner_build(AppState *app) {
                    gtk_image_new_from_icon_name("utilities-system-monitor-symbolic"));
     gtk_box_append(GTK_BOX(sig_box), gtk_label_new(_("Signal")));
     gtk_button_set_child(GTK_BUTTON(btn_sig), sig_box);
+    gtk_widget_add_css_class(btn_sig, "ncs-chart-btn");
+    gtk_widget_add_css_class(btn_sig, "flat");
     gtk_widget_add_css_class(btn_sig, "ncs-nav-active");
 
     GtkWidget *btn_ch = gtk_button_new();
@@ -230,6 +232,8 @@ GtkWidget *ui_scanner_build(AppState *app) {
     gtk_box_append(GTK_BOX(ch_box), gtk_image_new_from_icon_name("view-continuous-symbolic"));
     gtk_box_append(GTK_BOX(ch_box), gtk_label_new(_("Channel")));
     gtk_button_set_child(GTK_BUTTON(btn_ch), ch_box);
+    gtk_widget_add_css_class(btn_ch, "ncs-chart-btn");
+    gtk_widget_add_css_class(btn_ch, "flat");
 
     g_signal_connect(btn_sig, "clicked", G_CALLBACK(on_show_signal), app);
     g_signal_connect(btn_ch, "clicked", G_CALLBACK(on_show_channel), app);
@@ -238,6 +242,7 @@ GtkWidget *ui_scanner_build(AppState *app) {
     gtk_box_append(GTK_BOX(tools), toggle);
 
     GtkWidget *auto_scan = gtk_check_button_new_with_label(_("Auto-rescan"));
+    gtk_widget_add_css_class(auto_scan, "ncs-check");
     gtk_check_button_set_active(GTK_CHECK_BUTTON(auto_scan), app->prefs.auto_rescan);
     g_signal_connect(auto_scan, "toggled", G_CALLBACK(on_auto_rescan_toggled), app);
     gtk_box_append(GTK_BOX(tools), auto_scan);
@@ -245,6 +250,7 @@ GtkWidget *ui_scanner_build(AppState *app) {
 
     GtkWidget *bands = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
     gtk_widget_add_css_class(bands, "ncs-nav");
+    gtk_widget_add_css_class(bands, "ncs-scanner-bands");
     gtk_widget_set_margin_bottom(bands, 8);
     GtkWidget *band_lab = gtk_label_new(_("Band:"));
     gtk_widget_add_css_class(band_lab, "ncs-muted");
@@ -288,6 +294,7 @@ GtkWidget *ui_scanner_build(AppState *app) {
     gtk_box_append(GTK_BOX(panel), stack);
 
     GtkWidget *legend = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
+    gtk_widget_add_css_class(legend, "ncs-scanner-legend");
     gtk_widget_set_margin_top(legend, 4);
     gtk_box_append(GTK_BOX(panel), legend);
 

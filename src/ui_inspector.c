@@ -188,6 +188,7 @@ static void inspector_add_row(GtkWidget *box, const char *key, const char *value
     gtk_label_set_width_chars(GTK_LABEL(k), 14);
     gtk_label_set_ellipsize(GTK_LABEL(k), PANGO_ELLIPSIZE_END);
     GtkWidget *v = gtk_label_new(value ? value : "");
+    gtk_widget_add_css_class(v, "ncs-prop-value");
     gtk_label_set_xalign(GTK_LABEL(v), 0);
     gtk_label_set_wrap(GTK_LABEL(v), TRUE);
     gtk_label_set_wrap_mode(GTK_LABEL(v), PANGO_WRAP_WORD_CHAR);
@@ -316,6 +317,9 @@ GtkWidget *ui_inspector_build(AppState *app) {
     gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(props_scroll), GTK_POLICY_NEVER,
                                    GTK_POLICY_AUTOMATIC);
     app->right_props_box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
+    gtk_widget_add_css_class(app->right_props_box, "ncs-props-body");
+    gtk_widget_set_hexpand(app->right_props_box, TRUE);
+    gtk_widget_set_vexpand(app->right_props_box, TRUE);
     gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(props_scroll), app->right_props_box);
     gtk_box_append(GTK_BOX(props_wrap), props_scroll);
     gtk_paned_set_start_child(GTK_PANED(split), props_wrap);

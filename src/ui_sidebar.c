@@ -137,8 +137,7 @@ static const char *nav_icon_for(const char *id, const char *page) {
         return "network-workgroup-symbolic";
     }
     if (strcmp(id, "bluetooth") == 0) {
-        /* Breeze has network-bluetooth; bluetooth-active-symbolic is Adwaita-only. */
-        return "network-bluetooth";
+        return "tabler:bluetooth";
     }
     if (strcmp(id, "other") == 0) {
         return "applications-system-symbolic";
