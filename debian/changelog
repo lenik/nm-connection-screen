@@ -1,5 +1,7 @@
 nm-connection-screen (0.1.1) UNRELEASED; urgency=medium
 
+  * Split the connections UI, window chrome, scanner charts, NetworkManager
+    backend and theme data into smaller modules to clear ZL0001 warnings.
   * Keyboard shortcuts for nav, view toggles, and connect.
   * Link bas-c statically by default (meson -Dbas_static=true);
     drop runtime Depends on libbas-c1.
@@ -31,6 +33,15 @@ nm-connection-screen (0.1.1) UNRELEASED; urgency=medium
   * Toolbar/footer resolve tabler: icons via ncs_stock_icon_apply
     (from_icon_name cannot).
   * List sort headers: compact triangle carets instead of ASCII ^/v.
+  * style.css: relative em font sizes; inherit desktop base (drop forced
+    15pt).
+  * Wireless list always shows in-range Wi-Fi (skip unused hide; rescan
+    while viewing connections).
+  * Icon/list view min-width ~20em (was 280px); list scrolls
+    horizontally when narrow.
+  * List columns: 802.11 wireless-only, signal wifi/BT, hide bandwidth
+    on bridge; short type/PHY labels; sortable signal/PHY/bandwidth;
+    resizable column widths.
 
  -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 08 Dec 2026 17:00:44 +0800
 

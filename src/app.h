@@ -27,8 +27,26 @@ typedef enum {
     NCS_SORT_TYPE,
     NCS_SORT_SCOPE,
     NCS_SORT_STATE,
+    NCS_SORT_SIGNAL,
+    NCS_SORT_PHY,
+    NCS_SORT_RATE,
     NCS_SORT_USES,
 } NcsSortColumn;
+
+/* List-view column width slots (px); 0 ⇒ built-in default. */
+enum {
+    NCS_LIST_COL_ICON = 0,
+    NCS_LIST_COL_NAME,
+    NCS_LIST_COL_TYPE,
+    NCS_LIST_COL_SCOPE,
+    NCS_LIST_COL_STATE,
+    NCS_LIST_COL_SIGNAL,
+    NCS_LIST_COL_PHY,
+    NCS_LIST_COL_RATE,
+    NCS_LIST_COL_RECENT,
+    NCS_LIST_COL_USES,
+    NCS_LIST_COL_COUNT
+};
 
 typedef struct AppState AppState;
 
@@ -75,6 +93,7 @@ struct AppState {
     NcsViewMode view_mode;
     NcsSortColumn sort_column;
     gboolean sort_asc;
+    int list_col_width[NCS_LIST_COL_COUNT]; /* 0 ⇒ default; user-resized otherwise */
     gboolean show_all_unused; /* reveal never-used / stale (>1mo) profiles */
     gboolean groups_nav_expanded; /* GROUPS sidebar section */
     gboolean draft_new_group; /* temporary sidebar name entry */

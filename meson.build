@@ -91,9 +91,23 @@ lib_sources = [
     'src/qr_util.c',
     'src/label_print.c',
     'src/nm_backend.c',
+    'src/nm_backend_list.c',
+    'src/nm_backend_wifi.c',
     'src/app.c',
+    'src/app_window.c',
     'src/ui_connections.c',
+    'src/ui_conn_card.c',
+    'src/ui_conn_list.c',
+    'src/ui_conn_menu.c',
+    'src/ui_dialogs.c',
+    'src/ui_group_editor.c',
+    'src/ui_group_icons.c',
+    'src/ui_inspector.c',
+    'src/ui_sidebar.c',
+    'src/ui_style_menu.c',
+    'src/ui_wifi_qr.c',
     'src/ui_scanner.c',
+    'src/ui_scanner_charts.c',
 ]
 
 executable(
