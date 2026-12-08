@@ -6,7 +6,7 @@
 
 #define _POSIX_C_SOURCE 200809L
 
-#include "commons.h"
+#include "paths.h"
 
 #include <errno.h>
 #include <sys/stat.h>

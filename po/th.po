@@ -68,10 +68,8 @@ msgid "Copyright (C) %d %s\n"
 msgstr "ลิขสิทธิ์ © %d %s\n"
 
 #: src/nm-connection-screen.c:100
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"สัญญาอนุญาต AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "สัญญาอนุญาต AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/nm-connection-screen.c:102
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -82,12 +80,8 @@ msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "โครงการนี้ต่อต้านการแสวงประโยชน์ด้วย AI และการครองอำนาจของ AI\n"
 
 #: src/nm-connection-screen.c:105
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"โครงการนี้ปฏิเสธการอนุญาตแบบ MIT ที่ไร้การไตร่ตรอง และการอนุญาตแบบ BSD "
-"ที่ไร้เดียงสาทางการเมือง\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "โครงการนี้ปฏิเสธการอนุญาตแบบ MIT ที่ไร้การไตร่ตรอง และการอนุญาตแบบ BSD ที่ไร้เดียงสาทางการเมือง\n"
 
 #: src/nm-connection-screen.c:108
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -138,12 +132,8 @@ msgid "List"
 msgstr "รายการ"
 
 #: src/app.c:481
-msgid ""
-"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
-"Ctrl+S Scan · F5 Refresh"
-msgstr ""
-"Ctrl+Q ออก · F1 ปุ่มลัด · Ctrl+, การตั้งค่า · Ctrl+1 ไอคอน · Ctrl+2 รายการ · "
-"Ctrl+S สแกน · F5 รีเฟรช"
+msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
+msgstr "Ctrl+Q ออก · F1 ปุ่มลัด · Ctrl+, การตั้งค่า · Ctrl+1 ไอคอน · Ctrl+2 รายการ · Ctrl+S สแกน · F5 รีเฟรช"
 
 #: src/conn_util.c:111
 msgid "Connecting"
@@ -171,26 +161,26 @@ msgstr "กำลังเชื่อมต่อ…"
 
 #: src/ui_connections.c:214
 msgid "never"
-msgstr ""
+msgstr "ไม่เคย"
 
 #: src/ui_connections.c:217 src/ui_connections.c:221
 msgid "just now"
-msgstr ""
+msgstr "เมื่อกี้"
 
 #: src/ui_connections.c:224
 #, c-format
 msgid "%llum ago"
-msgstr ""
+msgstr "%llu นาทีที่แล้ว"
 
 #: src/ui_connections.c:227
 #, c-format
 msgid "%lluh ago"
-msgstr ""
+msgstr "%llu ชม. ที่แล้ว"
 
 #: src/ui_connections.c:229
 #, c-format
 msgid "%llud ago"
-msgstr ""
+msgstr "%llu วันที่แล้ว"
 
 #: src/ui_connections.c:289
 msgid "Removed from group"

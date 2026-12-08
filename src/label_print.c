@@ -77,6 +77,20 @@ static char *wifi_payload_password(const char *payload) {
     return g_string_free(out, FALSE);
 }
 
+gboolean ncs_label_print_cups_available(void) {
+    char *lpstat = g_find_program_in_path("lpstat");
+    if (lpstat) {
+        g_free(lpstat);
+        return TRUE;
+    }
+    char *lp = g_find_program_in_path("lp");
+    if (lp) {
+        g_free(lp);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 char *ncs_label_printer_find(void) {
     cups_dest_t *dests = NULL;
     int n = cupsGetDests(&dests);

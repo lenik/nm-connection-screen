@@ -5,7 +5,7 @@
  */
 
 #include "icons_meta.h"
-#include "commons.h"
+#include "paths.h"
 
 #include <json-glib/json-glib.h>
 #include <string.h>

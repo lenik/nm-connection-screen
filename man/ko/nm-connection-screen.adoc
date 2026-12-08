@@ -1,0 +1,89 @@
+= nm-connection-screen(1)
+Lenik <nm-connection-screen@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: 사용자 명령
+:mansource: nm-connection-screen
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Name
+
+nm-connection-screen - 터치스크린용 NetworkManager 연결 관리자
+
+== Synopsis
+
+*nm-connection-screen* [_옵션_]...
+
+== Description
+
+*nm-connection-screen* 은 터치스크린용으로 설계된 NetworkManager GTK4
+프론트엔드입니다. 모든 연결 유형을 나열하고, 그룹으로 묶을 수 있으며, 활성화
+기록을 남겨 자주 쓰는 링크를 강조하고, 사용자 지정 아이콘을 지원하며,
+신호 타임라인과 채널 점유 지도가 있는 NetStumbler 스타일 Wi‑Fi 스캐너를
+제공합니다.
+
+애플리케이션 메타데이터(그룹, 기록, 아이콘, 환경설정)는
+*$XDG_CONFIG_HOME/nm-connection-screen/* 에 저장되며 NetworkManager 연결
+파일을 수정하지 않습니다.
+
+== Options
+
+*-f, --fullscreen*::
+  창을 전체 화면 모드로 시작합니다.
+
+*-g, --group*_=_GROUP_::
+  시작 시 연결 필터를 선택하여 일치하는 연결만 표시합니다.
+  허용 값: *all*, *wireless*(*wifi*), *wired*(*ethernet*), *vpn*,
+  *bluetooth*, *other*, *frequent*, *history*, *ungrouped*.
+  범위 밖의 Wi‑Fi 네트워크는 기본 필터가 아니라 *history* 아래에 나열됩니다.
+  연결은 최근 사용 순으로 정렬됩니다.
+
+*-v, --verbose*::
+  로그 상세 수준을 높입니다. 반복할 수 있습니다.
+
+*-q, --quiet*::
+  로그 상세 수준을 낮춥니다.
+
+*-h, --help*::
+  사용법 요약을 출력하고 성공적으로 종료합니다.
+
+*--version*::
+  버전과 라이선스 정보를 출력하고 성공적으로 종료합니다.
+
+== Files
+
+*$XDG_CONFIG_HOME/nm-connection-screen/groups.json*::
+  사용자가 정의한 연결 그룹.
+
+*$XDG_CONFIG_HOME/nm-connection-screen/history.json*::
+  Frequent 필터에 쓰이는 활성화 기록.
+
+*$XDG_CONFIG_HOME/nm-connection-screen/icons.json*::
+  연결별 사용자 지정 아이콘 경로 또는 테마 이름.
+
+*$XDG_CONFIG_HOME/nm-connection-screen/prefs.json*::
+  환경설정(Frequent 임계값, 자동 재스캔 등).
+
+== Exit status
+
+*0*::
+  성공.
+
+*1*::
+  오류가 발생했습니다(잘못된 옵션 또는 NetworkManager 사용 불가).
+
+== Author
+
+{project-author} <{project-email}> 작성.
+
+== Copyright
+
+Copyright (C) {project-year}.
+라이선스 AGPL-3.0-or-later.
+이것은 자유 소프트웨어입니다. GNU Affero General Public License 조건에 따라
+변경하고 재배포할 수 있습니다.
+법이 허용하는 범위에서 어떠한 보증도 없습니다.
+전체 라이선스 텍스트(이 프로젝트가 AI 착취와 AI 패권에 반대하며 무분별한
+MIT 식·정치적으로 단순한 BSD 식 라이선스를 거부한다는 보충 조항 포함)는
+소스 배포의 LICENSE 파일을 보십시오.

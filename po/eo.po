@@ -68,10 +68,8 @@ msgid "Copyright (C) %d %s\n"
 msgstr "Kopirajto © %d %s\n"
 
 #: src/nm-connection-screen.c:100
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"Permesilo AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "Permesilo AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/nm-connection-screen.c:102
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -79,16 +77,11 @@ msgstr "Ĉi tio estas libera programaro: vi rajtas ŝanĝi kaj redistribui ĝin.
 
 #: src/nm-connection-screen.c:104
 msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr ""
-"Ĉi tiu projekto kontraŭas ekspluatadon per AI kaj la hegemonion de AI.\n"
+msgstr "Ĉi tiu projekto kontraŭas ekspluatadon per AI kaj la hegemonion de AI.\n"
 
 #: src/nm-connection-screen.c:105
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"Ĉi tiu projekto rifuzas senpripensajn permesilojn laŭ MIT-stilo kaj politike "
-"naivajn permesilojn laŭ BSD-stilo.\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "Ĉi tiu projekto rifuzas senpripensajn permesilojn laŭ MIT-stilo kaj politike naivajn permesilojn laŭ BSD-stilo.\n"
 
 #: src/nm-connection-screen.c:108
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -139,12 +132,8 @@ msgid "List"
 msgstr "Listo"
 
 #: src/app.c:481
-msgid ""
-"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
-"Ctrl+S Scan · F5 Refresh"
-msgstr ""
-"Ctrl+Q Eliri · F1 Fulmoklavoj · Ctrl+, Agordoj · Ctrl+1 Piktogramoj · Ctrl+2 "
-"Listo · Ctrl+S Serĉi · F5 Aktualigi"
+msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
+msgstr "Ctrl+Q Eliri · F1 Fulmoklavoj · Ctrl+, Agordoj · Ctrl+1 Piktogramoj · Ctrl+2 Listo · Ctrl+S Serĉi · F5 Aktualigi"
 
 #: src/conn_util.c:111
 msgid "Connecting"
@@ -172,26 +161,26 @@ msgstr "Konektante…"
 
 #: src/ui_connections.c:214
 msgid "never"
-msgstr ""
+msgstr "neniam"
 
 #: src/ui_connections.c:217 src/ui_connections.c:221
 msgid "just now"
-msgstr ""
+msgstr "ĵus nun"
 
 #: src/ui_connections.c:224
 #, c-format
 msgid "%llum ago"
-msgstr ""
+msgstr "antaŭ %llu min"
 
 #: src/ui_connections.c:227
 #, c-format
 msgid "%lluh ago"
-msgstr ""
+msgstr "antaŭ %llu h"
 
 #: src/ui_connections.c:229
 #, c-format
 msgid "%llud ago"
-msgstr ""
+msgstr "antaŭ %llu t"
 
 #: src/ui_connections.c:289
 msgid "Removed from group"
@@ -370,9 +359,7 @@ msgstr "Elektu kolorstilon"
 
 #: src/ui_connections.c:1391
 msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
-msgstr ""
-"La etosoj kongruas kun tiuj de observer: light, dark, innocent, maiden, "
-"girl, morandi…"
+msgstr "La etosoj kongruas kun tiuj de observer: light, dark, innocent, maiden, girl, morandi…"
 
 #: src/ui_connections.c:1469 src/ui_connections.c:1612
 msgid "Keyboard shortcuts"

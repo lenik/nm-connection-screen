@@ -9,6 +9,9 @@
 
 #include <glib.h>
 
+/* True when cups-client tools (lp/lpstat) are on PATH. */
+gboolean ncs_label_print_cups_available(void);
+
 /* Prefer ACLAS ESC/POS label printer via CUPS; returns newly-allocated queue name. */
 char *ncs_label_printer_find(void);
 

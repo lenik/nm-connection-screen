@@ -60,6 +60,69 @@ static const char *const stock_names[] = {
 
 static GPtrArray *catalog; /* char* basenames, sorted */
 
+/* Bundled subset first, then optional system tabler-icons, then source tree. */
+static const char *const *outline_dir_candidates(void) {
+    static const char *dirs[8];
+    static gboolean ready;
+    if (ready) {
+        return dirs;
+    }
+    guint n = 0;
+    dirs[n++] = NCS_TABLER_BUNDLED_OUTLINE_DIR;
+    dirs[n++] = NCS_TABLER_SYSTEM_OUTLINE_DIR;
+    dirs[n++] = NCS_SOURCE_TABLER_OUTLINE_DIR;
+    const char *src = g_getenv("NCS_SOURCE_ROOT");
+    if (src && *src) {
+        static char *from_env;
+        g_free(from_env);
+        from_env = g_build_filename(src, "data", "tabler-icons", "outline", NULL);
+        dirs[n++] = from_env;
+    }
+    char *exe = g_file_read_link("/proc/self/exe", NULL);
+    if (exe) {
+        static char *from_exe;
+        char *dir = g_path_get_dirname(exe);
+        g_free(from_exe);
+        /* build/nm-connection-screen → ../data/tabler-icons/outline */
+        from_exe = g_build_filename(dir, "..", "data", "tabler-icons", "outline", NULL);
+        g_free(dir);
+        g_free(exe);
+        dirs[n++] = from_exe;
+    }
+    dirs[n] = NULL;
+    ready = TRUE;
+    return dirs;
+}
+
+static gboolean scan_outline_dir(const char *dirpath, GPtrArray *out, GHashTable *seen) {
+    if (!dirpath || !*dirpath || !g_file_test(dirpath, G_FILE_TEST_IS_DIR)) {
+        return FALSE;
+    }
+    GDir *dir = g_dir_open(dirpath, 0, NULL);
+    if (!dir) {
+        return FALSE;
+    }
+    const char *name;
+    gboolean any = FALSE;
+    while ((name = g_dir_read_name(dir)) != NULL) {
+        if (!g_str_has_suffix(name, ".svg")) {
+            continue;
+        }
+        char *base = g_strndup(name, strlen(name) - 4);
+        if (seen && g_hash_table_contains(seen, base)) {
+            g_free(base);
+            continue;
+        }
+        if (seen) {
+            g_hash_table_add(seen, g_strdup(base));
+        }
+        g_ptr_array_add(out, base);
+        any = TRUE;
+    }
+    g_dir_close(dir);
+    return any;
+}
+
 const char *const *ncs_stock_icon_names(void) {
     return stock_names;
 }
@@ -79,21 +142,23 @@ const GPtrArray *ncs_stock_icon_catalog(void) {
         return catalog;
     }
     catalog = g_ptr_array_new_with_free_func(g_free);
-    GDir *dir = g_dir_open(NCS_TABLER_OUTLINE_DIR, 0, NULL);
-    if (!dir) {
+    GHashTable *seen = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, NULL);
+    /* Prefer the optional system package for the full picker set. */
+    if (!scan_outline_dir(NCS_TABLER_SYSTEM_OUTLINE_DIR, catalog, seen)) {
+        const char *const *dirs = outline_dir_candidates();
+        for (guint i = 0; dirs[i]; i++) {
+            if (g_strcmp0(dirs[i], NCS_TABLER_SYSTEM_OUTLINE_DIR) == 0) {
+                continue;
+            }
+            scan_outline_dir(dirs[i], catalog, seen);
+        }
+    }
+    g_hash_table_unref(seen);
+    if (catalog->len == 0) {
         for (guint i = 0; stock_names[i]; i++) {
             g_ptr_array_add(catalog, g_strdup(stock_names[i]));
         }
-        return catalog;
     }
-    const char *name;
-    while ((name = g_dir_read_name(dir)) != NULL) {
-        if (!g_str_has_suffix(name, ".svg")) {
-            continue;
-        }
-        g_ptr_array_add(catalog, g_strndup(name, strlen(name) - 4));
-    }
-    g_dir_close(dir);
     g_ptr_array_sort_values(catalog, (GCompareFunc)strcmp);
     return catalog;
 }
@@ -170,13 +235,17 @@ const char *ncs_stock_icon_path(const char *name) {
         return *hit ? hit : NULL;
     }
     char *file = g_strdup_printf("%s.svg", base);
-    char *path = g_build_filename(NCS_TABLER_OUTLINE_DIR, file, NULL);
-    g_free(file);
-    if (g_file_test(path, G_FILE_TEST_IS_REGULAR)) {
-        g_hash_table_insert(cache, g_strdup(base), path);
-        return path;
+    const char *const *dirs = outline_dir_candidates();
+    for (guint i = 0; dirs[i]; i++) {
+        char *path = g_build_filename(dirs[i], file, NULL);
+        if (g_file_test(path, G_FILE_TEST_IS_REGULAR)) {
+            g_free(file);
+            g_hash_table_insert(cache, g_strdup(base), path);
+            return path;
+        }
+        g_free(path);
     }
-    g_free(path);
+    g_free(file);
     g_hash_table_insert(cache, g_strdup(base), g_strdup(""));
     return NULL;
 }

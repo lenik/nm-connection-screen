@@ -1,0 +1,84 @@
+= nm-connection-screen(1)
+Lenik <nm-connection-screen@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: 用户命令
+:mansource: nm-connection-screen
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Name
+
+nm-connection-screen - 面向触摸屏的 NetworkManager 连接管理器
+
+== Synopsis
+
+*nm-connection-screen* [_选项_]...
+
+== Description
+
+*nm-connection-screen* 是面向触摸屏的 NetworkManager GTK4 前端。它列出所有
+连接类型，支持分组，记录激活历史以突出常用连接，支持自定义图标，并提供
+类似 NetStumbler 的 Wi‑Fi 扫描器（信号时间线与信道占用图）。
+
+应用元数据（分组、历史、图标、偏好）保存在
+*$XDG_CONFIG_HOME/nm-connection-screen/*，不会修改 NetworkManager 连接文件。
+
+== Options
+
+*-f, --fullscreen*::
+  以全屏模式启动窗口。
+
+*-g, --group*_=_GROUP_::
+  启动时选择连接过滤器，仅显示匹配的连接。
+  可接受的值包括 *all*、*wireless*（*wifi*）、*wired*（*ethernet*）、
+  *vpn*、*bluetooth*、*other*、*frequent*、*history* 和 *ungrouped*。
+  当前不在范围内的 Wi‑Fi 网络列在 *history* 下，而不是主过滤器中。
+  连接按最近使用排序。
+
+*-v, --verbose*::
+  提高日志详细程度。可重复指定。
+
+*-q, --quiet*::
+  降低日志详细程度。
+
+*-h, --help*::
+  打印用法摘要并成功退出。
+
+*--version*::
+  打印版本与许可证信息并成功退出。
+
+== Files
+
+*$XDG_CONFIG_HOME/nm-connection-screen/groups.json*::
+  用户自定义连接分组。
+
+*$XDG_CONFIG_HOME/nm-connection-screen/history.json*::
+  供 Frequent 过滤器使用的激活历史。
+
+*$XDG_CONFIG_HOME/nm-connection-screen/icons.json*::
+  每个连接的自定义图标路径或主题名。
+
+*$XDG_CONFIG_HOME/nm-connection-screen/prefs.json*::
+  偏好设置（Frequent 阈值、自动重扫等）。
+
+== Exit status
+
+*0*::
+  成功。
+
+*1*::
+  发生错误（无效选项或 NetworkManager 不可用）。
+
+== Author
+
+由 {project-author} <{project-email}> 编写。
+
+== Copyright
+
+Copyright (C) {project-year}。
+许可证 AGPL-3.0-or-later。
+本软件是自由软件：您可在 GNU Affero 通用公共许可证条款下修改并再分发。
+在法律允许的范围内，不提供任何担保。
+完整许可证文本见源码发行版中的 LICENSE 文件，其中包括补充条款：本项目反对
+AI 剥削与 AI 霸权，并拒绝无脑 MIT 式许可与政治上幼稚的 BSD 式许可。

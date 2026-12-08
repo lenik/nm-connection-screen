@@ -77,7 +77,7 @@ msgstr "快捷键 (Ctrl+/)"
 
 #: src/app.c:654
 msgid "List (Ctrl+2)"
-msgstr ""
+msgstr "列表 (Ctrl+2)"
 
 #: src/app.c:661
 msgid "Refresh (F5)"
@@ -206,10 +206,8 @@ msgid "Copyright (C) %d %s\n"
 msgstr "版权所有 © %d %s\n"
 
 #: src/nm-connection-screen.c:127
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"许可证 AGPL-3.0 或更高版本：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "许可证 AGPL-3.0 或更高版本：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/nm-connection-screen.c:129
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -220,9 +218,7 @@ msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "本项目反对 AI 剥削与 AI 霸权。\n"
 
 #: src/nm-connection-screen.c:132
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "本项目拒绝无脑的 MIT 式许可，也拒绝政治上幼稚的 BSD 式许可。\n"
 
 #: src/nm-connection-screen.c:135
@@ -615,27 +611,27 @@ msgstr "主题已更新"
 
 #: src/ui_connections.c:2364
 msgid "Minor (light)"
-msgstr ""
+msgstr "Minor（浅色）"
 
 #: src/ui_connections.c:2365
 msgid "Minor (dark)"
-msgstr ""
+msgstr "Minor（深色）"
 
 #: src/ui_connections.c:2372
 msgid "Vibe (light)"
-msgstr ""
+msgstr "Vibe（浅色）"
 
 #: src/ui_connections.c:2373
 msgid "Vibe (dark)"
-msgstr ""
+msgstr "Vibe（深色）"
 
 #: src/ui_connections.c:2380
 msgid "Country (light)"
-msgstr ""
+msgstr "Country（浅色）"
 
 #: src/ui_connections.c:2381
 msgid "Country (dark)"
-msgstr ""
+msgstr "Country（深色）"
 
 #: src/ui_connections.c:2441 src/ui_connections.c:2561
 msgid "Keyboard shortcuts"
@@ -725,7 +721,7 @@ msgstr "正在连接"
 
 #: src/ui_connections.c:2750
 msgid "UUID"
-msgstr ""
+msgstr "UUID"
 
 #: src/ui_connections.c:2752
 msgid "Interface"
@@ -741,11 +737,11 @@ msgstr "SSID：%s"
 
 #: src/ui_connections.c:2761
 msgid "Yes"
-msgstr ""
+msgstr "是"
 
 #: src/ui_connections.c:2761
 msgid "No"
-msgstr ""
+msgstr "否"
 
 #: src/ui_connections.c:2794
 msgid "Properties"
@@ -766,74 +762,6 @@ msgstr "信号"
 #: src/ui_scanner.c:331
 msgid "Channel"
 msgstr "信道"
-
-#~ msgid "Manage groups…"
-#~ msgstr "管理分组…"
-
-#~ msgid "Manage groups"
-#~ msgstr "管理分组"
-
-#~ msgid "New group name"
-#~ msgstr "新分组名称"
-
-#~ msgid "Add"
-#~ msgstr "添加"
-
-#~ msgid "Menu"
-#~ msgstr "菜单"
-
-#~ msgid "Icons"
-#~ msgstr "图标"
-
-#~ msgid "List"
-#~ msgstr "列表"
-
-#~ msgid ""
-#~ "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List "
-#~ "· Ctrl+S Scan · F5 Refresh"
-#~ msgstr ""
-#~ "Ctrl+Q 退出 · F1 快捷键 · Ctrl+, 设置 · Ctrl+1 图标 · Ctrl+2 列表 · "
-#~ "Ctrl+S 扫描 · F5 刷新"
-
-#~ msgid "Disconnecting…"
-#~ msgstr "正在断开..."
-
-#~ msgid "Connecting…"
-#~ msgstr "正在连接..."
-
-#~ msgid "Choose a color style"
-#~ msgstr "选择配色风格"
-
-#~ msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
-#~ msgstr ""
-#~ "主题与 observer 保持一致：light、dark、innocent、maiden、girl、morandi…"
-
-#~ msgid "Style / appearance"
-#~ msgstr "风格 / 外观"
-
-#~ msgid "Printed Wi-Fi QR label"
-#~ msgstr "已打印 Wi-Fi 二维码标签"
-
-#~ msgid "QR code: %s"
-#~ msgstr "二维码：%s"
-
-#~ msgid "Wi-Fi SSID is missing"
-#~ msgstr "缺少 Wi-Fi SSID"
-
-#~ msgid "Enterprise Wi-Fi cannot be shared as a QR code"
-#~ msgstr "企业级 Wi-Fi 无法用二维码分享"
-
-#~ msgid "Wi-Fi password is not available"
-#~ msgstr "无法取得 Wi-Fi 密码"
-
-#~ msgid "Connection not found"
-#~ msgstr "未找到连接"
-
-#~ msgid "Missing connection"
-#~ msgstr "缺少连接"
-
-#~ msgid "Could not build Wi-Fi QR code"
-#~ msgstr "无法生成 Wi-Fi 二维码"
 
 msgid "Version history…"
 msgstr "版本历史…"
@@ -888,3 +816,66 @@ msgstr "容器 “%s”"
 
 msgid "Container %s"
 msgstr "容器 %s"
+
+#~ msgid "Manage groups…"
+#~ msgstr "管理分组…"
+
+#~ msgid "Manage groups"
+#~ msgstr "管理分组"
+
+#~ msgid "New group name"
+#~ msgstr "新分组名称"
+
+#~ msgid "Add"
+#~ msgstr "添加"
+
+#~ msgid "Menu"
+#~ msgstr "菜单"
+
+#~ msgid "Icons"
+#~ msgstr "图标"
+
+#~ msgid "List"
+#~ msgstr "列表"
+
+#~ msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
+#~ msgstr "Ctrl+Q 退出 · F1 快捷键 · Ctrl+, 设置 · Ctrl+1 图标 · Ctrl+2 列表 · Ctrl+S 扫描 · F5 刷新"
+
+#~ msgid "Disconnecting…"
+#~ msgstr "正在断开..."
+
+#~ msgid "Connecting…"
+#~ msgstr "正在连接..."
+
+#~ msgid "Choose a color style"
+#~ msgstr "选择配色风格"
+
+#~ msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
+#~ msgstr "主题与 observer 保持一致：light、dark、innocent、maiden、girl、morandi…"
+
+#~ msgid "Style / appearance"
+#~ msgstr "风格 / 外观"
+
+#~ msgid "Printed Wi-Fi QR label"
+#~ msgstr "已打印 Wi-Fi 二维码标签"
+
+#~ msgid "QR code: %s"
+#~ msgstr "二维码：%s"
+
+#~ msgid "Wi-Fi SSID is missing"
+#~ msgstr "缺少 Wi-Fi SSID"
+
+#~ msgid "Enterprise Wi-Fi cannot be shared as a QR code"
+#~ msgstr "企业级 Wi-Fi 无法用二维码分享"
+
+#~ msgid "Wi-Fi password is not available"
+#~ msgstr "无法取得 Wi-Fi 密码"
+
+#~ msgid "Connection not found"
+#~ msgstr "未找到连接"
+
+#~ msgid "Missing connection"
+#~ msgstr "缺少连接"
+
+#~ msgid "Could not build Wi-Fi QR code"
+#~ msgstr "无法生成 Wi-Fi 二维码"

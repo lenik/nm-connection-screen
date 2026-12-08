@@ -1,4 +1,16 @@
-nm-connection-screen (0.1.3) UNRELEASED; urgency=medium
+nm-connection-screen (0.1.4) UNRELEASED; urgency=medium
+
+  * Bundle referenced Tabler outline SVGs in the package; Recommend
+    tabler-icons (optional full catalog).
+  * Drop unused Depends on fonts-adobe-sourcesans3.
+  * Recommend cups-client; QR print checks CUPS and shows an unavailable
+    dialog when printing is not available.
+  * Clear remaining zfr lint gaps: rename commons to paths, add posync
+    and CI helpers, L1 man pages, and relative-time gettext strings.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 08 Dec 2026 20:18:15 +0800
+
+nm-connection-screen (0.1.3) unstable; urgency=medium
 
   * Keep nav/list/props ink readable on dark themes when the window is
     unfocused.

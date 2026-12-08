@@ -1,22 +1,22 @@
 test_inc = include_directories('../src', '..')
 
-commons_test = executable(
-    'commons_test',
+paths_test = executable(
+    'paths_test',
     [
-        'commons_test.c',
-        '../src/commons.c',
+        'paths_test.c',
+        '../src/paths.c',
     ],
     include_directories: test_inc,
     dependencies: [dependency('glib-2.0')],
     install: false,
 )
-test('commons', commons_test)
+test('paths', paths_test)
 
 history_test = executable(
     'history_test',
     [
         'history_test.c',
-        '../src/commons.c',
+        '../src/paths.c',
         '../src/history.c',
     ],
     include_directories: test_inc,
@@ -29,7 +29,7 @@ groups_test = executable(
     'groups_test',
     [
         'groups_test.c',
-        '../src/commons.c',
+        '../src/paths.c',
         '../src/groups.c',
     ],
     include_directories: test_inc,

@@ -21,3 +21,6 @@ override_dh_auto_install:
 
 override_dh_shlibdeps:
 	dh_shlibdeps -- -l/usr/lib/$(DEB_HOST_MULTIARCH) --ignore-missing-info
+
+# Autotools leftovers must not run after Meson conversion.
+override_dh_autoreconf:

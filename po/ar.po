@@ -15,8 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #: src/nm-connection-screen.c:27
 msgid ""
@@ -69,10 +68,8 @@ msgid "Copyright (C) %d %s\n"
 msgstr "حقوق النشر © %d %s\n"
 
 #: src/nm-connection-screen.c:100
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"الرخصة AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "الرخصة AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/nm-connection-screen.c:102
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -80,16 +77,11 @@ msgstr "هذا برنامج حر: لك حرية تعديله وإعادة توز
 
 #: src/nm-connection-screen.c:104
 msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr ""
-"يعارض هذا المشروع الاستغلال عبر الذكاء الاصطناعي وهيمنة الذكاء الاصطناعي.\n"
+msgstr "يعارض هذا المشروع الاستغلال عبر الذكاء الاصطناعي وهيمنة الذكاء الاصطناعي.\n"
 
 #: src/nm-connection-screen.c:105
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"يرفض هذا المشروع الترخيص الطائش على نمط MIT والترخيص الساذج سياسيًا على نمط "
-"BSD.\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "يرفض هذا المشروع الترخيص الطائش على نمط MIT والترخيص الساذج سياسيًا على نمط BSD.\n"
 
 #: src/nm-connection-screen.c:108
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -140,12 +132,8 @@ msgid "List"
 msgstr "قائمة"
 
 #: src/app.c:481
-msgid ""
-"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
-"Ctrl+S Scan · F5 Refresh"
-msgstr ""
-"Ctrl+Q خروج · F1 الاختصارات · Ctrl+, الإعدادات · Ctrl+1 أيقونات · Ctrl+2 "
-"قائمة · Ctrl+S بحث · F5 تحديث"
+msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
+msgstr "Ctrl+Q خروج · F1 الاختصارات · Ctrl+, الإعدادات · Ctrl+1 أيقونات · Ctrl+2 قائمة · Ctrl+S بحث · F5 تحديث"
 
 #: src/conn_util.c:111
 msgid "Connecting"
@@ -173,26 +161,26 @@ msgstr "جارٍ الاتصال…"
 
 #: src/ui_connections.c:214
 msgid "never"
-msgstr ""
+msgstr "أبداً"
 
 #: src/ui_connections.c:217 src/ui_connections.c:221
 msgid "just now"
-msgstr ""
+msgstr "الآن مباشرة"
 
 #: src/ui_connections.c:224
 #, c-format
 msgid "%llum ago"
-msgstr ""
+msgstr "قبل %llu دقيقة"
 
 #: src/ui_connections.c:227
 #, c-format
 msgid "%lluh ago"
-msgstr ""
+msgstr "قبل %llu ساعة"
 
 #: src/ui_connections.c:229
 #, c-format
 msgid "%llud ago"
-msgstr ""
+msgstr "قبل %llu يوم"
 
 #: src/ui_connections.c:289
 msgid "Removed from group"
@@ -371,8 +359,7 @@ msgstr "اختر نمط الألوان"
 
 #: src/ui_connections.c:1391
 msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
-msgstr ""
-"السمات مطابقة لسمات observer: light، dark، innocent، maiden، girl، morandi…"
+msgstr "السمات مطابقة لسمات observer: light، dark، innocent، maiden، girl، morandi…"
 
 #: src/ui_connections.c:1469 src/ui_connections.c:1612
 msgid "Keyboard shortcuts"

@@ -5,7 +5,7 @@
  */
 
 #include "groups.h"
-#include "commons.h"
+#include "paths.h"
 
 #include <ctype.h>
 #include <json-glib/json-glib.h>

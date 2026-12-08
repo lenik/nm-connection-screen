@@ -68,10 +68,8 @@ msgid "Copyright (C) %d %s\n"
 msgstr "কপিরাইট © %d %s\n"
 
 #: src/nm-connection-screen.c:100
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"লাইসেন্স AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "লাইসেন্স AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/nm-connection-screen.c:102
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -82,12 +80,8 @@ msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "এই প্রকল্প AI-এর মাধ্যমে শোষণ এবং AI আধিপত্যের বিরোধিতা করে।\n"
 
 #: src/nm-connection-screen.c:105
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"এই প্রকল্প চিন্তাহীন MIT-ধাঁচের লাইসেন্স এবং রাজনৈতিকভাবে সরল BSD-ধাঁচের লাইসেন্স "
-"প্রত্যাখ্যান করে।\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "এই প্রকল্প চিন্তাহীন MIT-ধাঁচের লাইসেন্স এবং রাজনৈতিকভাবে সরল BSD-ধাঁচের লাইসেন্স প্রত্যাখ্যান করে।\n"
 
 #: src/nm-connection-screen.c:108
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -138,12 +132,8 @@ msgid "List"
 msgstr "তালিকা"
 
 #: src/app.c:481
-msgid ""
-"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
-"Ctrl+S Scan · F5 Refresh"
-msgstr ""
-"Ctrl+Q প্রস্থান · F1 শর্টকাট · Ctrl+, সেটিংস · Ctrl+1 আইকন · Ctrl+2 তালিকা · "
-"Ctrl+S স্ক্যান · F5 রিফ্রেশ"
+msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
+msgstr "Ctrl+Q প্রস্থান · F1 শর্টকাট · Ctrl+, সেটিংস · Ctrl+1 আইকন · Ctrl+2 তালিকা · Ctrl+S স্ক্যান · F5 রিফ্রেশ"
 
 #: src/conn_util.c:111
 msgid "Connecting"
@@ -171,26 +161,26 @@ msgstr "সংযোগ করা হচ্ছে…"
 
 #: src/ui_connections.c:214
 msgid "never"
-msgstr ""
+msgstr "কখনো নয়"
 
 #: src/ui_connections.c:217 src/ui_connections.c:221
 msgid "just now"
-msgstr ""
+msgstr "এইমাত্র"
 
 #: src/ui_connections.c:224
 #, c-format
 msgid "%llum ago"
-msgstr ""
+msgstr "%llu মিনিট আগে"
 
 #: src/ui_connections.c:227
 #, c-format
 msgid "%lluh ago"
-msgstr ""
+msgstr "%llu ঘণ্টা আগে"
 
 #: src/ui_connections.c:229
 #, c-format
 msgid "%llud ago"
-msgstr ""
+msgstr "%llu দিন আগে"
 
 #: src/ui_connections.c:289
 msgid "Removed from group"
@@ -369,8 +359,7 @@ msgstr "একটি রঙের শৈলী বেছে নিন"
 
 #: src/ui_connections.c:1391
 msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
-msgstr ""
-"থিমগুলো observer-এর সঙ্গে মেলে: light, dark, innocent, maiden, girl, morandi…"
+msgstr "থিমগুলো observer-এর সঙ্গে মেলে: light, dark, innocent, maiden, girl, morandi…"
 
 #: src/ui_connections.c:1469 src/ui_connections.c:1612
 msgid "Keyboard shortcuts"

@@ -5,7 +5,7 @@
  */
 
 #include "conn_logs.h"
-#include "commons.h"
+#include "paths.h"
 
 #include <stdio.h>
 #include <string.h>

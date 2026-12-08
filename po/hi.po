@@ -68,10 +68,8 @@ msgid "Copyright (C) %d %s\n"
 msgstr "कॉपीराइट © %d %s\n"
 
 #: src/nm-connection-screen.c:100
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"लाइसेंस AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "लाइसेंस AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/nm-connection-screen.c:102
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -82,12 +80,8 @@ msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "यह परियोजना AI द्वारा शोषण और AI के वर्चस्व का विरोध करती है।\n"
 
 #: src/nm-connection-screen.c:105
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"यह परियोजना बिना सोचे-समझे MIT-शैली के लाइसेंस और राजनीतिक रूप से भोले BSD-शैली के "
-"लाइसेंस को अस्वीकार करती है।\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "यह परियोजना बिना सोचे-समझे MIT-शैली के लाइसेंस और राजनीतिक रूप से भोले BSD-शैली के लाइसेंस को अस्वीकार करती है।\n"
 
 #: src/nm-connection-screen.c:108
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -138,12 +132,8 @@ msgid "List"
 msgstr "सूची"
 
 #: src/app.c:481
-msgid ""
-"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
-"Ctrl+S Scan · F5 Refresh"
-msgstr ""
-"Ctrl+Q बाहर निकलें · F1 शॉर्टकट · Ctrl+, सेटिंग्स · Ctrl+1 आइकन · Ctrl+2 सूची · "
-"Ctrl+S स्कैन · F5 रीफ़्रेश"
+msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
+msgstr "Ctrl+Q बाहर निकलें · F1 शॉर्टकट · Ctrl+, सेटिंग्स · Ctrl+1 आइकन · Ctrl+2 सूची · Ctrl+S स्कैन · F5 रीफ़्रेश"
 
 #: src/conn_util.c:111
 msgid "Connecting"
@@ -171,26 +161,26 @@ msgstr "कनेक्ट हो रहा है…"
 
 #: src/ui_connections.c:214
 msgid "never"
-msgstr ""
+msgstr "कभी नहीं"
 
 #: src/ui_connections.c:217 src/ui_connections.c:221
 msgid "just now"
-msgstr ""
+msgstr "अभी"
 
 #: src/ui_connections.c:224
 #, c-format
 msgid "%llum ago"
-msgstr ""
+msgstr "%llu मिनट पहले"
 
 #: src/ui_connections.c:227
 #, c-format
 msgid "%lluh ago"
-msgstr ""
+msgstr "%llu घंटे पहले"
 
 #: src/ui_connections.c:229
 #, c-format
 msgid "%llud ago"
-msgstr ""
+msgstr "%llu दिन पहले"
 
 #: src/ui_connections.c:289
 msgid "Removed from group"

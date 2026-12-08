@@ -5,7 +5,7 @@
  */
 
 #include "app_window.h"
-#include "commons.h"
+#include "paths.h"
 #include "config.h"
 #include "ui_connections_private.h"
 

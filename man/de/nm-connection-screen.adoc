@@ -1,0 +1,93 @@
+= nm-connection-screen(1)
+Lenik <nm-connection-screen@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: Benutzerbefehle
+:mansource: nm-connection-screen
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Name
+
+nm-connection-screen - NetworkManager-Verbindungsmanager für Touchscreens
+
+== Synopsis
+
+*nm-connection-screen* [_OPTION_]...
+
+== Description
+
+*nm-connection-screen* ist eine GTK4-Oberfläche für NetworkManager, die für
+Touchscreens ausgelegt ist. Sie listet alle Verbindungstypen auf, erlaubt
+Gruppierung, speichert die Aktivierungshistorie zur Hervorhebung häufiger
+Links, unterstützt benutzerdefinierte Symbole und bietet einen
+NetStumbler-ähnlichen WLAN-Scanner mit Signalzeitreihen und
+Kanalbelegungskarten.
+
+Anwendungsmetadaten (Gruppen, Historie, Symbole, Einstellungen) werden unter
+*$XDG_CONFIG_HOME/nm-connection-screen/* gespeichert und ändern keine
+NetworkManager-Verbindungsdateien.
+
+== Options
+
+*-f, --fullscreen*::
+  Fenster im Vollbildmodus starten.
+
+*-g, --group*_=_GROUP_::
+  Beim Start einen Verbindungsfilter wählen, sodass nur passende
+  Verbindungen angezeigt werden.
+  Akzeptierte Werte umfassen *all*, *wireless* (*wifi*), *wired*
+  (*ethernet*), *vpn*, *bluetooth*, *other*, *frequent*, *history* und
+  *ungrouped*.
+  WLAN-Netze außer Reichweite erscheinen unter *history* statt in den
+  Hauptfiltern. Verbindungen werden nach jüngster Nutzung sortiert.
+
+*-v, --verbose*::
+  Protokollausführlichkeit erhöhen. Kann wiederholt werden.
+
+*-q, --quiet*::
+  Protokollausführlichkeit verringern.
+
+*-h, --help*::
+  Nutzungsübersicht ausgeben und erfolgreich beenden.
+
+*--version*::
+  Version und Lizenzinformationen ausgeben und erfolgreich beenden.
+
+== Files
+
+*$XDG_CONFIG_HOME/nm-connection-screen/groups.json*::
+  Benutzerdefinierte Verbindungsgruppen.
+
+*$XDG_CONFIG_HOME/nm-connection-screen/history.json*::
+  Aktivierungshistorie für den Filter Frequent.
+
+*$XDG_CONFIG_HOME/nm-connection-screen/icons.json*::
+  Benutzerdefinierte Symbolpfade oder Themennamen je Verbindung.
+
+*$XDG_CONFIG_HOME/nm-connection-screen/prefs.json*::
+  Einstellungen (Frequent-Schwellen, Auto-Rescan, …).
+
+== Exit status
+
+*0*::
+  Erfolg.
+
+*1*::
+  Ein Fehler ist aufgetreten (ungültige Optionen oder NetworkManager nicht verfügbar).
+
+== Author
+
+Geschrieben von {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright (C) {project-year}.
+Lizenz AGPL-3.0-or-later.
+Dies ist freie Software: Sie dürfen sie unter den Bedingungen der GNU Affero
+General Public License ändern und weitergeben.
+Es gibt KEINE GARANTIE, soweit gesetzlich zulässig.
+Siehe die Datei LICENSE in der Quellverteilung für den vollständigen
+Lizenztext einschließlich ergänzender Bedingungen, die festhalten, dass dieses
+Projekt KI-Ausbeutung und KI-Hegemonie ablehnt und gedankenlose MIT- sowie
+politisch naive BSD-Lizenzen zurückweist.

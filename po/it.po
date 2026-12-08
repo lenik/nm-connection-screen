@@ -68,29 +68,20 @@ msgid "Copyright (C) %d %s\n"
 msgstr "Copyright © %d %s\n"
 
 #: src/nm-connection-screen.c:100
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"Licenza AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "Licenza AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/nm-connection-screen.c:102
 msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr ""
-"Questo è software libero: si è liberi di modificarlo e ridistribuirlo.\n"
+msgstr "Questo è software libero: si è liberi di modificarlo e ridistribuirlo.\n"
 
 #: src/nm-connection-screen.c:104
 msgid "This project opposes AI exploitation and AI hegemony.\n"
-msgstr ""
-"Questo progetto si oppone allo sfruttamento tramite IA e all'egemonia "
-"dell'IA.\n"
+msgstr "Questo progetto si oppone allo sfruttamento tramite IA e all'egemonia dell'IA.\n"
 
 #: src/nm-connection-screen.c:105
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"Questo progetto rifiuta le licenze sconsiderate in stile MIT e le licenze "
-"politicamente ingenue in stile BSD.\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "Questo progetto rifiuta le licenze sconsiderate in stile MIT e le licenze politicamente ingenue in stile BSD.\n"
 
 #: src/nm-connection-screen.c:108
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -141,12 +132,8 @@ msgid "List"
 msgstr "Elenco"
 
 #: src/app.c:481
-msgid ""
-"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
-"Ctrl+S Scan · F5 Refresh"
-msgstr ""
-"Ctrl+Q Esci · F1 Scorciatoie · Ctrl+, Impostazioni · Ctrl+1 Icone · Ctrl+2 "
-"Elenco · Ctrl+S Ricerca · F5 Aggiorna"
+msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
+msgstr "Ctrl+Q Esci · F1 Scorciatoie · Ctrl+, Impostazioni · Ctrl+1 Icone · Ctrl+2 Elenco · Ctrl+S Ricerca · F5 Aggiorna"
 
 #: src/conn_util.c:111
 msgid "Connecting"
@@ -174,26 +161,26 @@ msgstr "Connessione…"
 
 #: src/ui_connections.c:214
 msgid "never"
-msgstr ""
+msgstr "mai"
 
 #: src/ui_connections.c:217 src/ui_connections.c:221
 msgid "just now"
-msgstr ""
+msgstr "proprio ora"
 
 #: src/ui_connections.c:224
 #, c-format
 msgid "%llum ago"
-msgstr ""
+msgstr "%llu min fa"
 
 #: src/ui_connections.c:227
 #, c-format
 msgid "%lluh ago"
-msgstr ""
+msgstr "%llu ore fa"
 
 #: src/ui_connections.c:229
 #, c-format
 msgid "%llud ago"
-msgstr ""
+msgstr "%llu giorni fa"
 
 #: src/ui_connections.c:289
 msgid "Removed from group"
@@ -372,9 +359,7 @@ msgstr "Scegli uno stile di colori"
 
 #: src/ui_connections.c:1391
 msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
-msgstr ""
-"I temi corrispondono a quelli di observer: light, dark, innocent, maiden, "
-"girl, morandi…"
+msgstr "I temi corrispondono a quelli di observer: light, dark, innocent, maiden, girl, morandi…"
 
 #: src/ui_connections.c:1469 src/ui_connections.c:1612
 msgid "Keyboard shortcuts"

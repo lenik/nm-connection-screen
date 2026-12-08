@@ -42,7 +42,8 @@ pkgdatadir = datadir / meson.project_name()
 applicationsdir = datadir / 'applications'
 
 tabler_icons_prefix = get_option('tabler_icons_prefix')
-tabler_outline_dir = tabler_icons_prefix / 'svg' / 'outline'
+tabler_system_outline_dir = tabler_icons_prefix / 'svg' / 'outline'
+tabler_bundled_outline_dir = pkgdatadir / 'tabler-icons' / 'outline'
 
 config_h = configuration_data()
 config_h.set_quoted('PROJECT_VERSION', meson.project_version())
@@ -52,7 +53,10 @@ config_h.set('PROJECT_YEAR', project_year)
 config_h.set_quoted('LOCALEDIR', localedir)
 config_h.set_quoted('PKGDATADIR', pkgdatadir)
 config_h.set_quoted('NCS_TABLER_ICONS_PREFIX', tabler_icons_prefix)
-config_h.set_quoted('NCS_TABLER_OUTLINE_DIR', tabler_outline_dir)
+config_h.set_quoted('NCS_TABLER_SYSTEM_OUTLINE_DIR', tabler_system_outline_dir)
+config_h.set_quoted('NCS_TABLER_BUNDLED_OUTLINE_DIR', tabler_bundled_outline_dir)
+config_h.set_quoted('NCS_SOURCE_TABLER_OUTLINE_DIR',
+                    meson.project_source_root() / 'data' / 'tabler-icons' / 'outline')
 
 configure_file(
     output: 'config.h',
@@ -83,7 +87,7 @@ bas_args = [
 inc = include_directories('src', '.')
 
 lib_sources = [
-    'src/commons.c',
+    'src/paths.c',
     'src/prefs.c',
     'src/groups.c',
     'src/history.c',
@@ -138,6 +142,11 @@ install_data(
     install_dir: pkgdatadir,
 )
 
+install_subdir(
+    'data/tabler-icons',
+    install_dir: pkgdatadir,
+)
+
 install_data(
     'data/nm-connection-screen.desktop',
     install_dir: applicationsdir,
@@ -170,25 +179,6 @@ install_data(
     install_dir: pkgdocdir,
 )
 
-custom_target(
-    'nm-connection-screen-man',
-    input: 'man/nm-connection-screen.adoc',
-    output: 'nm-connection-screen.1',
-    command: [
-        asciidoctor,
-        '-b', 'manpage',
-        '-a', 'project-version=' + meson.project_version(),
-        '-a', 'project-year=@0@'.format(project_year),
-        '-a', 'project-author=' + project_author,
-        '-a', 'project-email=' + project_email,
-        '-o', '@OUTPUT@',
-        '@INPUT@',
-    ],
-    build_by_default: true,
-    install: true,
-    install_dir: mandir / 'man1',
-)
-
 subdir('tests')
 
 subdir('po')
@@ -205,24 +195,22 @@ run_target(
 )
 
 run_target(
+    'posync',
+    command: [
+        find_program('zfr'),
+        'translate',
+        '--sync',
+        '-C', meson.project_source_root(),
+    ],
+)
+
+run_target(
     'install-symlinks',
     command: [
         'bash',
-        '-euc', '''
-            prefix="@0@"
-            bindir="@1@"
-            datadir="@2@"
-            mandir="@3@"
-            pkgdatadir="@4@"
-            mkdir -p "$bindir" "$datadir/bash-completion/completions" "$mandir/man1" "$pkgdatadir" "$datadir/applications"
-            sudo ln -sfn "@BUILD_ROOT@/nm-connection-screen" "$bindir/nm-connection-screen"
-            sudo ln -sfn "@BUILD_ROOT@/nm-connection-screen" "$bindir/nmcs"
-            sudo ln -sfn "@BUILD_ROOT@/nm-connection-screen.1" "$mandir/man1/nm-connection-screen.1"
-            sudo ln -sfn "@SOURCE_ROOT@/nm-connection-screen.bash" "$datadir/bash-completion/completions/nm-connection-screen"
-            sudo ln -sfn "@SOURCE_ROOT@/data/style.css" "$pkgdatadir/style.css"
-            sudo ln -sfn "@SOURCE_ROOT@/data/nm-connection-screen.desktop" "$datadir/applications/nm-connection-screen.desktop"
-            printf "Symlinks installed under %s\n" "$prefix"
-        '''.format(get_option('prefix'), bindir, datadir, mandir, pkgdatadir),
+        meson.project_source_root() / 'scripts' / 'install-symlinks.sh',
+        meson.project_source_root(),
+        meson.project_build_root(),
     ],
 )
 
@@ -230,22 +218,70 @@ run_target(
     'uninstall-symlinks',
     command: [
         'bash',
-        '-euc', '''
-            for p in \
-                "@1@/nm-connection-screen" \
-                "@1@/nmcs" \
-                "@3@/man1/nm-connection-screen.1" \
-                "@2@/bash-completion/completions/nm-connection-screen" \
-                "@4@/style.css" \
-                "@2@/applications/nm-connection-screen.desktop"
-            do
-                if [ -L "$p" ]; then
-                    sudo rm -f "$p"
-                    printf "Removed %s\n" "$p"
-                else
-                    printf "Skipped (not a symlink): %s\n" "$p"
-                fi
-            done
-        '''.format(get_option('prefix'), bindir, datadir, mandir, pkgdatadir),
+        meson.project_source_root() / 'scripts' / 'uninstall-symlinks.sh',
+        meson.project_source_root(),
+        meson.project_build_root(),
     ],
 )
+puffs = [
+    'nm-connection-screen',
+]
+foreach puff : puffs
+  custom_target(
+    puff + '-man',
+    input: 'man' / (puff + '.adoc'),
+    output: puff + '.1',
+    command: [
+      asciidoctor,
+      '-b', 'manpage',
+      '-a', 'project-version=' + meson.project_version(),
+      '-a', 'project-year=@0@'.format(project_year),
+      '-a', 'project-author=' + project_author,
+      '-a', 'project-email=' + project_email,
+      '-o', '@OUTPUT@',
+      '@INPUT@',
+    ],
+    build_by_default: true,
+    install: true,
+    install_dir: mandir / 'man1',
+  )
+endforeach
+
+# Whole-document translated man pages under man/<locale>/.
+man_i18n_langs = []
+foreach lang : ['ar', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'zh_CN']
+  if fs.is_dir(meson.project_source_root() / 'man' / lang)
+    man_i18n_langs += lang
+  endif
+endforeach
+_man_sh = find_program('sh')
+foreach lang : man_i18n_langs
+  foreach puff : puffs
+    adoc = meson.project_source_root() / 'man' / lang / (puff + '.adoc')
+    if fs.is_file(adoc)
+      _loc_man = custom_target(
+        puff + '-man-' + lang,
+        input: adoc,
+        output: puff + '-' + lang + '.1',
+        command: [
+          asciidoctor,
+          '-b', 'manpage',
+          '-a', 'project-version=' + meson.project_version(),
+          '-a', 'project-year=@0@'.format(project_year),
+          '-a', 'project-author=' + project_author,
+          '-a', 'project-email=' + project_email,
+          '-o', '@OUTPUT@',
+          '@INPUT@',
+        ],
+        build_by_default: true,
+      )
+      meson.add_install_script(
+        _man_sh,
+        '-c',
+        'base="${MESON_INSTALL_DESTDIR_PREFIX:-${DESTDIR:-}${MESON_INSTALL_PREFIX:-}}"; dest="$base/$0"; mkdir -p "$(dirname "$dest")"; install -m644 "$1" "$dest"',
+        get_option('mandir') / lang / 'man1' / (puff + '.1'),
+        _loc_man,
+      )
+    endif
+  endforeach
+endforeach

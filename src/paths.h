@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-#ifndef COMMONS_H
-#define COMMONS_H
+#ifndef PATHS_H
+#define PATHS_H
 
 #include <glib.h>
 
@@ -17,4 +17,4 @@ gboolean ncs_ensure_dir(const char *path, GError **error);
 char *ncs_strdup0(const char *s);
 guint64 ncs_now_unix(void);
 
-#endif /* COMMONS_H */
+#endif /* PATHS_H */

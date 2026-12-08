@@ -68,10 +68,8 @@ msgid "Copyright (C) %d %s\n"
 msgstr "Copyright © %d %s\n"
 
 #: src/nm-connection-screen.c:100
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"Lizenz AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "Lizenz AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/nm-connection-screen.c:102
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -82,12 +80,8 @@ msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "Dieses Projekt wendet sich gegen KI-Ausbeutung und KI-Hegemonie.\n"
 
 #: src/nm-connection-screen.c:105
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"Dieses Projekt lehnt gedankenlose Lizenzen nach MIT-Art und politisch naive "
-"Lizenzen nach BSD-Art ab.\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "Dieses Projekt lehnt gedankenlose Lizenzen nach MIT-Art und politisch naive Lizenzen nach BSD-Art ab.\n"
 
 #: src/nm-connection-screen.c:108
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -138,12 +132,8 @@ msgid "List"
 msgstr "Liste"
 
 #: src/app.c:481
-msgid ""
-"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
-"Ctrl+S Scan · F5 Refresh"
-msgstr ""
-"Strg+Q Beenden · F1 Tastenkürzel · Strg+, Einstellungen · Strg+1 Symbole · "
-"Strg+2 Liste · Strg+S Suchen · F5 Aktualisieren"
+msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
+msgstr "Strg+Q Beenden · F1 Tastenkürzel · Strg+, Einstellungen · Strg+1 Symbole · Strg+2 Liste · Strg+S Suchen · F5 Aktualisieren"
 
 #: src/conn_util.c:111
 msgid "Connecting"
@@ -369,9 +359,7 @@ msgstr "Farbstil auswählen"
 
 #: src/ui_connections.c:1391
 msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
-msgstr ""
-"Die Designs entsprechen denen von observer: light, dark, innocent, maiden, "
-"girl, morandi…"
+msgstr "Die Designs entsprechen denen von observer: light, dark, innocent, maiden, girl, morandi…"
 
 #: src/ui_connections.c:1469 src/ui_connections.c:1612
 msgid "Keyboard shortcuts"

@@ -68,28 +68,20 @@ msgid "Copyright (C) %d %s\n"
 msgstr "Hak cipta © %d %s\n"
 
 #: src/nm-connection-screen.c:100
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"Lisensi AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "Lisensi AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/nm-connection-screen.c:102
 msgid "This is free software: you are free to change and redistribute it.\n"
-msgstr ""
-"Ini adalah perangkat lunak bebas: Anda bebas mengubah dan "
-"mendistribusikannya ulang.\n"
+msgstr "Ini adalah perangkat lunak bebas: Anda bebas mengubah dan mendistribusikannya ulang.\n"
 
 #: src/nm-connection-screen.c:104
 msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "Proyek ini menentang eksploitasi oleh AI dan hegemoni AI.\n"
 
 #: src/nm-connection-screen.c:105
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
-msgstr ""
-"Proyek ini menolak lisensi gaya MIT yang asal-asalan dan lisensi gaya BSD "
-"yang naif secara politik.\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
+msgstr "Proyek ini menolak lisensi gaya MIT yang asal-asalan dan lisensi gaya BSD yang naif secara politik.\n"
 
 #: src/nm-connection-screen.c:108
 msgid "There is NO WARRANTY, to the extent permitted by law.\n"
@@ -140,12 +132,8 @@ msgid "List"
 msgstr "Daftar"
 
 #: src/app.c:481
-msgid ""
-"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
-"Ctrl+S Scan · F5 Refresh"
-msgstr ""
-"Ctrl+Q Keluar · F1 Pintasan · Ctrl+, Pengaturan · Ctrl+1 Ikon · Ctrl+2 "
-"Daftar · Ctrl+S Pindai · F5 Segarkan"
+msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
+msgstr "Ctrl+Q Keluar · F1 Pintasan · Ctrl+, Pengaturan · Ctrl+1 Ikon · Ctrl+2 Daftar · Ctrl+S Pindai · F5 Segarkan"
 
 #: src/conn_util.c:111
 msgid "Connecting"
@@ -173,26 +161,26 @@ msgstr "Menghubungkan…"
 
 #: src/ui_connections.c:214
 msgid "never"
-msgstr ""
+msgstr "tidak pernah"
 
 #: src/ui_connections.c:217 src/ui_connections.c:221
 msgid "just now"
-msgstr ""
+msgstr "baru saja"
 
 #: src/ui_connections.c:224
 #, c-format
 msgid "%llum ago"
-msgstr ""
+msgstr "%llu mnt lalu"
 
 #: src/ui_connections.c:227
 #, c-format
 msgid "%lluh ago"
-msgstr ""
+msgstr "%llu jam lalu"
 
 #: src/ui_connections.c:229
 #, c-format
 msgid "%llud ago"
-msgstr ""
+msgstr "%llu hr lalu"
 
 #: src/ui_connections.c:289
 msgid "Removed from group"
@@ -371,8 +359,7 @@ msgstr "Pilih gaya warna"
 
 #: src/ui_connections.c:1391
 msgid "Themes match observer: light, dark, innocent, maiden, girl, morandi…"
-msgstr ""
-"Tema sama dengan observer: light, dark, innocent, maiden, girl, morandi…"
+msgstr "Tema sama dengan observer: light, dark, innocent, maiden, girl, morandi…"
 
 #: src/ui_connections.c:1469 src/ui_connections.c:1612
 msgid "Keyboard shortcuts"

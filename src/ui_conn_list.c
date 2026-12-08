@@ -6,7 +6,7 @@
 
 #include "ui_connections_private.h"
 #include "bridge_util.h"
-#include "commons.h"
+#include "paths.h"
 
 #include <bas/locale/i18n.h>
 

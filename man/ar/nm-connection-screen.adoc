@@ -1,0 +1,87 @@
+= nm-connection-screen(1)
+Lenik <nm-connection-screen@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: أوامر المستخدم
+:mansource: nm-connection-screen
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Name
+
+nm-connection-screen - مدير اتصالات NetworkManager للشاشات اللمسية
+
+== Synopsis
+
+*nm-connection-screen* [_خيار_]...
+
+== Description
+
+*nm-connection-screen* واجهة GTK4 لـ NetworkManager مصممة للشاشات اللمسية.
+تعرض جميع أنواع الاتصالات، وتتيح تجميعها، وتسجل سجل التفعيل لإبراز الروابط
+المتكررة، وتدعم أيقونات مخصصة، وتوفر ماسحاً لشبكات Wi‑Fi بأسلوب NetStumbler
+مع خطوط زمنية للإشارة وخرائط إشغال القنوات.
+
+تُخزَّن بيانات التطبيق الوصفية (المجموعات والسجل والأيقونات والتفضيلات) تحت
+*$XDG_CONFIG_HOME/nm-connection-screen/* ولا تعدّل ملفات اتصال NetworkManager.
+
+== Options
+
+*-f, --fullscreen*::
+  بدء النافذة في وضع ملء الشاشة.
+
+*-g, --group*_=_GROUP_::
+  اختيار مرشح اتصالات عند البدء لعرض الاتصالات المطابقة فقط.
+  القيم المقبولة تشمل *all* و*wireless* (*wifi*) و*wired* (*ethernet*) و*vpn*
+  و*bluetooth* و*other* و*frequent* و*history* و*ungrouped*.
+  تظهر شبكات Wi‑Fi خارج المدى تحت *history* بدلاً من المرشحات الرئيسية.
+  تُرتَّب الاتصالات حسب أحدث استخدام.
+
+*-v, --verbose*::
+  زيادة تفصيل السجلات. يمكن تكراره.
+
+*-q, --quiet*::
+  تقليل تفصيل السجلات.
+
+*-h, --help*::
+  طباعة ملخص الاستخدام والخروج بنجاح.
+
+*--version*::
+  طباعة معلومات الإصدار والترخيص والخروج بنجاح.
+
+== Files
+
+*$XDG_CONFIG_HOME/nm-connection-screen/groups.json*::
+  مجموعات اتصالات يعرّفها المستخدم.
+
+*$XDG_CONFIG_HOME/nm-connection-screen/history.json*::
+  سجل التفعيل المستخدم لمرشح Frequent.
+
+*$XDG_CONFIG_HOME/nm-connection-screen/icons.json*::
+  مسارات أيقونات مخصصة أو أسماء سمات لكل اتصال.
+
+*$XDG_CONFIG_HOME/nm-connection-screen/prefs.json*::
+  التفضيلات (عتبات Frequent وإعادة المسح التلقائي وغير ذلك).
+
+== Exit status
+
+*0*::
+  نجاح.
+
+*1*::
+  حدث خطأ (خيارات غير صالحة أو NetworkManager غير متاح).
+
+== Author
+
+كتبه {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright (C) {project-year}.
+الترخيص AGPL-3.0-or-later.
+هذا برمجيات حرة: لك حرية تغييره وإعادة توزيعه وفق شروط رخصة GNU Affero
+General Public License.
+لا توجد أي ضمانات، في حدود ما يسمح به القانون.
+راجع ملف LICENSE في توزيعة المصدر للنص الكامل للترخيص، بما في ذلك الشروط
+التكميلية التي تفيد بأن هذا المشروع يعارض استغلال الذكاء الاصطناعي وهيمنة
+الذكاء الاصطناعي، ويرفض تراخيص MIT غير المسؤولة وتراخيص BSD الساذجة سياسياً.

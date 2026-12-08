@@ -69,10 +69,8 @@ msgid "Copyright (C) %d %s\n"
 msgstr "著作權所有 © %d %s\n"
 
 #: src/nm-connection-screen.c:100
-msgid ""
-"License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
-msgstr ""
-"授權條款 AGPL-3.0 或更新版本：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "授權條款 AGPL-3.0 或更新版本：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
 
 #: src/nm-connection-screen.c:102
 msgid "This is free software: you are free to change and redistribute it.\n"
@@ -83,9 +81,7 @@ msgid "This project opposes AI exploitation and AI hegemony.\n"
 msgstr "本專案反對 AI 剝削與 AI 霸權。\n"
 
 #: src/nm-connection-screen.c:105
-msgid ""
-"This project rejects mindless MIT-style licensing and politically naive BSD-"
-"style licensing.\n"
+msgid "This project rejects mindless MIT-style licensing and politically naive BSD-style licensing.\n"
 msgstr "本專案拒絕不經思考的 MIT 式授權，也拒絕政治上天真的 BSD 式授權。\n"
 
 #: src/nm-connection-screen.c:108
@@ -137,12 +133,8 @@ msgid "List"
 msgstr "清單"
 
 #: src/app.c:481
-msgid ""
-"Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · "
-"Ctrl+S Scan · F5 Refresh"
-msgstr ""
-"Ctrl+Q 離開 · F1 快捷鍵 · Ctrl+, 設定 · Ctrl+1 圖示 · Ctrl+2 清單 · Ctrl+S 掃"
-"描 · F5 重新整理"
+msgid "Ctrl+Q Quit · F1 Shortcuts · Ctrl+, Settings · Ctrl+1 Icons · Ctrl+2 List · Ctrl+S Scan · F5 Refresh"
+msgstr "Ctrl+Q 離開 · F1 快捷鍵 · Ctrl+, 設定 · Ctrl+1 圖示 · Ctrl+2 清單 · Ctrl+S 掃描 · F5 重新整理"
 
 #: src/conn_util.c:111
 msgid "Connecting"

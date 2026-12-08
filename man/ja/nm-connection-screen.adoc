@@ -1,0 +1,88 @@
+= nm-connection-screen(1)
+Lenik <nm-connection-screen@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: ユーザコマンド
+:mansource: nm-connection-screen
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Name
+
+nm-connection-screen - タッチスクリーン向け NetworkManager 接続マネージャ
+
+== Synopsis
+
+*nm-connection-screen* [_オプション_]...
+
+== Description
+
+*nm-connection-screen* はタッチスクリーン向けに設計された NetworkManager の
+GTK4 フロントエンドです。すべての接続種別を一覧し、グループ化でき、アクティブ化
+履歴を記録してよく使うリンクを強調し、カスタムアイコンに対応し、信号の時系列と
+チャネル占有マップを備えた NetStumbler 風 Wi‑Fi スキャナを提供します。
+
+アプリケーションのメタデータ（グループ、履歴、アイコン、設定）は
+*$XDG_CONFIG_HOME/nm-connection-screen/* に保存され、NetworkManager の接続
+ファイルは変更しません。
+
+== Options
+
+*-f, --fullscreen*::
+  ウィンドウをフルスクリーンで起動する。
+
+*-g, --group*_=_GROUP_::
+  起動時に接続フィルタを選び、一致する接続だけを表示する。
+  受け付ける値は *all*、*wireless*（*wifi*）、*wired*（*ethernet*）、
+  *vpn*、*bluetooth*、*other*、*frequent*、*history*、*ungrouped* です。
+  範囲外の Wi‑Fi ネットワークは主フィルタではなく *history* に表示されます。
+  接続は最近の使用順に並べ替えられます。
+
+*-v, --verbose*::
+  ログの詳細度を上げる。繰り返し指定できる。
+
+*-q, --quiet*::
+  ログの詳細度を下げる。
+
+*-h, --help*::
+  使い方の要約を表示して正常終了する。
+
+*--version*::
+  バージョンとライセンス情報を表示して正常終了する。
+
+== Files
+
+*$XDG_CONFIG_HOME/nm-connection-screen/groups.json*::
+  ユーザー定義の接続グループ。
+
+*$XDG_CONFIG_HOME/nm-connection-screen/history.json*::
+  Frequent フィルタ用のアクティブ化履歴。
+
+*$XDG_CONFIG_HOME/nm-connection-screen/icons.json*::
+  接続ごとのカスタムアイコンパスまたはテーマ名。
+
+*$XDG_CONFIG_HOME/nm-connection-screen/prefs.json*::
+  設定（Frequent しきい値、自動再スキャンなど）。
+
+== Exit status
+
+*0*::
+  成功。
+
+*1*::
+  エラーが発生した（無効なオプション、または NetworkManager が利用不可）。
+
+== Author
+
+{project-author} <{project-email}> が作成。
+
+== Copyright
+
+Copyright (C) {project-year}.
+ライセンス AGPL-3.0-or-later。
+これはフリーソフトウェアです。GNU Affero General Public License の条項の下で
+変更・再配布できます。
+法律で許される範囲で、一切の保証はありません。
+完全なライセンス文（AI 搾取と AI 覇権に反対し、無思慮な MIT 式および政治的に
+素朴な BSD 式ライセンスを拒否する補足条項を含む）はソース配布の LICENSE を
+参照してください。

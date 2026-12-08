@@ -50,15 +50,12 @@ meson install -C build --destdir=%{buildroot}
 
 %files
 %{_bindir}/nm-connection-screen
-%{_bindir}/nmcs
 %{_datadir}/bash-completion/completions/nm-connection-screen
-%{_datadir}/applications/nm-connection-screen.desktop
+%{_mandir}/man1/nm-connection-screen.1*
 %{_datadir}/nm-connection-screen/
 %{_datadir}/locale/*/LC_MESSAGES/nm-connection-screen.mo
-%{_mandir}/man1/nm-connection-screen.1*
-%{_datadir}/doc/%{name}/
-%{_prefix}/lib/udev/rules.d/99-aclas-label-printer.rules
-
+%{_mandir}/*/man1/nm-connection-screen.1*
+%{_datadir}/doc/nm-connection-screen/
 %changelog
 * Fri Dec 04 2026 Lenik <nm-connection-screen@bodz.net>
 - GTK4 NetworkManager touchscreen UI with groups, history, icons, and Wi-Fi scanner.

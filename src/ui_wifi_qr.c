@@ -37,6 +37,7 @@ static gboolean on_qr_dialog_key(GtkEventControllerKey *controller, guint keyval
 
 typedef struct {
     AppState *app;
+    GtkWindow *parent;
     char *ssid;
     char *security;
     char *payload;
@@ -54,9 +55,34 @@ static void qr_print_ctx_free(gpointer p) {
     g_free(ctx);
 }
 
+static void show_print_unavailable(GtkWindow *parent, const char *title, const char *body) {
+    GtkAlertDialog *alert = gtk_alert_dialog_new("%s", title ? title : _("Printing unavailable"));
+    gtk_alert_dialog_set_detail(alert, body);
+    gtk_alert_dialog_set_modal(alert, TRUE);
+    gtk_alert_dialog_show(alert, parent);
+    g_object_unref(alert);
+}
+
 static void on_qr_print_clicked(GtkButton *btn, gpointer user_data) {
     (void)btn;
     QrPrintCtx *ctx = user_data;
+    if (!ncs_label_print_cups_available()) {
+        show_print_unavailable(
+            ctx->parent, _("Printing unavailable"),
+            _("CUPS client tools were not found. Install the cups-client package "
+              "to print Wi-Fi QR labels."));
+        return;
+    }
+    char *printer = ncs_label_printer_find();
+    if (!printer) {
+        show_print_unavailable(
+            ctx->parent, _("No label printer"),
+            _("No ACLAS label printer is configured in CUPS "
+              "(expected a queue named like ACLAS_LPBCCFN)."));
+        return;
+    }
+    g_free(printer);
+
     GError *error = NULL;
     gboolean large = TRUE;
     if (ctx->large_check) {
@@ -65,6 +91,7 @@ static void on_qr_print_clicked(GtkButton *btn, gpointer user_data) {
     if (!ncs_label_print_wifi_qr(ctx->ssid, ctx->security, ctx->payload, large, &error)) {
         char *msg = g_strdup_printf(_("Print failed: %s"),
                                     error ? error->message : _("unknown error"));
+        show_print_unavailable(ctx->parent, _("Print failed"), msg);
         app_show_status(ctx->app, msg);
         app_log_line(ctx->app, msg);
         g_free(msg);
@@ -149,6 +176,7 @@ static void ui_wifi_qr_dialog_open(AppState *app, const char *conn_id, const cha
 
     QrPrintCtx *pctx = g_new0(QrPrintCtx, 1);
     pctx->app = app;
+    pctx->parent = GTK_WINDOW(dialog);
     pctx->ssid = g_strdup(ssid);
     pctx->security = g_strdup(security_label);
     pctx->payload = g_strdup(payload);
@@ -166,14 +194,20 @@ static void ui_wifi_qr_dialog_open(AppState *app, const char *conn_id, const cha
     gtk_widget_set_valign(actions, GTK_ALIGN_END);
     gtk_widget_set_vexpand(actions, TRUE);
 
-    char *printer = ncs_label_printer_find();
     GtkWidget *print_btn = gtk_button_new_with_label(_("Print label"));
-    gtk_widget_set_tooltip_text(print_btn, _("Print QR sticker on the barcode label printer"));
-    gtk_widget_set_sensitive(print_btn, printer != NULL);
-    if (!printer) {
-        gtk_widget_set_tooltip_text(print_btn, _("No ACLAS label printer configured in CUPS"));
+    if (!ncs_label_print_cups_available()) {
+        gtk_widget_set_tooltip_text(print_btn, _("Requires cups-client (not installed)"));
+    } else {
+        char *probe = ncs_label_printer_find();
+        if (probe) {
+            gtk_widget_set_tooltip_text(print_btn,
+                                        _("Print QR sticker on the barcode label printer"));
+            g_free(probe);
+        } else {
+            gtk_widget_set_tooltip_text(print_btn,
+                                        _("No ACLAS label printer configured in CUPS"));
+        }
     }
-    g_free(printer);
     g_signal_connect(print_btn, "clicked", G_CALLBACK(on_qr_print_clicked), pctx);
     gtk_box_append(GTK_BOX(actions), print_btn);
 

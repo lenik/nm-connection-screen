@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-#include "commons.h"
+#include "paths.h"
 
 #include <stdio.h>
 #include <string.h>

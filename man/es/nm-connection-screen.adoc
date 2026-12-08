@@ -1,0 +1,92 @@
+= nm-connection-screen(1)
+Lenik <nm-connection-screen@bodz.net>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: Órdenes de usuario
+:mansource: nm-connection-screen
+:man-linkstyle: blue R <>
+:nofooter:
+
+== Name
+
+nm-connection-screen - administrador de conexiones NetworkManager para pantallas táctiles
+
+== Synopsis
+
+*nm-connection-screen* [_OPCIÓN_]...
+
+== Description
+
+*nm-connection-screen* es una interfaz GTK4 para NetworkManager diseñada para
+pantallas táctiles. Enumera todos los tipos de conexión, permite agruparlas,
+registra el historial de activación para resaltar enlaces frecuentes, admite
+iconos personalizados y ofrece un escáner Wi‑Fi al estilo NetStumbler con
+líneas temporales de señal y mapas de ocupación de canales.
+
+Los metadatos de la aplicación (grupos, historial, iconos, preferencias) se
+guardan en *$XDG_CONFIG_HOME/nm-connection-screen/* y no modifican los
+archivos de conexión de NetworkManager.
+
+== Options
+
+*-f, --fullscreen*::
+  Iniciar la ventana en modo de pantalla completa.
+
+*-g, --group*_=_GROUP_::
+  Seleccionar un filtro de conexiones al inicio para mostrar solo las
+  conexiones coincidentes.
+  Los valores aceptados incluyen *all*, *wireless* (*wifi*), *wired*
+  (*ethernet*), *vpn*, *bluetooth*, *other*, *frequent*, *history* y
+  *ungrouped*.
+  Las redes Wi‑Fi fuera de alcance aparecen bajo *history* en lugar de los
+  filtros principales. Las conexiones se ordenan por uso más reciente.
+
+*-v, --verbose*::
+  Aumentar la verbosidad del registro. Puede repetirse.
+
+*-q, --quiet*::
+  Disminuir la verbosidad del registro.
+
+*-h, --help*::
+  Mostrar un resumen de uso y salir con éxito.
+
+*--version*::
+  Mostrar la versión e información de licencia y salir con éxito.
+
+== Files
+
+*$XDG_CONFIG_HOME/nm-connection-screen/groups.json*::
+  Grupos de conexión definidos por el usuario.
+
+*$XDG_CONFIG_HOME/nm-connection-screen/history.json*::
+  Historial de activación usado por el filtro Frequent.
+
+*$XDG_CONFIG_HOME/nm-connection-screen/icons.json*::
+  Rutas o nombres de tema de iconos personalizados por conexión.
+
+*$XDG_CONFIG_HOME/nm-connection-screen/prefs.json*::
+  Preferencias (umbrales Frequent, reescaneo automático, …).
+
+== Exit status
+
+*0*::
+  Éxito.
+
+*1*::
+  Ocurrió un error (opciones no válidas o NetworkManager no disponible).
+
+== Author
+
+Escrito por {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright (C) {project-year}.
+Licencia AGPL-3.0-or-later.
+Este es software libre: puede modificarlo y redistribuirlo según los términos
+de la GNU Affero General Public License.
+NO HAY GARANTÍA, en la medida permitida por la ley.
+Consulte el archivo LICENSE en la distribución fuente para el texto completo
+de la licencia, incluidos términos adicionales que indican que este proyecto
+se opone a la explotación de la IA y a la hegemonía de la IA, y rechaza
+licencias MIT sin criterio y licencias BSD políticamente ingenuas.
