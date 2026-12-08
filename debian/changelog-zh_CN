@@ -1,4 +1,14 @@
-nm-connection-screen (0.1.5) UNRELEASED; urgency=medium
+nm-connection-screen (0.1.6) UNRELEASED; urgency=medium
+
+  * 侧栏：高度不足时按优先级隐藏菜单项（退出/无线/有线等优先于关于/全部）。
+  * 连接日志改为最新事件在上。
+  * 触摸：把指针仿真点击也按触摸处理（轻点连接）；长按打开菜单；拖动仍为
+    平移而不触发连接。
+  * 右键/长按菜单：触摸屏点击菜单外可关闭。
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 08 Dec 2026 22:50:00 +0800
+
+nm-connection-screen (0.1.5) unstable; urgency=medium
 
   * 工具栏：图标视图缩放（放大/重置/缩小）；工具分组分隔。
   * F11 切换全屏；缩放仍为默认（用户未改过）时自动按约 1 英寸图块缩放。

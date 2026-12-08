@@ -5,6 +5,7 @@
  */
 
 #include "ui_connections_private.h"
+#include "app_sidebar.h"
 #include "stock_icons.h"
 
 #include <bas/locale/i18n.h>
@@ -239,24 +240,31 @@ static GtkWidget *make_nav_btn(AppState *app, const char *id, const char *label,
     return make_nav_btn_ex(app, id, label, page, active, indent, NULL, NULL, NULL);
 }
 
-static GtkWidget *make_nav_section(AppState *app, const char *title) {
+static GtkWidget *make_nav_section(AppState *app, const char *title, const char *section_id) {
     if (app->sidebar_compact) {
         /* First section sits under the (hidden) logo — skip that separator. */
         if (app->sidebar_skip_leading_sep) {
             app->sidebar_skip_leading_sep = FALSE;
             GtkWidget *empty = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);
             gtk_widget_set_size_request(empty, -1, 0);
+            app_sidebar_tag_fit(empty, NULL, 0, 0, "section", section_id);
             return empty;
         }
         GtkWidget *sep = gtk_separator_new(GTK_ORIENTATION_HORIZONTAL);
         gtk_widget_set_margin_top(sep, 6);
         gtk_widget_set_margin_bottom(sep, 6);
+        app_sidebar_tag_fit(sep, NULL, 0, 0, "section", section_id);
         return sep;
     }
     GtkWidget *l = gtk_label_new(title);
     gtk_widget_add_css_class(l, "ncs-nav-section");
     gtk_label_set_xalign(GTK_LABEL(l), 0);
+    app_sidebar_tag_fit(l, NULL, 0, 0, "section", section_id);
     return l;
+}
+
+static void tag_nav_item(GtkWidget *btn, const char *key, int prio, int sub, const char *section) {
+    app_sidebar_tag_fit(btn, key, prio, sub, "item", section);
 }
 
 static void on_groups_section_toggle(GtkButton *btn, gpointer user_data) {
@@ -280,6 +288,7 @@ static GtkWidget *make_groups_section_header(AppState *app) {
         gtk_widget_set_hexpand(btn, TRUE);
         gtk_widget_set_tooltip_text(btn, _("Groups"));
         g_signal_connect(btn, "clicked", G_CALLBACK(on_groups_section_toggle), app);
+        tag_nav_item(btn, "groups", NCS_FIT_GROUPS, 0, "groups");
         return btn;
     }
     GtkWidget *btn = gtk_button_new();
@@ -298,6 +307,7 @@ static GtkWidget *make_groups_section_header(AppState *app) {
     gtk_widget_set_tooltip_text(btn, app->groups_nav_expanded ? _("Collapse groups")
                                                               : _("Expand groups"));
     g_signal_connect(btn, "clicked", G_CALLBACK(on_groups_section_toggle), app);
+    tag_nav_item(btn, "groups", NCS_FIT_GROUPS, 0, "groups");
     return btn;
 }
 
@@ -314,53 +324,74 @@ void ui_sidebar_reload(AppState *app) {
     gboolean on_about = page && strcmp(page, "about") == 0;
     const char *sel = app->selected_group_id ? app->selected_group_id : "wireless";
 
-    gtk_box_append(GTK_BOX(app->sidebar_box), make_nav_section(app, _("CONNECTIONS")));
-    gtk_box_append(GTK_BOX(app->sidebar_box),
-                   make_nav_btn(app, "all", _("All"), "connections",
-                                on_conn && strcmp(sel, "all") == 0, FALSE));
-    gtk_box_append(GTK_BOX(app->sidebar_box),
-                   make_nav_btn(app, "wireless", _("Wireless"), "connections",
-                                on_conn && strcmp(sel, "wireless") == 0, TRUE));
-    gtk_box_append(GTK_BOX(app->sidebar_box),
-                   make_nav_btn(app, "wired", _("Wired"), "connections",
-                                on_conn && strcmp(sel, "wired") == 0, TRUE));
-    gtk_box_append(GTK_BOX(app->sidebar_box),
-                   make_nav_btn(app, "vpn", _("VPN"), "connections",
-                                on_conn && strcmp(sel, "vpn") == 0, TRUE));
-    gtk_box_append(GTK_BOX(app->sidebar_box),
-                   make_nav_btn(app, "bridge", _("Bridge"), "connections",
-                                on_conn && strcmp(sel, "bridge") == 0, TRUE));
-    gtk_box_append(GTK_BOX(app->sidebar_box),
-                   make_nav_btn(app, "bluetooth", _("Bluetooth"), "connections",
-                                on_conn && strcmp(sel, "bluetooth") == 0, TRUE));
-    gtk_box_append(GTK_BOX(app->sidebar_box),
-                   make_nav_btn(app, "other", _("Other system"), "connections",
-                                on_conn && strcmp(sel, "other") == 0, TRUE));
+    gtk_box_append(GTK_BOX(app->sidebar_box), make_nav_section(app, _("CONNECTIONS"), "connections"));
+    {
+        GtkWidget *b;
+        b = make_nav_btn(app, "all", _("All"), "connections", on_conn && strcmp(sel, "all") == 0,
+                         FALSE);
+        tag_nav_item(b, "all", NCS_FIT_ALL, 0, "connections");
+        gtk_box_append(GTK_BOX(app->sidebar_box), b);
+        b = make_nav_btn(app, "wireless", _("Wireless"), "connections",
+                         on_conn && strcmp(sel, "wireless") == 0, TRUE);
+        tag_nav_item(b, "wireless", NCS_FIT_WIRELESS, 0, "connections");
+        gtk_box_append(GTK_BOX(app->sidebar_box), b);
+        b = make_nav_btn(app, "wired", _("Wired"), "connections",
+                         on_conn && strcmp(sel, "wired") == 0, TRUE);
+        tag_nav_item(b, "wired", NCS_FIT_WIRED, 0, "connections");
+        gtk_box_append(GTK_BOX(app->sidebar_box), b);
+        b = make_nav_btn(app, "vpn", _("VPN"), "connections", on_conn && strcmp(sel, "vpn") == 0,
+                         TRUE);
+        tag_nav_item(b, "vpn", NCS_FIT_VPN, 0, "connections");
+        gtk_box_append(GTK_BOX(app->sidebar_box), b);
+        b = make_nav_btn(app, "bridge", _("Bridge"), "connections",
+                         on_conn && strcmp(sel, "bridge") == 0, TRUE);
+        tag_nav_item(b, "bridge", NCS_FIT_BRIDGE, 0, "connections");
+        gtk_box_append(GTK_BOX(app->sidebar_box), b);
+        b = make_nav_btn(app, "bluetooth", _("Bluetooth"), "connections",
+                         on_conn && strcmp(sel, "bluetooth") == 0, TRUE);
+        tag_nav_item(b, "bluetooth", NCS_FIT_BLUETOOTH, 0, "connections");
+        gtk_box_append(GTK_BOX(app->sidebar_box), b);
+        b = make_nav_btn(app, "other", _("Other system"), "connections",
+                         on_conn && strcmp(sel, "other") == 0, TRUE);
+        tag_nav_item(b, "other", NCS_FIT_OTHER, 0, "connections");
+        gtk_box_append(GTK_BOX(app->sidebar_box), b);
+    }
 
-    gtk_box_append(GTK_BOX(app->sidebar_box), make_nav_section(app, _("SMART")));
-    gtk_box_append(GTK_BOX(app->sidebar_box),
-                   make_nav_btn(app, "favorites", _("Favorites"), "connections",
-                                on_conn && strcmp(sel, "favorites") == 0, FALSE));
-    gtk_box_append(GTK_BOX(app->sidebar_box),
-                   make_nav_btn(app, "frequent", _("Frequent"), "connections",
-                                on_conn && strcmp(sel, "frequent") == 0, FALSE));
-    gtk_box_append(GTK_BOX(app->sidebar_box),
-                   make_nav_btn(app, "history", _("History"), "connections",
-                                on_conn && strcmp(sel, "history") == 0, FALSE));
+    gtk_box_append(GTK_BOX(app->sidebar_box), make_nav_section(app, _("SMART"), "smart"));
+    {
+        GtkWidget *b;
+        b = make_nav_btn(app, "favorites", _("Favorites"), "connections",
+                         on_conn && strcmp(sel, "favorites") == 0, FALSE);
+        tag_nav_item(b, "favorites", NCS_FIT_FAVORITES, 0, "smart");
+        gtk_box_append(GTK_BOX(app->sidebar_box), b);
+        b = make_nav_btn(app, "frequent", _("Frequent"), "connections",
+                         on_conn && strcmp(sel, "frequent") == 0, FALSE);
+        tag_nav_item(b, "frequent", NCS_FIT_FREQUENT, 0, "smart");
+        gtk_box_append(GTK_BOX(app->sidebar_box), b);
+        b = make_nav_btn(app, "history", _("History"), "connections",
+                         on_conn && strcmp(sel, "history") == 0, FALSE);
+        tag_nav_item(b, "history", NCS_FIT_HISTORY, 0, "smart");
+        gtk_box_append(GTK_BOX(app->sidebar_box), b);
+    }
 
     gtk_box_append(GTK_BOX(app->sidebar_box), make_groups_section_header(app));
     if (app->groups_nav_expanded) {
         ncs_groups_sort_by_order(&app->groups);
         for (guint i = 0; i < app->groups.groups->len; i++) {
             NcsGroup *g = g_ptr_array_index(app->groups.groups, i);
-            gtk_box_append(GTK_BOX(app->sidebar_box),
-                           make_nav_btn_ex(app, g->id, g->name, "connections",
-                                           on_conn && strcmp(sel, g->id) == 0, TRUE, g->icon_name,
-                                           g->icon_path, g->color));
+            GtkWidget *b = make_nav_btn_ex(app, g->id, g->name, "connections",
+                                          on_conn && strcmp(sel, g->id) == 0, TRUE, g->icon_name,
+                                          g->icon_path, g->color);
+            /* Children hide before the Groups header (same prio, higher sub). */
+            tag_nav_item(b, "group-child", NCS_FIT_GROUPS, 1 + (int)i, "groups");
+            gtk_box_append(GTK_BOX(app->sidebar_box), b);
         }
-        gtk_box_append(GTK_BOX(app->sidebar_box),
-                       make_nav_btn(app, "ungrouped", _("Ungrouped"), "connections",
-                                    on_conn && strcmp(sel, "ungrouped") == 0, TRUE));
+        {
+            GtkWidget *b = make_nav_btn(app, "ungrouped", _("Ungrouped"), "connections",
+                                       on_conn && strcmp(sel, "ungrouped") == 0, TRUE);
+            tag_nav_item(b, "ungrouped", NCS_FIT_GROUPS, 1000, "groups");
+            gtk_box_append(GTK_BOX(app->sidebar_box), b);
+        }
     }
 
     if (app->draft_new_group) {
@@ -381,6 +412,7 @@ void ui_sidebar_reload(AppState *app) {
         gtk_widget_add_controller(entry, keys);
         gtk_box_append(GTK_BOX(draft), entry);
         g_object_set_data(G_OBJECT(app->sidebar_box), "draft-group-entry", entry);
+        tag_nav_item(draft, "group-child", NCS_FIT_GROUPS, 1001, "groups");
         gtk_box_append(GTK_BOX(app->sidebar_box), draft);
         g_idle_add(focus_draft_group_entry_idle, entry);
     } else if (app->groups_nav_expanded) {
@@ -409,18 +441,29 @@ void ui_sidebar_reload(AppState *app) {
             gtk_widget_set_hexpand(add_group, TRUE);
         }
         g_signal_connect(add_group, "clicked", G_CALLBACK(on_sidebar_new_group), app);
+        tag_nav_item(add_group, "group-child", NCS_FIT_GROUPS, 1001, "groups");
         gtk_box_append(GTK_BOX(app->sidebar_box), add_group);
     } else {
         g_object_set_data(G_OBJECT(app->sidebar_box), "draft-group-entry", NULL);
     }
 
     GtkWidget *sep = gtk_separator_new(GTK_ORIENTATION_HORIZONTAL);
+    app_sidebar_tag_fit(sep, NULL, 0, 0, "sep", NULL);
     gtk_box_append(GTK_BOX(app->sidebar_box), sep);
-    gtk_box_append(GTK_BOX(app->sidebar_box),
-                   make_nav_btn(app, NULL, _("Wi-Fi Scan"), "scanner", on_scanner, FALSE));
+    {
+        GtkWidget *b = make_nav_btn(app, NULL, _("Wi-Fi Scan"), "scanner", on_scanner, FALSE);
+        tag_nav_item(b, "wifiscan", NCS_FIT_WIFISCAN, 0, NULL);
+        gtk_box_append(GTK_BOX(app->sidebar_box), b);
+    }
 
     GtkWidget *sep2 = gtk_separator_new(GTK_ORIENTATION_HORIZONTAL);
+    app_sidebar_tag_fit(sep2, NULL, 0, 0, "sep", NULL);
     gtk_box_append(GTK_BOX(app->sidebar_box), sep2);
-    gtk_box_append(GTK_BOX(app->sidebar_box),
-                   make_nav_btn(app, NULL, _("About"), "about", on_about, FALSE));
+    {
+        GtkWidget *b = make_nav_btn(app, NULL, _("About"), "about", on_about, FALSE);
+        tag_nav_item(b, "about", NCS_FIT_ABOUT, 0, NULL);
+        gtk_box_append(GTK_BOX(app->sidebar_box), b);
+    }
+
+    app_sidebar_queue_fit(app);
 }

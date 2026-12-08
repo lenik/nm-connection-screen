@@ -251,10 +251,12 @@ void app_sidebar_build(AppState *app) {
     gtk_widget_set_halign(app->footer_tools, GTK_ALIGN_START);
     app->footer_style_btn =
         footer_icon_button("tabler:palette", _("Style (Ctrl+,)"), app_chrome_icon_size(app, 24));
+    app_sidebar_tag_fit(app->footer_style_btn, "theme", NCS_FIT_THEME, 0, "item", NULL);
     g_signal_connect_swapped(app->footer_style_btn, "clicked", G_CALLBACK(ui_style_settings_open),
                              app);
     app->footer_keys_btn =
         footer_icon_button("tabler:keyboard", _("Shortcuts (Ctrl+/)"), app_chrome_icon_size(app, 24));
+    app_sidebar_tag_fit(app->footer_keys_btn, "locale", NCS_FIT_LOCALE, 0, "item", NULL);
     g_signal_connect_swapped(app->footer_keys_btn, "clicked", G_CALLBACK(ui_shortcuts_open), app);
     gtk_box_append(GTK_BOX(app->footer_tools), app->footer_style_btn);
     gtk_box_append(GTK_BOX(app->footer_tools), app->footer_keys_btn);
@@ -281,6 +283,7 @@ void app_sidebar_build(AppState *app) {
         g_object_set_data(G_OBJECT(app->footer_exit_btn), "lab", exit_lab);
         g_object_set_data_full(G_OBJECT(app->footer_exit_btn), "icon-name", g_strdup("tabler:logout"),
                                g_free);
+        app_sidebar_tag_fit(app->footer_exit_btn, "exit", NCS_FIT_EXIT, 0, "item", NULL);
         g_signal_connect_swapped(app->footer_exit_btn, "clicked", G_CALLBACK(app_quit), app);
         gtk_box_append(GTK_BOX(app->sidebar_footer), app->footer_exit_btn);
     }
@@ -288,6 +291,5 @@ void app_sidebar_build(AppState *app) {
 
     gtk_scrolled_window_set_child(GTK_SCROLLED_WINDOW(sidebar_clip), app->sidebar_rail);
     app_sidebar_clip_lock_hadj(app);
-
-
+    app_sidebar_install_fit_watch(app);
 }

@@ -1,4 +1,15 @@
-nm-connection-screen (0.1.5) UNRELEASED; urgency=medium
+nm-connection-screen (0.1.6) UNRELEASED; urgency=medium
+
+  * Sidebar: when short on height, hide lower-priority menu entries
+    (exit, wireless, wired, favorites… before about/all).
+  * Connection log lists newest events first.
+  * Touch: treat pointer-emulated taps as touch (tap connects); long-press
+    opens the context menu; drag still pans without connecting.
+  * Context menu: tapping outside dismisses on touchscreens.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 08 Dec 2026 22:50:00 +0800
+
+nm-connection-screen (0.1.5) unstable; urgency=medium
 
   * Toolbar: zoom in/reset/out for icon view; group tools with separators.
   * F11 toggles fullscreen; auto icon zoom (~1 inch tiles) when zoom is

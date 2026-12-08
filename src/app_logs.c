@@ -47,18 +47,19 @@ static void log_list_clear(AppState *app) {
     }
 }
 
-static void log_list_scroll_to_bottom(AppState *app) {
+static void log_list_scroll_to_newest(AppState *app) {
     if (!app || !app->right_log_list) {
         return;
     }
-    GtkWidget *row = gtk_widget_get_last_child(app->right_log_list);
+    /* Newest rows are prepended — keep the top of the list in view. */
+    GtkWidget *row = gtk_widget_get_first_child(app->right_log_list);
     if (row) {
         gtk_widget_grab_focus(row);
     }
 }
 
 static gboolean log_list_scroll_idle(gpointer user_data) {
-    log_list_scroll_to_bottom(user_data);
+    log_list_scroll_to_newest(user_data);
     return G_SOURCE_REMOVE;
 }
 
@@ -135,7 +136,7 @@ static GtkWidget *log_row_new(AppState *app, guint64 ts, const char *event) {
     return row;
 }
 
-static void log_list_append_line(AppState *app, const char *line) {
+static void log_list_prepend_line(AppState *app, const char *line) {
     if (!app || !app->right_log_list || !line || !*line) {
         return;
     }
@@ -147,7 +148,7 @@ static void log_list_append_line(AppState *app, const char *line) {
     }
     GtkWidget *row = log_row_new(app, ts, event);
     g_free(event);
-    gtk_list_box_append(GTK_LIST_BOX(app->right_log_list), row);
+    gtk_list_box_prepend(GTK_LIST_BOX(app->right_log_list), row);
 }
 
 void app_show_conn_log(AppState *app, const char *uuid) {
@@ -163,13 +164,14 @@ void app_show_conn_log(AppState *app, const char *uuid) {
         return;
     }
     char **lines = g_strsplit(s->str, "\n", -1);
+    /* File is oldest→newest; prepend each so the list reads newest-first. */
     for (guint i = 0; lines[i]; i++) {
         if (lines[i][0]) {
-            log_list_append_line(app, lines[i]);
+            log_list_prepend_line(app, lines[i]);
         }
     }
     g_strfreev(lines);
-    log_list_scroll_to_bottom(app);
+    log_list_scroll_to_newest(app);
     g_idle_add(log_list_scroll_idle, app);
 }
 
@@ -195,9 +197,9 @@ void app_log_line_for(AppState *app, const char *uuid, const char *msg) {
     if (app->right_log_list && app->selected_uuid && strcmp(app->selected_uuid, uuid) == 0) {
         char *trim = g_strdup(line);
         g_strchomp(trim);
-        log_list_append_line(app, trim);
+        log_list_prepend_line(app, trim);
         g_free(trim);
-        log_list_scroll_to_bottom(app);
+        log_list_scroll_to_newest(app);
         g_idle_add(log_list_scroll_idle, app);
     }
     g_free(line);

@@ -205,9 +205,60 @@ static gboolean ctx_popover_unparent_idle(gpointer data) {
     return G_SOURCE_REMOVE;
 }
 
+static void ctx_remove_outside_dismiss(GtkWidget *popover) {
+    if (!GTK_IS_WIDGET(popover)) {
+        return;
+    }
+    GtkEventController *outside = g_object_get_data(G_OBJECT(popover), "ncs-outside-dismiss");
+    GtkWidget *host = g_object_get_data(G_OBJECT(popover), "ncs-outside-host");
+    if (outside && host && GTK_IS_WIDGET(host)) {
+        gtk_widget_remove_controller(host, outside);
+    }
+    g_object_set_data(G_OBJECT(popover), "ncs-outside-dismiss", NULL);
+    g_object_set_data(G_OBJECT(popover), "ncs-outside-host", NULL);
+}
+
+/* GtkPopover autohide often misses finger taps outside (emulated pointer /
+ * scrolled children eat the event). Capture on the window and pop down. */
+static void on_ctx_outside_pressed(GtkGestureClick *gesture, gint n_press, gdouble x, gdouble y,
+                                   gpointer user_data) {
+    (void)n_press;
+    GtkWidget *popover = user_data;
+    if (!GTK_IS_POPOVER(popover) || !gtk_widget_get_visible(popover)) {
+        return;
+    }
+    GtkWidget *host = gtk_event_controller_get_widget(GTK_EVENT_CONTROLLER(gesture));
+    if (!host) {
+        return;
+    }
+    GtkWidget *pick = gtk_widget_pick(host, x, y, GTK_PICK_DEFAULT);
+    for (GtkWidget *w = pick; w; w = gtk_widget_get_parent(w)) {
+        if (GTK_IS_POPOVER(w)) {
+            return; /* press landed in this menu or a nested submenu */
+        }
+    }
+    gtk_gesture_set_state(GTK_GESTURE(gesture), GTK_EVENT_SEQUENCE_CLAIMED);
+    gtk_popover_popdown(GTK_POPOVER(popover));
+}
+
+static void ctx_install_outside_dismiss(GtkWidget *popover, GtkWidget *host) {
+    if (!popover || !host) {
+        return;
+    }
+    ctx_remove_outside_dismiss(popover);
+    GtkGesture *outside = gtk_gesture_click_new();
+    gtk_gesture_single_set_button(GTK_GESTURE_SINGLE(outside), 0); /* any button / touch */
+    gtk_event_controller_set_propagation_phase(GTK_EVENT_CONTROLLER(outside), GTK_PHASE_CAPTURE);
+    g_signal_connect(outside, "pressed", G_CALLBACK(on_ctx_outside_pressed), popover);
+    gtk_widget_add_controller(host, GTK_EVENT_CONTROLLER(outside));
+    g_object_set_data(G_OBJECT(popover), "ncs-outside-dismiss", outside);
+    g_object_set_data(G_OBJECT(popover), "ncs-outside-host", host);
+}
+
 static void on_ctx_popover_closed(GtkPopover *popover, gpointer user_data) {
     (void)user_data;
     /* Do not clear "ctx" here — Show QR / Connect would become no-ops. */
+    ctx_remove_outside_dismiss(GTK_WIDGET(popover));
     g_idle_add(ctx_popover_unparent_idle, GTK_WIDGET(popover));
 }
 
@@ -346,6 +397,7 @@ void ui_conn_menu_popup(CardCtx *ctx, GtkWidget *anchor, gdouble x, gdouble y) {
     gtk_widget_set_parent(popover, root ? root : anchor);
     gtk_popover_set_has_arrow(GTK_POPOVER(popover), FALSE);
     gtk_popover_set_autohide(GTK_POPOVER(popover), TRUE);
+    gtk_popover_set_cascade_popdown(GTK_POPOVER(popover), TRUE);
     {
         graphene_point_t local = GRAPHENE_POINT_INIT((float)x, (float)y);
         graphene_point_t in_root;
@@ -357,5 +409,6 @@ void ui_conn_menu_popup(CardCtx *ctx, GtkWidget *anchor, gdouble x, gdouble y) {
         gtk_popover_set_pointing_to(GTK_POPOVER(popover), &rect);
     }
     g_signal_connect(popover, "closed", G_CALLBACK(on_ctx_popover_closed), NULL);
+    ctx_install_outside_dismiss(popover, root ? root : anchor);
     gtk_popover_popup(GTK_POPOVER(popover));
 }

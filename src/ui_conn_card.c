@@ -107,11 +107,20 @@ static gboolean is_touch_gesture(GtkGesture *gesture) {
     if (!ev) {
         return FALSE;
     }
-    GdkDevice *dev = gdk_event_get_device(ev);
-    if (!dev) {
-        return FALSE;
+    GdkEventType et = gdk_event_get_event_type(ev);
+    if (et == GDK_TOUCH_BEGIN || et == GDK_TOUCH_UPDATE || et == GDK_TOUCH_END ||
+        et == GDK_TOUCH_CANCEL) {
+        return TRUE;
     }
-    return gdk_device_get_source(dev) == GDK_SOURCE_TOUCHSCREEN;
+    /* X11/some compositors turn finger taps into mouse clicks. */
+    if (gdk_event_get_pointer_emulated(ev)) {
+        return TRUE;
+    }
+    GdkDevice *dev = gdk_event_get_device(ev);
+    if (dev && gdk_device_get_source(dev) == GDK_SOURCE_TOUCHSCREEN) {
+        return TRUE;
+    }
+    return FALSE;
 }
 
 static void clear_selection_visuals(AppState *app) {
@@ -238,8 +247,18 @@ static void on_touch_drag_update(GtkGestureDrag *drag, gdouble x, gdouble y, gpo
     }
 }
 
+static void on_long_press(GtkGestureLongPress *gesture, gdouble x, gdouble y, gpointer user_data) {
+    CardCtx *ctx = user_data;
+    GtkWidget *widget = gtk_event_controller_get_widget(GTK_EVENT_CONTROLLER(gesture));
+    /* Long-press replaces tap→connect; show the same menu as RMB. */
+    ctx->touch_armed = FALSE;
+    ctx->touch_moved = TRUE;
+    ui_card_select(ctx, widget);
+    ui_conn_menu_popup(ctx, widget, x, y);
+}
+
 static void install_primary_gestures(GtkWidget *widget, CardCtx *ctx) {
-    /* One ctx owned by the widget; shared by click + drag controllers. */
+    /* One ctx owned by the widget; shared by click + drag + long-press. */
     g_object_set_data_full(G_OBJECT(widget), "ncs-card-ctx", ctx, card_ctx_destroy);
 
     GtkGesture *click = gtk_gesture_click_new();
@@ -258,6 +277,12 @@ static void install_primary_gestures(GtkWidget *widget, CardCtx *ctx) {
     g_signal_connect(drag, "drag-begin", G_CALLBACK(on_touch_drag_begin), ctx);
     g_signal_connect(drag, "drag-update", G_CALLBACK(on_touch_drag_update), ctx);
     gtk_widget_add_controller(widget, GTK_EVENT_CONTROLLER(drag));
+
+    /* Explicit long-press → context menu. OS may also synthesize RMB; both OK. */
+    GtkGesture *long_press = gtk_gesture_long_press_new();
+    gtk_gesture_long_press_set_delay_factor(GTK_GESTURE_LONG_PRESS(long_press), 1.0);
+    g_signal_connect(long_press, "pressed", G_CALLBACK(on_long_press), ctx);
+    gtk_widget_add_controller(widget, GTK_EVENT_CONTROLLER(long_press));
 }
 
 static void on_icon_enter(GtkEventControllerMotion *c, gdouble x, gdouble y, gpointer data) {
