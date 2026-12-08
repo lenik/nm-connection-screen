@@ -197,14 +197,32 @@ flowboxchild {
 .ncs-sort-label {
   font-weight: 600;
   font-size: 11pt;
-  padding: 0;
-  border-radius: 0;
+  padding: 2px 4px;
+  border-radius: 4px;
   opacity: 0.75;
+}
+
+.ncs-sort-title {
+  font-weight: inherit;
+}
+
+.ncs-sort-arrow {
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0;
+  min-width: 0.85em;
+  opacity: 0.9;
+  color: alpha(currentColor, 0.85);
 }
 
 .ncs-sort-label.ncs-sort-active {
   opacity: 1;
   font-weight: 700;
+}
+
+.ncs-sort-label.ncs-sort-active .ncs-sort-arrow {
+  opacity: 1;
+  color: currentColor;
 }
 
 .ncs-sort-label:hover {

@@ -7,6 +7,7 @@
 #include "app.h"
 #include "commons.h"
 #include "config.h"
+#include "stock_icons.h"
 
 #include <bas/locale/i18n.h>
 
@@ -18,7 +19,12 @@ static void add_provider(GtkCssProvider *provider, guint priority) {
 }
 
 static GtkWidget *icon_only_button(const char *icon_name, const char *tooltip) {
-    GtkWidget *btn = gtk_button_new_from_icon_name(icon_name);
+    /* Resolve tabler:… via stock SVG; theme names still work as fallback. */
+    GtkWidget *img = gtk_image_new();
+    gtk_image_set_pixel_size(GTK_IMAGE(img), 16);
+    ncs_stock_icon_apply(GTK_IMAGE(img), icon_name, NULL, "image-missing-symbolic");
+    GtkWidget *btn = gtk_button_new();
+    gtk_button_set_child(GTK_BUTTON(btn), img);
     gtk_widget_add_css_class(btn, "ncs-view-btn");
     gtk_widget_add_css_class(btn, "flat");
     if (tooltip && *tooltip) {
@@ -28,8 +34,9 @@ static GtkWidget *icon_only_button(const char *icon_name, const char *tooltip) {
 }
 
 static GtkWidget *footer_icon_button(const char *icon_name, const char *tooltip, int pixel) {
-    GtkWidget *img = gtk_image_new_from_icon_name(icon_name);
+    GtkWidget *img = gtk_image_new();
     gtk_image_set_pixel_size(GTK_IMAGE(img), pixel);
+    ncs_stock_icon_apply(GTK_IMAGE(img), icon_name, NULL, "image-missing-symbolic");
     GtkWidget *btn = gtk_button_new();
     gtk_button_set_child(GTK_BUTTON(btn), img);
     gtk_widget_add_css_class(btn, "ncs-footer-btn");
@@ -41,23 +48,24 @@ static GtkWidget *footer_icon_button(const char *icon_name, const char *tooltip,
     return btn;
 }
 
+static void footer_btn_set_pixel(GtkWidget *btn, int px) {
+    if (!btn) {
+        return;
+    }
+    GtkWidget *img = g_object_get_data(G_OBJECT(btn), "img");
+    if (!img) {
+        return;
+    }
+    gtk_image_set_pixel_size(GTK_IMAGE(img), px);
+}
+
 static void sidebar_footer_apply(AppState *app) {
     if (!app->sidebar_footer) {
         return;
     }
     int px = app->sidebar_compact ? 28 : 24;
-    if (app->footer_style_btn) {
-        GtkWidget *img = g_object_get_data(G_OBJECT(app->footer_style_btn), "img");
-        if (img) {
-            gtk_image_set_pixel_size(GTK_IMAGE(img), px);
-        }
-    }
-    if (app->footer_keys_btn) {
-        GtkWidget *img = g_object_get_data(G_OBJECT(app->footer_keys_btn), "img");
-        if (img) {
-            gtk_image_set_pixel_size(GTK_IMAGE(img), px);
-        }
-    }
+    footer_btn_set_pixel(app->footer_style_btn, px);
+    footer_btn_set_pixel(app->footer_keys_btn, px);
     if (app->sidebar_compact) {
         gtk_orientable_set_orientation(GTK_ORIENTABLE(app->sidebar_footer),
                                        GTK_ORIENTATION_VERTICAL);
@@ -108,6 +116,17 @@ void app_load_css(AppState *app) {
     if (!app->base_css) {
         app->base_css = gtk_css_provider_new();
     }
+    /* Prefer CSS next to the running binary / source tree so a packaged
+     * /usr/share copy cannot override in-tree edits during development. */
+    char *exe_css = NULL;
+    char *exe = g_file_read_link("/proc/self/exe", NULL);
+    if (exe) {
+        char *dir = g_path_get_dirname(exe);
+        /* build/nm-connection-screen → ../data/style.css */
+        exe_css = g_build_filename(dir, "..", "data", "style.css", NULL);
+        g_free(dir);
+        g_free(exe);
+    }
     char *src_css = NULL;
     const char *srcdir = g_getenv("MESON_SOURCE_ROOT");
     if (!srcdir) {
@@ -118,11 +137,12 @@ void app_load_css(AppState *app) {
     }
 
     const char *candidates[] = {
-        PKGDATADIR "/style.css",
+        exe_css,
         src_css,
         "data/style.css",
         "../data/style.css",
         "../../data/style.css",
+        PKGDATADIR "/style.css",
         NULL,
     };
     for (int i = 0; candidates[i]; i++) {
@@ -132,6 +152,7 @@ void app_load_css(AppState *app) {
         }
     }
     add_provider(app->base_css, GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+    g_free(exe_css);
     g_free(src_css);
 }
 
@@ -226,18 +247,55 @@ void app_set_view_mode(AppState *app, NcsViewMode mode) {
     ui_connections_reload(app);
 }
 
+static void update_show_all_btn(AppState *app) {
+    if (!app->show_all_btn) {
+        return;
+    }
+    if (app->show_all_unused) {
+        gtk_widget_add_css_class(app->show_all_btn, "ncs-nav-active");
+        gtk_widget_set_tooltip_text(app->show_all_btn, _("Hide unused connections (Ctrl+U)"));
+    } else {
+        gtk_widget_remove_css_class(app->show_all_btn, "ncs-nav-active");
+        gtk_widget_set_tooltip_text(app->show_all_btn, _("Show unused connections (Ctrl+U)"));
+    }
+}
+
+static void update_grouping_btn(AppState *app) {
+    if (!app->grouping_btn) {
+        return;
+    }
+    if (app->prefs.grouping) {
+        gtk_widget_add_css_class(app->grouping_btn, "ncs-nav-active");
+        gtk_widget_set_tooltip_text(app->grouping_btn,
+                                    _("Grouping on — hide grouped from types (Ctrl+G)"));
+    } else {
+        gtk_widget_remove_css_class(app->grouping_btn, "ncs-nav-active");
+        gtk_widget_set_tooltip_text(app->grouping_btn, _("Grouping off (Ctrl+G)"));
+    }
+}
+
 void app_show_page(AppState *app, const char *page) {
     gtk_stack_set_visible_child_name(app->stack, page);
     gboolean on_conn = strcmp(page, "connections") == 0;
+    gboolean on_scanner = strcmp(page, "scanner") == 0;
+    gboolean on_about = strcmp(page, "about") == 0;
     if (app->view_icons_btn) {
         gtk_widget_set_visible(app->view_icons_btn, on_conn);
         gtk_widget_set_visible(app->view_list_btn, on_conn);
     }
+    if (app->show_all_btn) {
+        gtk_widget_set_visible(app->show_all_btn, on_conn);
+    }
+    if (app->grouping_btn) {
+        gtk_widget_set_visible(app->grouping_btn, on_conn);
+    }
     if (on_conn) {
         app_refresh_connections(app);
-    } else {
+    } else if (on_scanner) {
         app_refresh_scanner(app);
         ui_scanner_sample(app);
+    } else if (on_about) {
+        ui_about_reload(app);
     }
     ui_sidebar_reload(app);
 }
@@ -303,6 +361,38 @@ void app_log_line(AppState *app, const char *msg) {
     gtk_text_buffer_delete_mark(buf, mark);
 }
 
+static int right_pane_want_width(AppState *app) {
+    int want = app && app->prefs.right_pane_width > 0 ? app->prefs.right_pane_width : 360;
+    if (want < 280) {
+        want = 360;
+    }
+    return want;
+}
+
+static void apply_right_pane_sash(AppState *app) {
+    if (!app || !app->content_paned || !app->right_pane) {
+        return;
+    }
+    if (!app->prefs.right_pane_visible || !gtk_widget_get_visible(app->right_pane)) {
+        return;
+    }
+    int total = gtk_widget_get_width(app->content_paned);
+    int want = right_pane_want_width(app);
+    if (total > want + 120) {
+        gtk_paned_set_position(GTK_PANED(app->content_paned), total - want);
+    }
+}
+
+static gboolean apply_right_pane_sash_idle(gpointer user_data) {
+    apply_right_pane_sash(user_data);
+    return G_SOURCE_REMOVE;
+}
+
+static void on_content_paned_map(GtkWidget *widget, gpointer user_data) {
+    (void)widget;
+    g_idle_add(apply_right_pane_sash_idle, user_data);
+}
+
 void app_set_right_pane_visible(AppState *app, gboolean visible) {
     if (!app || !app->right_pane) {
         return;
@@ -316,13 +406,10 @@ void app_set_right_pane_visible(AppState *app, gboolean visible) {
             gtk_widget_remove_css_class(app->right_pane_btn, "ncs-nav-active");
         }
     }
-    if (visible && app->content_paned) {
-        /* Place sash so the right pane is about prefs width. */
-        int total = gtk_widget_get_width(app->content_paned);
-        int want = app->prefs.right_pane_width > 0 ? app->prefs.right_pane_width : 300;
-        if (total > want + 120) {
-            gtk_paned_set_position(GTK_PANED(app->content_paned), total - want);
-        }
+    if (visible) {
+        apply_right_pane_sash(app);
+        /* Width is often still 0 before first allocate. */
+        g_idle_add(apply_right_pane_sash_idle, app);
     }
     app_persist_all(app);
 }
@@ -342,10 +429,12 @@ static void on_content_paned_position(GObject *obj, GParamSpec *pspec, gpointer 
     int total = gtk_widget_get_width(GTK_WIDGET(obj));
     int pos = gtk_paned_get_position(GTK_PANED(obj));
     if (total > pos) {
-        app->prefs.right_pane_width = total - pos;
-        if (app->prefs.right_pane_width < 180) {
-            app->prefs.right_pane_width = 180;
+        int width = total - pos;
+        /* Ignore transient tiny sash values so prefs cannot collapse to ~220. */
+        if (width < 280) {
+            return;
         }
+        app->prefs.right_pane_width = width;
         app_persist_all(app);
     }
 }
@@ -388,6 +477,23 @@ static void on_view_icons(GtkButton *btn, gpointer user_data) {
 static void on_view_list(GtkButton *btn, gpointer user_data) {
     (void)btn;
     app_set_view_mode(user_data, NCS_VIEW_LIST);
+}
+
+static void on_toggle_show_all(GtkButton *btn, gpointer user_data) {
+    (void)btn;
+    AppState *app = user_data;
+    app->show_all_unused = !app->show_all_unused;
+    update_show_all_btn(app);
+    ui_connections_reload(app);
+}
+
+static void on_toggle_grouping(GtkButton *btn, gpointer user_data) {
+    (void)btn;
+    AppState *app = user_data;
+    app->prefs.grouping = !app->prefs.grouping;
+    update_grouping_btn(app);
+    app_persist_all(app);
+    ui_connections_reload(app);
 }
 
 static int sidebar_max_px(GtkWidget *widget) {
@@ -441,12 +547,55 @@ static void on_paned_position(GObject *obj, GParamSpec *pspec, gpointer user_dat
     app_persist_all(app);
 }
 
+static void select_nav_group(AppState *app, const char *group_id) {
+    g_free(app->selected_group_id);
+    app->selected_group_id = g_strdup(group_id);
+    app_show_page(app, "connections");
+}
+
+static void activate_selected_connection(AppState *app) {
+    if (!app || !app->selected_uuid || !*app->selected_uuid) {
+        return;
+    }
+    GPtrArray *list = ncs_nm_backend_list_connections(app->nm);
+    NcsConnInfo *hit = NULL;
+    for (guint i = 0; i < list->len; i++) {
+        NcsConnInfo *info = g_ptr_array_index(list, i);
+        if (info->uuid && strcmp(info->uuid, app->selected_uuid) == 0) {
+            hit = info;
+            break;
+        }
+    }
+    if (!hit) {
+        ncs_conn_info_list_free(list);
+        return;
+    }
+    char *name = g_utf8_make_valid(hit->id ? hit->id : _("connection"), -1);
+    if (hit->state == NCS_CONN_STATE_ACTIVATED || hit->state == NCS_CONN_STATE_ACTIVATING) {
+        char *msg = g_strdup_printf(_("Disconnecting %s..."), name);
+        app_show_status(app, msg);
+        app_log_line(app, msg);
+        g_free(msg);
+        ncs_nm_backend_deactivate(app->nm, hit->uuid);
+    } else {
+        char *msg = g_strdup_printf(_("Connecting to %s..."), name);
+        app_show_status(app, msg);
+        app_log_line(app, msg);
+        g_free(msg);
+        ncs_nm_backend_activate(app->nm, hit->uuid);
+    }
+    g_free(name);
+    ncs_conn_info_list_free(list);
+}
+
 static gboolean on_key_pressed(GtkEventControllerKey *controller, guint keyval, guint keycode,
                                GdkModifierType state, gpointer user_data) {
     (void)controller;
     (void)keycode;
     AppState *app = user_data;
     gboolean ctrl = (state & GDK_CONTROL_MASK) != 0;
+    /* Ignore Shift/Alt alone so typing in entries still works; Ctrl chords stay. */
+    GdkModifierType mods = state & (GDK_CONTROL_MASK | GDK_ALT_MASK | GDK_SUPER_MASK);
 
     if (ctrl && (keyval == GDK_KEY_q || keyval == GDK_KEY_Q)) {
         app_quit(app);
@@ -476,26 +625,60 @@ static gboolean on_key_pressed(GtkEventControllerKey *controller, guint keyval, 
         app_set_right_pane_visible(app, !app->prefs.right_pane_visible);
         return TRUE;
     }
+    if (keyval == GDK_KEY_F3) {
+        app_show_page(app, "about");
+        return TRUE;
+    }
     if (ctrl && (keyval == GDK_KEY_slash || keyval == GDK_KEY_question)) {
         ui_shortcuts_open(app);
         return TRUE;
     }
-    if (ctrl && (keyval == GDK_KEY_f || keyval == GDK_KEY_F)) {
-        g_free(app->selected_group_id);
-        app->selected_group_id = g_strdup("frequent");
-        app_show_page(app, "connections");
-        return TRUE;
-    }
-    if (ctrl && (keyval == GDK_KEY_h || keyval == GDK_KEY_H)) {
-        g_free(app->selected_group_id);
-        app->selected_group_id = g_strdup("history");
-        app_show_page(app, "connections");
+    if (ctrl && (keyval == GDK_KEY_a || keyval == GDK_KEY_A)) {
+        select_nav_group(app, "all");
         return TRUE;
     }
     if (ctrl && (keyval == GDK_KEY_w || keyval == GDK_KEY_W)) {
-        g_free(app->selected_group_id);
-        app->selected_group_id = g_strdup("wireless");
-        app_show_page(app, "connections");
+        select_nav_group(app, "wireless");
+        return TRUE;
+    }
+    if (ctrl && (keyval == GDK_KEY_e || keyval == GDK_KEY_E)) {
+        select_nav_group(app, "wired");
+        return TRUE;
+    }
+    if (ctrl && (keyval == GDK_KEY_v || keyval == GDK_KEY_V)) {
+        select_nav_group(app, "vpn");
+        return TRUE;
+    }
+    if (ctrl && (keyval == GDK_KEY_b || keyval == GDK_KEY_B)) {
+        select_nav_group(app, "bridge");
+        return TRUE;
+    }
+    if (ctrl && (keyval == GDK_KEY_t || keyval == GDK_KEY_T)) {
+        select_nav_group(app, "bluetooth");
+        return TRUE;
+    }
+    if (ctrl && (keyval == GDK_KEY_o || keyval == GDK_KEY_O)) {
+        select_nav_group(app, "other");
+        return TRUE;
+    }
+    if (ctrl && (keyval == GDK_KEY_y || keyval == GDK_KEY_Y)) {
+        select_nav_group(app, "favorites");
+        return TRUE;
+    }
+    if (ctrl && (keyval == GDK_KEY_f || keyval == GDK_KEY_F)) {
+        select_nav_group(app, "frequent");
+        return TRUE;
+    }
+    if (ctrl && (keyval == GDK_KEY_h || keyval == GDK_KEY_H)) {
+        select_nav_group(app, "history");
+        return TRUE;
+    }
+    if (ctrl && (keyval == GDK_KEY_u || keyval == GDK_KEY_U)) {
+        on_toggle_show_all(NULL, app);
+        return TRUE;
+    }
+    if (ctrl && (keyval == GDK_KEY_g || keyval == GDK_KEY_G)) {
+        on_toggle_grouping(NULL, app);
         return TRUE;
     }
     if (ctrl && (keyval == GDK_KEY_s || keyval == GDK_KEY_S)) {
@@ -505,6 +688,26 @@ static gboolean on_key_pressed(GtkEventControllerKey *controller, guint keyval, 
     if (keyval == GDK_KEY_F5) {
         on_refresh(NULL, app);
         return TRUE;
+    }
+    if (mods == 0 && (keyval == GDK_KEY_Return || keyval == GDK_KEY_KP_Enter ||
+                      keyval == GDK_KEY_space)) {
+        /* Don't steal Space/Enter from focused entries or buttons. */
+        GtkWidget *focus = gtk_window_get_focus(app->window);
+        if (focus && (GTK_IS_EDITABLE(focus) || GTK_IS_TEXT(focus) || GTK_IS_TEXT_VIEW(focus) ||
+                      GTK_IS_ENTRY(focus))) {
+            return FALSE;
+        }
+        activate_selected_connection(app);
+        return TRUE;
+    }
+    if (mods == 0 && keyval == GDK_KEY_Escape) {
+        if (app->selected_uuid) {
+            g_clear_pointer(&app->selected_uuid, g_free);
+            ui_connections_reload(app);
+            ui_inspector_update(app, NULL);
+            return TRUE;
+        }
+        return FALSE;
     }
     return FALSE;
 }
@@ -523,6 +726,7 @@ static void app_state_clear(AppState *app) {
     g_clear_pointer(&app->selected_group_id, g_free);
     g_clear_pointer(&app->selected_uuid, g_free);
     g_clear_pointer(&app->selected_bssid, g_free);
+    g_clear_pointer(&app->draft_new_group_member_uuid, g_free);
     g_clear_pointer(&app->signal_series, g_hash_table_unref);
     g_clear_object(&app->base_css);
     g_clear_object(&app->theme_css);
@@ -582,12 +786,10 @@ static void on_activate(GtkApplication *gtk_app, gpointer user_data) {
     gtk_widget_set_margin_bottom(app->sidebar_footer, 12);
     /* Adwaita has preferences-desktop-appearance; preferences-color is often missing. */
     /* Breeze/MATE: applications-graphics is widely available; Adwaita "appearance" often missing. */
-    app->footer_style_btn =
-        footer_icon_button("applications-graphics-symbolic", _("Style (Ctrl+,)"), 24);
+    app->footer_style_btn = footer_icon_button("tabler:palette", _("Style (Ctrl+,)"), 24);
     g_signal_connect_swapped(app->footer_style_btn, "clicked", G_CALLBACK(ui_style_settings_open),
                              app);
-    app->footer_keys_btn =
-        footer_icon_button("input-keyboard-symbolic", _("Shortcuts (Ctrl+/)"), 24);
+    app->footer_keys_btn = footer_icon_button("tabler:keyboard", _("Shortcuts (Ctrl+/)"), 24);
     g_signal_connect_swapped(app->footer_keys_btn, "clicked", G_CALLBACK(ui_shortcuts_open), app);
     gtk_box_append(GTK_BOX(app->sidebar_footer), app->footer_style_btn);
     gtk_box_append(GTK_BOX(app->sidebar_footer), app->footer_keys_btn);
@@ -613,19 +815,26 @@ static void on_activate(GtkApplication *gtk_app, gpointer user_data) {
 
     GtkWidget *view_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 2);
     gtk_widget_add_css_class(view_box, "ncs-nav");
-    app->right_pane_btn =
-        icon_only_button("document-properties-symbolic", _("Properties pane (F2)"));
+    app->right_pane_btn = icon_only_button("tabler:list-details", _("Properties pane (F2)"));
     g_signal_connect(app->right_pane_btn, "clicked", G_CALLBACK(on_toggle_right_pane), app);
     gtk_box_append(GTK_BOX(view_box), app->right_pane_btn);
-    app->view_icons_btn = icon_only_button("view-grid-symbolic", _("Icons (Ctrl+1)"));
-    app->view_list_btn = icon_only_button("view-list-symbolic", _("List (Ctrl+2)"));
+    app->show_all_btn = icon_only_button("tabler:eye", _("Show unused connections"));
+    g_signal_connect(app->show_all_btn, "clicked", G_CALLBACK(on_toggle_show_all), app);
+    gtk_box_append(GTK_BOX(view_box), app->show_all_btn);
+    update_show_all_btn(app);
+    app->grouping_btn = icon_only_button("tabler:arrows-split", _("Grouping off"));
+    g_signal_connect(app->grouping_btn, "clicked", G_CALLBACK(on_toggle_grouping), app);
+    gtk_box_append(GTK_BOX(view_box), app->grouping_btn);
+    update_grouping_btn(app);
+    app->view_icons_btn = icon_only_button("tabler:layout-grid", _("Icons (Ctrl+1)"));
+    app->view_list_btn = icon_only_button("tabler:list", _("List (Ctrl+2)"));
     g_signal_connect(app->view_icons_btn, "clicked", G_CALLBACK(on_view_icons), app);
     g_signal_connect(app->view_list_btn, "clicked", G_CALLBACK(on_view_list), app);
     gtk_box_append(GTK_BOX(view_box), app->view_icons_btn);
     gtk_box_append(GTK_BOX(view_box), app->view_list_btn);
     gtk_box_append(GTK_BOX(header), view_box);
 
-    app->refresh_btn = icon_only_button("view-refresh-symbolic", _("Refresh (F5)"));
+    app->refresh_btn = icon_only_button("tabler:refresh", _("Refresh (F5)"));
     g_signal_connect(app->refresh_btn, "clicked", G_CALLBACK(on_refresh), app);
     gtk_box_append(GTK_BOX(header), app->refresh_btn);
     gtk_box_append(GTK_BOX(main_col), header);
@@ -639,6 +848,7 @@ static void on_activate(GtkApplication *gtk_app, gpointer user_data) {
     /* No end margin — vertical scrollbar sits on the window edge. */
     gtk_stack_add_named(app->stack, ui_connections_build(app), "connections");
     gtk_stack_add_named(app->stack, ui_scanner_build(app), "scanner");
+    gtk_stack_add_named(app->stack, ui_about_build(app), "about");
     gtk_box_append(GTK_BOX(main_col), GTK_WIDGET(app->stack));
 
     app->status_bar = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
@@ -667,7 +877,7 @@ static void on_activate(GtkApplication *gtk_app, gpointer user_data) {
     app->right_pane = ui_inspector_build(app);
     app->content_paned = gtk_paned_new(GTK_ORIENTATION_HORIZONTAL);
     gtk_widget_set_size_request(main_col, 280, -1);
-    gtk_widget_set_size_request(app->right_pane, 220, -1);
+    gtk_widget_set_size_request(app->right_pane, 320, -1);
     gtk_paned_set_start_child(GTK_PANED(app->content_paned), main_col);
     gtk_paned_set_end_child(GTK_PANED(app->content_paned), app->right_pane);
     gtk_paned_set_resize_start_child(GTK_PANED(app->content_paned), TRUE);
@@ -677,6 +887,7 @@ static void on_activate(GtkApplication *gtk_app, gpointer user_data) {
     gtk_paned_set_wide_handle(GTK_PANED(app->content_paned), TRUE);
     g_signal_connect(app->content_paned, "notify::position", G_CALLBACK(on_content_paned_position),
                      app);
+    g_signal_connect(app->content_paned, "map", G_CALLBACK(on_content_paned_map), app);
 
     app->paned = gtk_paned_new(GTK_ORIENTATION_HORIZONTAL);
     gtk_paned_set_start_child(GTK_PANED(app->paned), sidebar);
@@ -749,7 +960,7 @@ int app_run(int argc, char **argv, const AppRunOpts *opts) {
         app.cli_group = ncs_normalize_group_token(opts->group);
         app.selected_group_id = g_strdup(app.cli_group);
     } else {
-        app.selected_group_id = g_strdup("all");
+        app.selected_group_id = g_strdup("wireless");
     }
 
     app.nm = ncs_nm_backend_new(&error);
